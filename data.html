@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>How Eglur handles data — Eglur</title>
-<meta name="description" content="How Eglur handles office data: what it holds, how each office is kept separate, how AI is used, where data lives, and what is never collected.">
+<meta name="description" content="How Eglur handles office data: what it holds, how each office is kept separate, how language models are used, where data lives, and what is never collected.">
 <link rel="canonical" href="https://www.eglurtech.com/data">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:site_name" content="Eglur">
 <meta property="og:title" content="How Eglur handles data — Eglur">
-<meta property="og:description" content="How Eglur handles office data: what it holds, how each office is kept separate, how AI is used, where data lives, and what is never collected.">
+<meta property="og:description" content="How Eglur handles office data: what it holds, how each office is kept separate, how language models are used, where data lives, and what is never collected.">
 <meta property="og:url" content="https://www.eglurtech.com/data">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
@@ -27,7 +27,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-serif-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20261130d">
+<link rel="stylesheet" href="/assets/site.css?v=20261130e">
 <script src="/assets/site.js?v=20261130"></script>
 </head>
 <body>
@@ -35,11 +35,11 @@
 <header class="site-header"><div class="wrap bar">
 <a class="brand" href="/" aria-label="Eglur, home"><svg xmlns="http://www.w3.org/2000/svg" class="wm" role="img" aria-label="eglur." viewBox="0 0 350.2 141.8"><path d="M38.56 32.34Q48.18 32.34 54.98 36.26Q61.79 40.18 65.42 46.92Q69.04 53.65 69.04 62.24Q69.04 63.86 68.90 65.57Q68.75 67.27 68.30 68.6H24.2Q24.35 84.58 29.90 91.61Q35.45 98.64 46.4 98.64Q53.8 98.64 58.39 96.28Q62.98 93.91 66.97 89.32L68.45 90.65Q63.86 98.79 56.24 103.38Q48.62 107.97 37.96 107.97Q27.46 107.97 19.32 103.45Q11.18 98.94 6.59 90.50Q2.0 82.07 2.0 70.38Q2.0 58.24 7.33 49.73Q12.66 41.22 21.02 36.78Q29.38 32.34 38.56 32.34ZM38.11 35.3Q33.82 35.3 30.79 37.89Q27.75 40.48 26.05 47.07Q24.35 53.65 24.2 65.64H49.51Q50.99 49.51 48.32 42.40Q45.66 35.3 38.11 35.3Z" fill="currentColor"/><path d="M104.71 80.14Q94.50 80.14 87.39 76.74V81.77Q87.39 86.36 91.98 87.25L119.80 92.43Q126.76 93.76 132.38 95.91Q138.01 98.05 141.41 101.97Q144.82 105.90 144.82 112.70Q144.82 119.96 140.08 126.10Q135.34 132.24 126.09 136.01Q116.84 139.79 103.08 139.79Q91.24 139.79 84.28 137.35Q77.33 134.90 74.44 131.06Q71.56 127.21 71.56 122.92Q71.56 117.59 75.18 112.19Q78.81 106.78 84.14 103.53Q79.55 101.75 77.48 98.94Q75.40 96.13 75.40 92.87Q75.40 89.91 76.96 87.32Q78.51 84.73 80.73 82.07L85.62 75.85Q74.81 69.64 74.81 56.32Q74.81 45.66 82.43 39.00Q90.06 32.34 104.86 32.34Q112.40 32.34 118.10 34.12Q123.80 35.89 127.5 39.15Q132.24 38.41 136.45 36.71Q140.67 35.00 144.08 32.04L146.15 33.52V41.07H129.42Q134.75 46.99 134.75 56.32Q134.75 66.68 127.13 73.41Q119.51 80.14 104.71 80.14ZM104.56 77.18Q110.48 77.18 113.22 72.3Q115.96 67.42 115.96 56.02Q115.96 44.62 113.22 39.96Q110.48 35.3 104.86 35.3Q99.38 35.3 96.57 40.11Q93.76 44.92 93.76 56.32Q93.76 67.71 96.35 72.45Q98.94 77.18 104.56 77.18ZM82.51 118.18Q82.51 126.91 87.91 131.35Q93.31 135.79 105.00 135.79Q117.29 135.79 123.50 131.80Q129.72 127.80 129.72 120.55Q129.72 116.40 126.69 113.89Q123.65 111.37 116.4 110.04L89.61 105.01Q88.43 104.71 87.24 104.42Q85.17 107.38 83.84 111.15Q82.51 114.92 82.51 118.18Z" fill="currentColor"/><path d="M147.48 105.75V104.27L149.25 103.68Q154.58 101.90 154.58 96.28V17.10Q154.58 14.14 153.40 12.58Q152.21 11.03 149.25 10.29L147.33 9.84V8.36L174.41 2.0L176.19 3.33L175.60 24.05V74.67Q175.60 80.14 175.67 85.55Q175.74 90.95 175.74 96.28Q175.74 99.24 176.93 101.09Q178.11 102.94 180.92 103.82L182.85 104.27V105.75Z" fill="currentColor"/><path d="M212.15 107.97Q206.38 107.97 201.57 105.75Q196.76 103.53 194.02 98.57Q191.28 93.61 191.43 85.47L191.87 47.44Q191.87 44.03 190.69 42.55Q189.50 41.07 186.99 40.48L185.21 39.89V38.41L211.70 33.23L213.18 34.71L212.44 55.72V91.39Q212.44 96.13 215.18 98.35Q217.92 100.57 222.06 100.57Q226.21 100.57 229.46 99.38Q232.72 98.20 235.98 95.83L236.57 47.58Q236.57 44.18 235.53 42.77Q234.50 41.37 231.68 40.78L230.20 40.33V38.85L256.10 33.23L257.58 34.71L257.14 55.72V95.83Q257.14 99.09 258.03 100.86Q258.92 102.64 261.88 103.82L263.36 104.27V105.75L237.46 107.23L236.12 98.50Q231.24 102.49 225.54 105.23Q219.84 107.97 212.15 107.97Z" fill="currentColor"/><path d="M265.28 105.75V104.27L267.50 103.68Q270.46 102.79 271.57 101.01Q272.68 99.24 272.68 96.42V50.10Q272.68 46.84 271.57 45.29Q270.46 43.74 267.50 43.14L265.28 42.55V41.07L290.73 32.49L292.21 33.97L293.54 46.70V47.88Q295.62 43.74 298.95 40.26Q302.28 36.78 306.35 34.56Q310.42 32.34 314.41 32.34Q320.04 32.34 323.00 35.45Q325.96 38.56 325.96 43.29Q325.96 48.32 323.07 51.06Q320.18 53.80 316.19 53.80Q309.97 53.80 305.24 47.58L304.94 47.29Q303.46 45.22 301.54 44.99Q299.61 44.77 297.98 46.84Q296.50 48.18 295.54 50.03Q294.58 51.88 293.69 54.24V95.54Q293.69 101.46 298.87 102.94L303.61 104.27V105.75Z" fill="currentColor"/><path d="M335.42 107.97Q330.10 107.97 326.40 104.27Q322.70 100.57 322.70 95.39Q322.70 90.21 326.40 86.36Q330.10 82.51 335.42 82.51Q340.75 82.51 344.45 86.36Q348.15 90.21 348.15 95.39Q348.15 100.57 344.45 104.27Q340.75 107.97 335.42 107.97Z" class="dot"/></svg></a>
 <nav class="nav" aria-label="Main">
-<ul class="nav-list"><li><a href="/#mission">Mission</a></li><li><a href="/product">Product</a></li><li><a href="/data" aria-current="page">Data</a></li><li><a href="/daily/">Eglur Daily</a></li></ul>
+<ul class="nav-list"><li><a href="/product">Product</a></li><li><a href="/data" aria-current="page">Data</a></li><li><a href="/daily/">Eglur Daily</a></li></ul>
 <a class="btn primary small nav-cta" href="/contact">Talk to us</a>
 <details class="menu">
 <summary class="menu-btn"><span class="menu-ic" aria-hidden="true"><i></i><i></i></span>Menu</summary>
-<div class="menu-panel"><ul><li><a href="/#mission">Mission</a></li><li><a href="/product">Product</a></li><li><a href="/data" aria-current="page">Data</a></li><li><a href="/daily/">Eglur Daily</a></li></ul><a class="btn primary" href="/contact">Talk to us</a></div>
+<div class="menu-panel"><ul><li><a href="/product">Product</a></li><li><a href="/data" aria-current="page">Data</a></li><li><a href="/daily/">Eglur Daily</a></li></ul><a class="btn primary" href="/contact">Talk to us</a></div>
 </details>
 </nav>
 </div></header>
@@ -48,7 +48,7 @@
 <p class="label ld" data-nosnippet>Trust and data</p>
 <h1 class="ld">How Eglur handles your office’s data<span class="stop ld-dot">.</span></h1>
 <p class="lede ld d1">The plain-English version. Eglur is in development, so these are the commitments every office will get, written down before the first one signs up.</p>
-<p class="meta ld d2">Last updated 28 November 2026 · Questions: <a href="mailto:security@eglurtech.com">security@eglurtech.com</a></p>
+<p class="meta ld d2">Last updated 30 November 2026 · Questions: <a href="mailto:security@eglurtech.com">security@eglurtech.com</a></p>
 </div></section>
 
 <div class="wrap">
@@ -56,12 +56,12 @@
 
 <div class="flow" role="group" aria-label="What happens to an office’s material">
 <div><p class="k">Stays in your workspace</p><p>Your issues, agreed lines, drafts, diary and record. Visible only to the people your office invites.</p></div>
-<div><p class="k">Sent to the AI, then forgotten</p><p>Only the text a task needs, under terms where the AI provider keeps nothing and trains on nothing.</p></div>
+<div><p class="k">Sent to a language model, then forgotten</p><p>Only the text a task needs, under terms where the model provider keeps nothing and trains on nothing.</p></div>
 <div><p class="k never">Never collected</p><p>Constituents’ casework, and health, housing or immigration details. Casework stays in your casework system.</p></div>
 </div>
 
 <div class="dlayout">
-<nav class="toc" aria-label="On this page"><p class="label">On this page</p><ol><li><a href="#holds" data-spy="holds" data-g="toc">What Eglur holds</a></li><li><a href="#control" data-spy="control" data-g="toc">Your office stays in control</a></li><li><a href="#separate" data-spy="separate" data-g="toc">Every office kept separate</a></li><li><a href="#access" data-spy="access" data-g="toc">Signing in and access</a></li><li><a href="#ai" data-spy="ai" data-g="toc">How Eglur uses AI</a></li><li><a href="#where" data-spy="where" data-g="toc">Where your data lives</a></li><li><a href="#casework" data-spy="casework" data-g="toc">Casework</a></li><li><a href="#change" data-spy="change" data-g="toc">When people and seats change</a></li><li><a href="#impartial" data-spy="impartial" data-g="toc">Impartial by design</a></li><li><a href="#assurance" data-spy="assurance" data-g="toc">Security we can show</a></li><li><a href="#rights" data-spy="rights" data-g="toc">Your rights</a></li><li><a href="#bills" data-spy="bills" data-g="toc">Clear bills</a></li><li><a href="#website" data-spy="website" data-g="toc">This website</a></li><li><a href="#report" data-spy="report" data-g="toc">Report a security issue</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><p class="label">On this page</p><ol><li><a href="#holds" data-spy="holds" data-g="toc">What Eglur holds</a></li><li><a href="#control" data-spy="control" data-g="toc">Your office stays in control</a></li><li><a href="#separate" data-spy="separate" data-g="toc">Every office kept separate</a></li><li><a href="#access" data-spy="access" data-g="toc">Signing in and access</a></li><li><a href="#ai" data-spy="ai" data-g="toc">How Eglur uses language models</a></li><li><a href="#where" data-spy="where" data-g="toc">Where your data lives</a></li><li><a href="#casework" data-spy="casework" data-g="toc">Casework</a></li><li><a href="#change" data-spy="change" data-g="toc">When people and seats change</a></li><li><a href="#impartial" data-spy="impartial" data-g="toc">Impartial by design</a></li><li><a href="#assurance" data-spy="assurance" data-g="toc">Security we can show</a></li><li><a href="#rights" data-spy="rights" data-g="toc">Your rights</a></li><li><a href="#bills" data-spy="bills" data-g="toc">Clear bills</a></li><li><a href="#website" data-spy="website" data-g="toc">This website</a></li><li><a href="#report" data-spy="report" data-g="toc">Report a security issue</a></li></ol></nav>
 <div>
 <p class="legend"><span><i class="dt"></i>Every office, from the first pilot</span><span><i class="dt ring"></i>Planned, with timing</span></p>
 <section class="dsec" id="holds"><h2>What Eglur holds</h2>
@@ -80,13 +80,13 @@
 <ul class="sts"><li><b>Your office is the data controller.</b> Eglur processes your material only on your instructions, under a written data processing agreement signed before any use.</li><li><b>A data protection impact assessment</b> covers how Eglur works, and is shared with your office.</li><li><b>You choose how long</b> each kind of data is kept, with sensible defaults.</li><li><b>A full export at any time,</b> in open formats.</li><li><b>Delete any record at any time.</b> When a contract ends, you receive a full export, everything is then deleted, and it leaves the backups as they expire.</li></ul>
 </section>
 <section class="dsec" id="separate"><h2>Every office kept separate</h2>
-<ul class="sts"><li><b>Walled off inside the database itself,</b> so one office can never see another’s material, across or within parties.</li><li><b>Nothing is pooled across offices.</b> No office’s data is used to improve another office’s service.</li><li><b>Sensitive issues and documents</b> can be restricted to named roles, such as the member and chief of staff.</li><li><b>Diaries stay private.</b> The member’s private entries show only as busy, and meeting locations are visible only to roles that need them.</li><li class="plan"><span class="sr">Planned: </span><b>Separate encryption keys</b> for each office. <span class="when">Before wider availability</span></li></ul>
+<ul class="sts"><li><b>Walled off inside the database itself,</b> so one office can never see another’s material, across or within parties.</li><li><b>Nothing is pooled across offices.</b> No office’s data is used to improve another office’s service.</li><li><b>Nothing is shared unless your office chooses.</b> Lines or briefings go to another office, level of government or party only when your office asks, and the audit log shows what was shared.</li><li><b>Sensitive issues and documents</b> can be restricted to named roles, such as the member and chief of staff.</li><li><b>Diaries stay private.</b> The member’s private entries show only as busy, and meeting locations are visible only to roles that need them.</li><li class="plan"><span class="sr">Planned: </span><b>Separate encryption keys</b> for each office. <span class="when">Before wider availability</span></li></ul>
 </section>
 <section class="dsec" id="access"><h2>Signing in and access</h2>
 <ul class="sts"><li><b>Passkeys from day one:</b> sign-in that can’t be phished, and is easier than a password.</li><li><b>Sessions expire,</b> and a lost phone or laptop can be signed out remotely in one step.</li><li><b>Leavers lose access immediately</b> when they leave the office.</li><li><b>Eglur’s own team has no standing access</b> to your data. Support access needs your office’s permission, is limited in time, and appears in your audit log.</li><li><b>A tamper-evident audit log</b> records who did what and when, and your office can read it.</li><li class="plan"><span class="sr">Planned: </span><b>Single sign-on</b> with Microsoft work accounts. <span class="when">Planned</span></li></ul>
 </section>
-<section class="dsec" id="ai"><h2>How Eglur uses AI</h2>
-<p class="lead">AI drafts and summarises. People decide. These rules hold for every AI request Eglur makes.</p><ul class="sts"><li><b>One gateway</b> for every AI request, so each one can be logged, tested and controlled in one place.</li><li><b>Zero data retention:</b> the AI provider stores nothing and trains on nothing. Any narrow exception, such as abuse monitoring required by law, will be stated here in full.</li><li><b>Only the text a task needs is sent,</b> never contacts, diaries or case details it doesn’t need.</li><li><b>Answers cite their sources,</b> and Eglur checks that each citation points to a real document.</li><li><b>Text from the news, documents and emails is treated as information, never as instructions,</b> so hidden commands in a web page or an email can’t steer the AI.</li><li><b>The AI proposes and never acts.</b> AI text stays marked as AI until a person checks it, and nothing is sent or published without approval.</li><li><b>If an AI provider is unavailable,</b> everything except drafting keeps working, and providers can be switched.</li></ul>
+<section class="dsec" id="ai"><h2>How Eglur uses language models</h2>
+<p class="lead">Language models draft and summarise. People decide. These rules hold for every request Eglur sends to a model.</p><ul class="sts"><li><b>One gateway</b> for every model request, so each one can be logged, tested and controlled in one place.</li><li><b>Zero data retention:</b> the model provider stores nothing and trains on nothing. Any narrow exception, such as abuse monitoring required by law, will be stated here in full.</li><li><b>Only the text a task needs is sent,</b> never contacts, diaries or case details it doesn’t need.</li><li><b>Answers cite their sources,</b> and Eglur checks that each citation points to a real document.</li><li><b>Text from the news, documents and emails is treated as information, never as instructions,</b> so hidden commands in a web page or an email can’t steer the model.</li><li><b>Models propose and never act.</b> Suggested text stays marked as a suggestion until a person checks it, and nothing is sent or published without approval.</li><li><b>If a model provider is unavailable,</b> everything except drafting keeps working, and providers can be switched.</li></ul>
 </section>
 <section class="dsec" id="where"><h2>Where your data lives</h2>
 <ul class="sts"><li><b>Hosted in the UK,</b> and encrypted in transit and at rest.</li><li><b>Backups are encrypted,</b> and restored regularly to prove they work.</li><li><b>No advertising, no data sales,</b> and no paid or sponsored content.</li><li class="plan"><span class="sr">Planned: </span><b>Every supplier listed:</b> each company that processes your data, what it does and where it operates, published on this page. <span class="when">Before the first pilot</span></li></ul>
@@ -107,7 +107,7 @@
 <ul class="sts"><li><b>Anyone whose details Eglur holds as a contact</b> can ask what is held, correct it, or ask for it to be removed.</li><li><b>Subject access requests made easy:</b> a person’s record can be exported in minutes, so offices can answer well within the legal time limit.</li><li><b>Requests</b> go to the office that holds the data, or to <a href="mailto:security@eglurtech.com">security@eglurtech.com</a>.</li></ul>
 </section>
 <section class="dsec" id="bills"><h2>Clear bills</h2>
-<ul class="sts"><li><b>One flat monthly price per office,</b> with no usage-based surprises.</li><li><b>Invoices state the business purpose,</b> to suit IPSA and council rules.</li></ul>
+<ul class="sts"><li><b>One flat price per office,</b> with no usage-based surprises.</li><li><b>Invoices state the business purpose,</b> to suit IPSA and council rules.</li></ul>
 </section>
 <section class="dsec" id="website"><h2>This website</h2>
 <ul class="sts"><li><b>No cookies, no analytics and no trackers.</b></li><li><b>Fonts are served from this site,</b> not from a third party.</li><li><b>Hosted on GitHub Pages,</b> which logs visitors’ IP addresses for security purposes.</li><li><b>Email</b> to eglurtech.com addresses is handled by Microsoft 365.</li><li><b>Messages sent with the contact form</b> are stored in our database (Supabase) and a private Google Sheet, and emailed to us. Only we can see them. We use them only to reply to you, and delete them if you ask.</li></ul>
@@ -116,7 +116,7 @@
 <p class="lead">If you think you’ve found a vulnerability in Eglur or this website, email <a href="mailto:security@eglurtech.com">security@eglurtech.com</a>.</p><ul class="sts"><li><b>Give us reasonable time</b> to fix it before sharing it.</li><li><b>Don’t access, change or keep</b> data that isn’t yours.</li><li><b>Good faith is protected:</b> we won’t take action against research that follows these rules.</li><li><b>A machine-readable contact</b> is at <a href="/.well-known/security.txt">/.well-known/security.txt</a>.</li></ul>
 </section>
 
-<p class="updated">Last updated 28 November 2026.</p>
+<p class="updated">Last updated 30 November 2026.</p>
 </div>
 </div>
 </div>
