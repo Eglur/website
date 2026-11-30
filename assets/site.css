@@ -671,3 +671,12 @@ h3{font-family:var(--sans);font-weight:600;letter-spacing:-.01em}
 .cap .mono{font:500 13px/1.5 var(--sans);letter-spacing:0;text-transform:none}
 @media (max-width:900px){.stats,.steps{grid-template-columns:1fr 1fr}.block{padding:80px 0}}
 @media (max-width:560px){.stats,.steps{grid-template-columns:1fr}}
+
+/* The opener: the vision in three lines; the close: the promise in three */
+.hero h1.vision{margin:0 0 40px;max-width:none;font-size:clamp(44px,6.4vw,96px);line-height:1.02;letter-spacing:-.032em}
+.hero h1.vision .ld-line{display:block}
+.hero .lede b{font-weight:600;color:var(--ink)}
+.contact .promise{margin:0 0 32px;font:600 clamp(30px,5vw,72px)/1.06 var(--sans);letter-spacing:-.03em}
+.contact .promise>span{display:block}
+.contact .sub{max-width:52ch}
+@media (max-width:600px){.hero h1.vision .ld-line{display:inline}}
