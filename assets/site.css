@@ -680,3 +680,18 @@ h3{font-family:var(--sans);font-weight:600;letter-spacing:-.01em}
 .contact .promise>span{display:block}
 .contact .sub{max-width:52ch}
 @media (max-width:600px){.hero h1.vision .ld-line{display:inline}}
+
+/* The gap: one statement in the brand's serif */
+.statement-block{padding:96px 0 104px}
+.statement{margin:0;max-width:none;font:400 clamp(32px,3.7vw,54px)/1.16 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.statement>span{display:block}
+.statement-sub{max-width:54ch;margin:36px 0 0;font-size:19px;line-height:1.6;color:var(--ink-2)}
+/* Product page */
+.head+.fig{margin-top:0}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding-top:28px;border-top:1px solid var(--hair)}
+.cols3 h3{margin:0 0 10px;font-size:24px;line-height:1.2}
+.cols3 p{font-size:17px;color:var(--ink-2)}
+.road{border-top:1px solid var(--hair)}
+.road .when,.tbl th{font:600 16px/1.4 var(--sans);letter-spacing:0;text-transform:none}
+@media (max-width:900px){.cols3{grid-template-columns:1fr}.statement-block{padding:80px 0 72px}}
+@media (max-width:600px){.statement>span{display:inline}}
