@@ -645,3 +645,29 @@ textarea.inp{min-height:184px;resize:vertical}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
+
+/* 2026-11-30 refresh: calmer, sans headlines, sentence-case labels, more space */
+:root{--ink:#1A2228;--ink-2:#4B5761;--muted:#5D6A73;--hair:#DCE2E5}
+h1,h2,.head h2,.h2{font-family:var(--sans);font-weight:600;letter-spacing:-.025em}
+h3{font-family:var(--sans);font-weight:600;letter-spacing:-.01em}
+.hero h1{font-size:clamp(48px,7vw,104px);line-height:1}
+.head h2,.h2{font-size:clamp(34px,3.6vw,50px);line-height:1.08}
+.label,.mk{font:500 15px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--teal-deep)}
+.label::before{display:none}
+.block{padding:112px 0}
+.head{margin-bottom:56px}
+.head>p{font-size:19px;color:var(--ink-2);max-width:40ch}
+.tail p{font-family:var(--sans);font-weight:500;font-size:clamp(20px,2vw,24px);letter-spacing:-.01em;max-width:36ch}
+.steps{grid-template-columns:repeat(4,1fr);gap:40px;border-top:1px solid var(--hair)}
+.steps h3,.tgrid h3{margin:0 0 10px;font-size:24px;line-height:1.2}
+.steps p,.tgrid p{font-size:17px}
+.tgrid{border-top:1px solid var(--hair)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;border-top:1px solid var(--hair);padding-top:32px}
+.stats .v{margin:0 0 8px;font:600 clamp(44px,5vw,68px)/1 var(--sans);letter-spacing:-.03em;color:var(--teal)}
+.stats p{margin:0;font-size:17px;color:var(--ink-2);max-width:30ch}
+.biglink{font-family:var(--sans);font-weight:600;letter-spacing:-.02em}
+.fd-body .fd-sign{font-family:var(--sans);font-weight:600;font-size:20px}
+.menu-panel li a{font-family:var(--sans);font-weight:600}
+.cap .mono{font:500 13px/1.5 var(--sans);letter-spacing:0;text-transform:none}
+@media (max-width:900px){.stats,.steps{grid-template-columns:1fr 1fr}.block{padding:80px 0}}
+@media (max-width:560px){.stats,.steps{grid-template-columns:1fr}}
