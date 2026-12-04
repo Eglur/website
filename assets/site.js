@@ -1,5 +1,5 @@
 /* Eglur · www.eglurtech.com
-   Navigation, the case animation, the draft demo and the contact form.
+   Navigation, the case and drafting animations, the draft demo and the contact form.
    No cookies, no tracking, no dependencies. Everything here is an enhancement:
    every page reads in full without it. */
 (function () {
@@ -122,24 +122,27 @@
       var t0 = parseFloat(box.getAttribute('data-type-from'));
       var t1 = parseFloat(box.getAttribute('data-type-to'));
       var words = [];
-      Array.prototype.slice.call(box.childNodes).forEach(function (node) {
-        if (node.nodeType === 3) {
-          var frag = doc.createDocumentFragment();
-          node.textContent.split(/(\s+)/).forEach(function (part) {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(doc.createTextNode(part)); return; }
-            var w = doc.createElement('span');
-            w.className = 'w';
-            w.textContent = part;
-            frag.appendChild(w);
-            words.push(w);
-          });
-          box.replaceChild(frag, node);
-        } else if (node.nodeType === 1) {
-          node.classList.add('w');
-          words.push(node);
-        }
-      });
+      (function walk(parent) {   /* a child marked data-split is typed word by word too; any other child appears whole */
+        Array.prototype.slice.call(parent.childNodes).forEach(function (node) {
+          if (node.nodeType === 3) {
+            var frag = doc.createDocumentFragment();
+            node.textContent.split(/(\s+)/).forEach(function (part) {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(doc.createTextNode(part)); return; }
+              var w = doc.createElement('span');
+              w.className = 'w';
+              w.textContent = part;
+              frag.appendChild(w);
+              words.push(w);
+            });
+            parent.replaceChild(frag, node);
+          } else if (node.nodeType === 1) {
+            if (node.hasAttribute('data-split')) { walk(node); return; }
+            node.classList.add('w');
+            words.push(node);
+          }
+        });
+      })(box);
       words.forEach(function (w, i) {
         var at = t0 + (t1 - t0) * i / Math.max(1, words.length - 1);
         w.setAttribute('data-at', at.toFixed(2));
@@ -169,19 +172,33 @@
       });
       $$('[data-type]', el).forEach(function (box) { typeWords(box, timed); });
       var toggles = $$('[data-cls-at]', el).map(function (e) {
-        return { el: e, at: parseFloat(e.getAttribute('data-cls-at')), cls: e.getAttribute('data-cls') };
+        return { el: e, cls: e.getAttribute('data-cls'), spans: [[parseFloat(e.getAttribute('data-cls-at')), Infinity]] };
+      });
+      /* data-tl="lit@26.1-27.4 lit@39.4 gone@24": a class on from one time (until another), as often as needed */
+      $$('[data-tl]', el).forEach(function (e) {
+        var byCls = {};
+        e.getAttribute('data-tl').trim().split(/\s+/).forEach(function (tok) {
+          var m = /^([\w-]+)@([\d.]+)(?:-([\d.]+))?$/.exec(tok);
+          if (!m) return;
+          if (!byCls[m[1]]) { byCls[m[1]] = { el: e, cls: m[1], spans: [] }; toggles.push(byCls[m[1]]); }
+          byCls[m[1]].spans.push([parseFloat(m[2]), m[3] ? parseFloat(m[3]) : Infinity]);
+        });
       });
       $$('[data-min]', el).forEach(function (row) {
         row.style.setProperty('--w', (parseFloat(row.getAttribute('data-min')) / 45 * 100).toFixed(1) + '%');
       });
       var meters = {};
       $$('[data-meter]', el).forEach(function (m) {
-        meters[m.getAttribute('data-meter')] = { box: m, v: $('.v', m), steps: [], shown: '' };
+        meters[m.getAttribute('data-meter')] = { box: m, v: $('.v', m), steps: [], shown: '', fmt: m.getAttribute('data-fmt'), max: parseFloat(m.getAttribute('data-max')) || 0 };
       });
       $$('[data-add]', el).forEach(function (s) {
         var parts = s.getAttribute('data-add').split(':');
         var m = meters[parts[0]];
-        if (m) m.steps.push({ at: parseFloat(s.getAttribute('data-at')), min: parseFloat(parts[1]) });
+        if (m) m.steps.push({
+          at: parseFloat(s.getAttribute('data-add-at') || s.getAttribute('data-at')),
+          min: parseFloat(parts[1]),
+          dur: parseFloat(s.getAttribute('data-dur')) || 0.9
+        });
       });
 
       var t = 0, playing = false, ended = false, userPaused = false, last = 0, raf = 0, active = null;
@@ -191,7 +208,9 @@
 
       function render() {
         timed.forEach(function (x) { x.el.classList.toggle('on', t >= x.at && t < x.off); });
-        toggles.forEach(function (x) { x.el.classList.toggle(x.cls, t >= x.at); });
+        toggles.forEach(function (x) {
+          x.el.classList.toggle(x.cls, x.spans.some(function (r) { return t >= r[0] && t < r[1]; }));
+        });
 
         var current = scenes[scenes.length - 1];
         scenes.forEach(function (s) { if (t >= s.from && t < s.to) current = s; });
@@ -205,10 +224,12 @@
 
         Object.keys(meters).forEach(function (k) {
           var m = meters[k], total = 0;
-          m.steps.forEach(function (s) { total += s.min * easeOut(clamp((t - s.at) / 0.9, 0, 1)); });
-          var text = total < 0.5 ? '–' : fmtMinutes(total);   // a dash until it plays, so no one reads '0 min' as a claim
+          m.steps.forEach(function (s) { total += s.min * easeOut(clamp((t - s.at) / s.dur, 0, 1)); });
+          var text = total < 0.5 ? '–'   // a dash until it plays, so no one reads '0 min' as a claim
+            : (m.fmt === 'n' ? Math.round(total).toLocaleString('en-GB') : fmtMinutes(total));
           if (text !== m.shown) { m.v.textContent = text; m.shown = text; }
           m.box.classList.toggle('zero', total < 0.5);
+          if (m.max) m.box.style.setProperty('--p', Math.min(1, total / m.max).toFixed(4));   /* a bar that fills with the clock */
         });
 
         chapters.forEach(function (c, i) {
@@ -298,7 +319,7 @@
       setButton('play');
     }
 
-    $$('.case').forEach(initCase);
+    $$('.case, .dfig').forEach(initCase);   /* the casework case, and the drafting comparison */
 
     /* ---------- The draft that shows its working ---------- */
     function initDemo(el) {
