@@ -783,7 +783,7 @@ h3{font-family:var(--sans);font-weight:600;letter-spacing:-.01em}
 .dfig .ga-count{font-size:15px;color:var(--ink-2)}
 .dfig .ga-count .v{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .dfig .ga-btn{display:inline-block;padding:9px 18px;border-radius:2px;background:var(--ink);color:var(--paper);font:600 14px/1 var(--sans);transition:background-color .3s,transform .25s var(--ease)}
-.dfig .ga-btn.press{background:var(--edge);transform:scale(.95)}
+.dfig .ga-btn.press{background:var(--muted);transform:scale(.95)}
 .dfig .ga-miss{margin-top:14px;padding:12px 16px;border:1.5px dashed rgba(154,93,14,.55);border-radius:2px;font-size:15px;line-height:1.45;color:var(--amber)}
 .dfig .ga-miss b{font-weight:600}
 .dfig .ga-card{padding:20px 26px 24px;border:1px solid var(--hair);border-radius:2px;background:#fff;box-shadow:0 30px 60px -42px rgba(26,34,40,.35)}
