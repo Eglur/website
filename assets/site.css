@@ -734,252 +734,256 @@ h3{font-family:var(--sans);font-weight:600;letter-spacing:-.01em}
 @media (max-width:480px){.figures{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.js .morning.reveal li:first-child::after{transform:none;transition:none}}
 
-/* 2026-12-04: Drafting. One statement, two ways: a general assistant, then Eglur. Every rule is scoped to .dfig */
+/* 2026-12-04: Drafting. One statement, two ways, against the clock. Every rule is scoped to .dfig */
 .dfig{margin:0;padding-top:28px;border-top:1px solid var(--hair)}
-.dfig .df-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 56px;margin-bottom:40px}
+.dfig .df-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 40px;margin-bottom:18px}
+.dfig .df-top .case-tabs{margin-top:0}
 .dfig .case-tab{color:var(--muted)}
 .dfig .case-tab::before{background:var(--hair)}
 .dfig .case-tab::after{background:var(--teal)}
 .dfig .case-tab:hover,.dfig .case-tab.cur{color:var(--ink)}
-.dfig .df-ask{flex:0 1 360px;padding:3px 0 3px 18px;border-left:2px solid var(--teal)}
-.dfig .df-ask .mk{font-size:14px;color:var(--muted)}
-.dfig .df-ask p{margin-top:3px;font-size:17px;line-height:1.45;font-weight:500}
+.dfig .ts,.dfig .ga-sum,.dfig .ga-sum-fold{display:none}
 .dfig .case-ctrl{border-top-color:var(--hair)}
 .dfig .case-play{color:var(--ink)}
 .dfig .case-play .ic{border-color:var(--teal);color:var(--teal-deep)}
 .dfig .case-play:hover .ic{background:rgba(143,209,198,.28)}
-.dfig .case-note{color:var(--muted)}
+.dfig .case-note{max-width:62ch;color:var(--muted)}
+
+/* the clock: two bars that fill as the minutes add up */
+.dfig .df-clock{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);grid-template-areas:"ask ga" "ask eg";gap:10px 48px;align-items:center;margin-bottom:30px;padding:14px 0 15px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.dfig .df-ask{grid-area:ask;font-size:16px;line-height:1.45;color:var(--ink-2)}
+.dfig .df-ask b{font-weight:600;color:var(--ink)}
+.dfig .dk{grid-area:ga;display:grid;grid-template-columns:150px minmax(0,1fr) 88px;align-items:center;gap:18px}
+.dfig .dk-k{font-size:15px;font-weight:500;color:var(--ink-2)}
+.dfig .dk-bar{position:relative;height:12px;border-radius:2px;background:var(--ground);box-shadow:inset 0 0 0 1px var(--hair);overflow:hidden}
+.dfig .dk-bar i{position:absolute;inset:0;border-radius:2px;background:var(--edge);transform:scaleX(var(--p,0));transform-origin:left}
+.dfig .dk.eg{grid-area:eg}
+.dfig .dk.eg .dk-bar i{background:var(--teal)}
+.dfig .dk-v{font:600 22px/1 var(--sans);letter-spacing:-.01em;font-variant-numeric:tabular-nums;text-align:right;transition:opacity .4s}
+.dfig .dk.eg .dk-v{color:var(--teal-deep)}
+.dfig .dk.zero .dk-v{opacity:.35}
+
+/* scenes and timing */
 .dfig .sc+.sc{margin-top:64px}
 .js .dfig .sc{position:absolute;top:0;left:0;right:0;margin:0;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
 .js .dfig .sc.on{opacity:1;visibility:visible;transition:opacity .55s ease .12s,visibility 0s}
 .js .dfig [data-at]{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .7s var(--ease)}
 .js .dfig [data-at].on{opacity:1;transform:none}
 .js .dfig .w{transition:opacity .2s ease}
+.dfig .df-cap{margin-bottom:22px;font:600 clamp(22px,2.2vw,27px)/1.25 var(--sans);letter-spacing:-.015em;text-wrap:balance}
+.dfig .df-cap2{display:grid}
+.dfig .df-cap2>span{grid-area:1/1}
+.dfig .sk{margin-bottom:10px;font-size:14.5px;font-weight:600;color:var(--muted)}
 
 /* folding: one thing closes as another opens */
-.dfig .fold,.dfig .sw,.dfig .row,.dfig .vv{display:grid;grid-template-rows:1fr}
-.dfig .fold>.clip,.dfig .sw>.clip,.dfig .row>.clip,.dfig .vv>p{min-height:0;overflow:hidden}
+.dfig .fold,.dfig .rr{display:grid;grid-template-rows:1fr}
+.dfig .fold>.clip,.dfig .rr>.clip{min-height:0;overflow:hidden}
 .js .dfig .fold{transition:grid-template-rows .7s var(--ease-io),opacity .45s ease}
-.js .dfig .vv{transition:grid-template-rows .6s var(--ease-io),opacity .4s ease}
-.js .dfig .sw[data-at],.js .dfig .row[data-at]{transition:opacity .5s ease,transform .7s var(--ease),grid-template-rows .6s var(--ease-io)}
-.js .dfig .fold.out,.js .dfig .fold.later:not(.in),.js .dfig .vv.out,.js .dfig .vv.alt:not(.in),.js .dfig .sw.gone,.js .dfig .row.held{grid-template-rows:0fr;opacity:0}
-.js .dfig .sw:not(.on),.js .dfig .row:not(.on){grid-template-rows:0fr}   /* the draft and the sources grow as they arrive */
-.js .dfig .eg-voice:not(.on){display:none}
+.js .dfig .rr[data-at]{transition:opacity .5s ease,transform .7s var(--ease),grid-template-rows .6s var(--ease-io)}
+.js .dfig .fold.out,.js .dfig .fold.later:not(.in),.js .dfig .rr.gone,.js .dfig .rr.held,.js .dfig .rr:not(.on){grid-template-rows:0fr;opacity:0}
 
-/* scene: a general assistant */
-.dfig .df-ga{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:start}
-.dfig .ga-in{border:1px solid var(--hair);border-radius:2px;background:var(--ground)}
-.dfig .ga-bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;padding:14px 18px 13px;border-bottom:1px solid var(--hair)}
-.dfig .ga-name{font-size:16px;font-weight:600}
-.dfig .ga-tag{font-size:14px;color:var(--muted)}
-.dfig .ga-list{margin:0;padding:4px 18px 0;list-style:none}
-.dfig .ga-list li{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:15.5px;line-height:1.4}
-.dfig .ga-list .doc{display:flex;align-items:baseline;gap:11px}
-.dfig .ga-list .doc::before{content:"";flex:none;width:10px;height:13px;border:1.5px solid var(--edge);border-radius:1.5px;transform:translateY(2px)}
-.dfig .ga-list .redact .doc::before{width:12px;height:2px;border:0;border-radius:0;background:var(--ink-2);transform:translateY(-4px)}
-.dfig .ga-list .n{flex:none;font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted)}
-.dfig .ga-sum{display:none;padding:14px 18px 0;font-size:15px;color:var(--ink-2)}
-.dfig .ga-send{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 18px 16px}
-.dfig .ga-count{font-size:15px;color:var(--ink-2)}
-.dfig .ga-count .v{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-.dfig .ga-btn{display:inline-block;padding:9px 18px;border-radius:2px;background:var(--ink);color:var(--paper);font:600 14px/1 var(--sans);transition:background-color .3s,transform .25s var(--ease)}
-.dfig .ga-btn.press{background:var(--muted);transform:scale(.95)}
-.dfig .ga-miss{margin-top:14px;padding:12px 16px;border:1.5px dashed rgba(154,93,14,.55);border-radius:2px;font-size:15px;line-height:1.45;color:var(--amber)}
-.dfig .ga-miss b{font-weight:600}
-.dfig .ga-card{padding:20px 26px 24px;border:1px solid var(--hair);border-radius:2px;background:#fff;box-shadow:0 30px 60px -42px rgba(26,34,40,.35)}
-.dfig .ga-cbar{margin-bottom:10px}
-.dfig .ga-cbar .mk{font-size:14px;color:var(--muted)}
-.dfig .ga-text{font-size:18px;line-height:1.7}
+/* scene 1: a general assistant */
+.dfig .ga-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"sa card" "sb notes" "sc end";gap:14px 56px;align-items:start}
+.dfig .ga-fold{grid-area:sa}
+.dfig .ga-card{grid-area:card}
+.dfig .s-b{grid-area:sb}
+.dfig .ga-notes{grid-area:notes}
+.dfig .s-c{grid-area:sc}
+.dfig .ga-end{grid-area:end}
+.dfig .colh{margin-bottom:4px;font-size:14.5px;font-weight:600;color:var(--muted)}
+.dfig .ga-steps{margin:0;padding:0;list-style:none}
+.dfig .ga-steps li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--hair);font-size:16px;line-height:1.4}
+.dfig .ga-steps.s-b li,.dfig .ga-steps.s-c li{border-top:1px solid var(--hair)}
+.dfig .ga-steps .m{flex:none;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.dfig .ga-card{padding:18px 24px 22px;border:1px solid var(--hair);border-radius:2px;background:#fff;box-shadow:0 30px 60px -42px rgba(26,34,40,.35)}
+.dfig .ga-card .mk{display:block;margin-bottom:8px;font-size:14px;color:var(--muted)}
+.dfig .ga-text{font-size:18.5px;line-height:1.7}
 .dfig .fl{border-radius:2px;text-decoration:underline wavy transparent;text-decoration-thickness:1.5px;text-underline-offset:.32em;text-decoration-skip-ink:none;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .45s,text-decoration-color .45s}
 .dfig .fl.bad,html:not(.js) .dfig .fl{background:rgba(154,93,14,.09);text-decoration-color:var(--amber)}
-.dfig .ga-notes{margin:18px 0 0;padding:0;list-style:none}
-.dfig .ga-notes li{position:relative;padding:10px 0 10px 28px;border-top:1px solid var(--hair);font-size:15.5px;line-height:1.45;color:var(--ink-2)}
+.dfig .ga-notes{margin:0;padding:0;list-style:none}
+.dfig .ga-notes li{position:relative;padding:10px 0 10px 28px;border-bottom:1px solid var(--hair);font-size:15.5px;line-height:1.45;color:var(--ink-2)}
 .dfig .ga-notes li::before{content:"!";position:absolute;left:0;top:12px;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--amber);color:#fff;font:700 11px/1 var(--sans)}
 .dfig .ga-notes b{margin-right:6px;font-weight:600;color:var(--ink)}
-.dfig .ga-end{margin-top:16px;font-size:17px;font-weight:600}
+.dfig .ga-end{padding-top:10px;font-size:18px;font-weight:600;line-height:1.35}
 
-/* scene: Eglur finds, drafts, checks and refines */
-.dfig .df-eg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto 1fr;grid-template-areas:"main rail" "main voice";column-gap:56px;align-items:start}
-.dfig .eg-main{grid-area:main}
-.dfig .eg-rail{grid-area:rail}
-.dfig .eg-voice{grid-area:voice}
-.dfig .eg-lead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:17px;line-height:1.5;color:var(--ink-2)}
-.dfig .eg-name{font-weight:600;color:var(--teal-deep)}
-.dfig .srch{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+/* scenes 2 and 3: Eglur finds the facts, then writes one sentence from each */
+.dfig .eg-body{position:relative}
+.dfig .rr-head,.dfig .rg3{display:grid;grid-template-columns:minmax(0,5fr) 56px minmax(0,6fr)}
+.dfig .rr-head{margin-bottom:8px;font-size:14.5px;font-weight:600;color:var(--muted)}
+.dfig .rr-head>span:last-child{color:var(--teal-deep)}
+.dfig .rg3{align-items:center;padding:3px 0}
+.dfig .src{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;padding:9px 13px 10px;border:1px solid var(--hair);border-radius:2px;background:var(--ground);transition:border-color .4s,box-shadow .4s,background-color .4s}
+.dfig .src .num{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:var(--paper);font:600 12.5px/1 var(--sans);font-variant-numeric:tabular-nums}
+.dfig .src .mk{display:block;padding-top:2px;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.dfig .src .q{margin-top:2px;font-size:14.5px;line-height:1.45}
+.dfig .src .q.line{font-family:var(--serif);font-size:16.5px;line-height:1.35}
+.dfig .src .q mark{border-radius:2px;background:linear-gradient(rgba(143,209,198,.65),rgba(143,209,198,.65)) no-repeat 0 0/0% 100%;color:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .8s var(--ease-io)}
+.dfig .src .q mark.hl{background-size:100% 100%}
+.dfig .rr.focus .src{border-color:var(--teal);box-shadow:inset 3px 0 0 var(--teal)}
+.dfig .src.old .num{background:none;box-shadow:inset 0 0 0 1.5px var(--edge);color:var(--muted)}
+.dfig .src .rsn{display:block;max-height:0;opacity:0;font-size:13.5px;font-weight:600;line-height:1.4;color:var(--amber);transition:opacity .4s,max-height .45s var(--ease-io),margin-top .45s var(--ease-io)}
+.dfig .rr.struck .src .q,html:not(.js) .dfig .src.old .q{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(26,34,40,.55)}
+.dfig .rr.struck .src .rsn,html:not(.js) .dfig .src.old .rsn{max-height:3em;margin-top:5px;opacity:1}
+.dfig .src.none{border:1.5px dashed rgba(154,93,14,.6);background:none}
+.dfig .src.none .num{background:none;box-shadow:inset 0 0 0 1.5px var(--amber);color:var(--amber)}
+.dfig .src.none .mk{font-weight:600;color:var(--amber)}
+.dfig .src.none .q{color:var(--muted)}
+.dfig .rr.nosrc.focus .src{border-color:var(--amber);box-shadow:none}
+.dfig .rr-arr{justify-self:center;width:36px;height:14px;color:var(--teal);overflow:visible}
+.dfig .rr.nosrc .rr-arr{color:var(--amber)}
+.dfig .rr-arr path{stroke-dasharray:52;stroke-dashoffset:52;transition:stroke-dashoffset .6s var(--ease)}
+.dfig .rr-arr.draw path,html:not(.js) .dfig .rr-arr path{stroke-dashoffset:0}
+.dfig .rr.nosrc .rr-arr.draw path{stroke-dasharray:4 4;stroke-dashoffset:0}
+.dfig .rr-out .t{font-size:16.5px;line-height:1.5}
+.dfig .t sup,.dfig .doc-p sup{margin-left:2px;font:600 11.5px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--teal)}
+.dfig .t.line{font-family:var(--serif);font-size:18.5px;line-height:1.4}
+.dfig .rr.flag .t{text-decoration:underline wavy var(--amber);text-decoration-thickness:1.5px;text-underline-offset:.32em;text-decoration-skip-ink:none}
+.dfig .rr-chk{display:flex;align-items:baseline;gap:9px;margin-top:5px;font-size:14px;font-weight:500;line-height:1.4;color:var(--teal-deep)}
+.dfig .rr-chk::before{content:"";flex:none;width:10px;height:5px;border-left:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:translateY(-3px) rotate(-45deg)}
+.dfig .rr-chk.no{font-weight:600;color:var(--amber)}
+.dfig .rr-chk.no::before{content:"!";display:grid;place-items:center;width:15px;height:15px;border:0;border-radius:50%;background:var(--amber);color:#fff;font:700 10px/1 var(--sans);transform:translateY(2px)}
+.dfig .eg-search{position:absolute;top:0;left:calc((100% - 56px) * 5 / 11 + 56px);right:0;z-index:1}
+.dfig .srch{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .dfig .srch li{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border:1px solid var(--hair);border-radius:999px;font-size:14px;line-height:1.3;color:var(--muted);transition:color .35s,border-color .35s}
 .dfig .srch li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--edge);transition:background-color .35s,box-shadow .35s}
 .dfig .srch li.hit{border-color:rgba(40,106,108,.45);color:var(--ink)}
 .dfig .srch li.hit::before{background:var(--teal);box-shadow:none}
-.dfig .fun{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:0 28px;margin-top:40px}
-.dfig .fr{position:relative;padding-top:22px;border-top:1px solid var(--hair)}
+.dfig .fun{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:0 24px;margin-top:30px}
+.dfig .fr{position:relative;padding-top:20px;border-top:1px solid var(--hair)}
 .dfig .fr::before{content:"";position:absolute;top:-1px;left:0;width:40px;height:2px;background:var(--teal)}
-.dfig .fv{display:block;font:600 clamp(44px,4.6vw,64px)/1 var(--sans);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
-.dfig .fk{display:block;max-width:22ch;margin-top:10px;font-size:16px;line-height:1.45;color:var(--ink-2)}
-.dfig .farr{width:28px;height:16px;margin-top:44px;color:var(--edge)}
-.dfig .fun-note{margin-top:28px;padding-top:14px;border-top:1px solid var(--hair);font-size:15.5px;color:var(--ink-2)}
-.dfig .rail-h{margin-bottom:12px;font-size:15px;font-weight:600}
-.dfig .sw+.sw .src{margin-top:8px}
-.dfig .src{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px 13px;border:1px solid var(--hair);border-radius:2px;background:var(--ground);transition:border-color .4s,background-color .4s,box-shadow .4s,padding .6s var(--ease-io)}
-.dfig .src .num{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:var(--paper);font:600 12.5px/1 var(--sans);font-variant-numeric:tabular-nums}
-.dfig .src .mk{padding-top:2px;font-size:13.5px;line-height:1.4;color:var(--muted)}
-.dfig .src .q{max-height:6em;margin-top:3px;font-size:15px;line-height:1.45;transition:max-height .6s var(--ease-io),opacity .35s ease,margin-top .6s var(--ease-io)}
-.dfig .src .q.line{font-family:var(--serif);font-size:16.5px;line-height:1.35}
-.dfig .sw.lit .src{border-color:var(--teal);background:rgba(143,209,198,.2);box-shadow:inset 3px 0 0 var(--teal)}
-.dfig .src.old .num{background:none;box-shadow:inset 0 0 0 1.5px var(--edge);color:var(--muted)}
-.dfig .src .rsn{display:block;max-height:0;opacity:0;font-size:13.5px;font-weight:600;line-height:1.4;color:var(--amber);transition:opacity .4s,max-height .45s var(--ease-io),margin-top .45s var(--ease-io)}
-.dfig .sw.struck .src .q,html:not(.js) .dfig .src.old .q{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(26,34,40,.55)}
-.dfig .sw.struck .src .rsn,html:not(.js) .dfig .src.old .rsn{max-height:3em;margin-top:5px;opacity:1}
-.dfig .df-eg.refining .src{padding-top:9px;padding-bottom:9px}
-.dfig .df-eg.refining .src .q{max-height:0;margin-top:0;opacity:0}
-.js .dfig .df-eg.refining .rail-note{display:none}
-.dfig .rail-note{margin-top:12px;font-size:14px;color:var(--muted)}
-.dfig .dc{border:1px solid var(--hair);border-radius:2px;background:#fff}
-.dfig .dc-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:14px 22px 13px;border-bottom:1px solid var(--hair)}
-.dfig .dc-bar .mk{font-size:14px;color:var(--muted)}
-.dfig .dc-bar .ver{font-variant-numeric:tabular-nums}
-.dfig .dc-status{display:grid;min-height:21px;margin:14px 22px 0;font-size:14.5px;font-weight:500;line-height:1.45;color:var(--teal-deep)}
-.dfig .dc-status>span{grid-area:1/1}
-.dfig .rows{position:relative;padding:2px 22px 4px}
-.dfig .rg{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:20px;align-items:start;padding:12px 0 13px;border-bottom:1px solid var(--hair)}
-.dfig .t{font-size:17.5px;line-height:1.55}
-.dfig .t sup{margin-left:2px;font:600 11.5px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--teal)}
-.dfig .t.line{font-family:var(--serif);font-size:19px;line-height:1.42}
-.dfig .sg{font-family:var(--serif);font-size:1.07em;font-style:italic;color:var(--ai)}
-.dfig .swap{display:inline-grid;vertical-align:baseline}
-.dfig .swap>span{grid-area:1/1;border-radius:2px;transition:opacity .35s ease,transform .45s var(--ease),background-color .6s ease}
-.js .dfig .swap .b{opacity:0;transform:translateY(-.45em)}
-.js .dfig .swap.sw .a{opacity:0;transform:translateY(.45em)}
-.js .dfig .swap.sw .b{opacity:1;transform:none;background:rgba(143,209,198,.4)}
-html:not(.js) .dfig .swap .a,html:not(.js) .dfig .v-old,html:not(.js) .dfig .r-bad{display:none}
-.dfig .row.bad .t{text-decoration:underline wavy var(--amber);text-decoration-thickness:1.5px;text-underline-offset:.32em;text-decoration-skip-ink:none}
-.dfig .st{display:grid;justify-items:start;padding-top:4px;font-size:14px;line-height:1.4;color:var(--teal-deep)}
-.dfig .st>span{grid-area:1/1;display:inline-flex;align-items:baseline;gap:9px;transition:opacity .3s}
-.dfig .st .ok::before,.dfig .st .re::before{content:"";flex:none;width:10px;height:5px;border-left:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:translateY(-3px) rotate(-45deg)}
-.dfig .st .re{opacity:0;font-weight:600}
-.dfig .row.flash .st .ok{opacity:0}
-.dfig .row.flash .st .re{opacity:1}
-.dfig .st .no{font-weight:600;color:var(--amber)}
-.dfig .st .no::before{content:"!";display:grid;place-items:center;flex:none;width:15px;height:15px;border-radius:50%;background:var(--amber);color:#fff;font:700 10px/1 var(--sans);transform:translateY(2px)}
-.dfig .scan{position:absolute;left:0;right:0;top:0;z-index:2;height:2px;background:var(--teal);box-shadow:0 0 0 3px rgba(143,209,198,.35);opacity:0;pointer-events:none;transition:opacity .3s ease,top 2.2s linear}
-.dfig .scan::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:40px;background:linear-gradient(to top,rgba(143,209,198,.3),rgba(143,209,198,0))}
-.dfig .scan.show{opacity:1}
-.dfig .scan.go{top:100%}
-.dfig .tray{margin:12px 22px 0;padding:11px 14px 12px;border-left:2px solid var(--amber);background:rgba(154,93,14,.06)}
-.dfig .tray .mk{font-size:13.5px;font-weight:600;color:var(--amber)}
-.dfig .tray p{margin-top:3px;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
-.dfig .refine{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:16px 22px 2px}
-.dfig .refine .mk{margin-right:4px;font-size:14px;color:var(--muted)}
-.dfig .chip-r{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--edge);border-radius:999px;font-size:14.5px;font-weight:500;line-height:1.2;transition:background-color .3s,border-color .3s,color .3s}
+.dfig .fv{display:block;font:600 clamp(44px,4.6vw,60px)/1 var(--sans);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.dfig .fk{display:block;max-width:20ch;margin-top:10px;font-size:15.5px;line-height:1.45;color:var(--ink-2)}
+.dfig .farr{width:28px;height:16px;margin-top:40px;color:var(--edge)}
+.dfig .fun-note{margin-top:22px;padding-top:12px;border-top:1px solid var(--hair);font-size:15px;line-height:1.45;color:var(--ink-2)}
+.dfig .tray{margin-top:10px;padding:11px 14px 12px;border-left:2px solid var(--amber);background:rgba(154,93,14,.06);font-size:15px;line-height:1.45;color:var(--ink-2)}
+.dfig .tray b{font-weight:600;color:var(--amber)}
+.dfig .you{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:12px;padding:12px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);font-size:16px}
+.dfig .you .m{flex:none;font-weight:600;font-variant-numeric:tabular-nums;color:var(--teal-deep)}
+
+/* scene 4: the statement, in the Member's voice */
+.dfig .vgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 56px;align-items:start}
+.dfig .doc{border:1px solid var(--hair);border-radius:2px;background:#fff;box-shadow:0 30px 60px -42px rgba(26,34,40,.3)}
+.dfig .doc-bar{display:flex;justify-content:space-between;gap:12px;padding:14px 22px 13px;border-bottom:1px solid var(--hair)}
+.dfig .doc-bar .mk{font-size:14px;color:var(--muted)}
+.dfig .doc-bar .ver{font-variant-numeric:tabular-nums}
+.dfig .doc-p{padding:18px 22px 4px;font-size:18.5px;line-height:1.75}
+.dfig .doc-p .line{font-family:var(--serif);font-size:1.06em}
+.dfig .sg{font-family:var(--serif);font-size:1.06em;font-style:italic;color:var(--ai)}
+.dfig .doc.ok .sg{font-family:var(--sans);font-size:1em;font-style:normal;color:var(--ink)}
+.dfig .rw .old{transition:opacity .3s ease}
+.dfig .rw .old.x{opacity:0}
+.dfig .rw .old.gone,.dfig .rw .new,.dfig .add{display:none}
+.dfig .rw .new.in,.dfig .add.in,html:not(.js) .dfig .rw .new,html:not(.js) .dfig .add{display:inline}
+html:not(.js) .dfig .rw .old{display:none}
+.dfig .rw .new,.dfig .add{border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:opacity .4s ease,background-color .9s ease}
+.dfig .rw .new.hl,.dfig .add.hl{background:rgba(143,209,198,.45)}
+.dfig .doc-key{display:flex;flex-wrap:wrap;gap:6px 20px;padding:10px 22px 16px;font-size:13.5px;color:var(--muted)}
+.dfig .doc-key span{display:inline-flex;align-items:baseline;gap:7px}
+.dfig .doc-key span::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.dfig .doc-key .ll{font-family:var(--serif);font-size:14.5px;color:var(--ink-2)}
+.dfig .doc-key .ls{font-family:var(--serif);font-size:14.5px;font-style:italic;color:var(--ai)}
+.dfig .doc-key .ll::before{background:var(--ink-2)}
+.dfig .doc-key .ls::before{background:var(--ai)}
+.dfig .vside,.dfig .vtools{display:grid;gap:16px}
+.dfig .chips{display:flex;flex-wrap:wrap;gap:8px 10px}
+.dfig .chip-r{display:inline-flex;align-items:center;padding:8px 15px;border:1px solid var(--edge);border-radius:999px;font-size:15px;font-weight:500;line-height:1.2;transition:background-color .3s,border-color .3s,color .3s}
 .dfig .chip-r.sel{background:var(--teal);border-color:var(--teal);color:var(--paper);animation:df-press .5s var(--ease)}
 @keyframes df-press{0%{transform:scale(1)}35%{transform:scale(.92)}100%{transform:scale(1)}}
-.dfig .dc-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin:16px 22px 0;padding:14px 0 18px;border-top:1px solid var(--hair)}
-.dfig .appr2{display:inline-grid;font:600 14px/1 var(--sans)}
-.dfig .appr2>span{grid-area:1/1;padding:10px 14px;border-radius:2px;white-space:nowrap;transition:opacity .35s,transform .35s var(--ease)}
+.dfig .vsub2{font-size:15px;line-height:1.45;color:var(--ink-2)}
+.dfig .rechk{display:flex;align-items:baseline;gap:9px;min-height:21px;font-size:14.5px;font-weight:600;line-height:1.45;color:var(--teal-deep);opacity:0;transition:opacity .3s}
+.dfig .rechk::before{content:"";flex:none;width:10px;height:5px;border-left:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:translateY(-3px) rotate(-45deg)}
+.dfig .rechk.cur{opacity:1}
+.dfig .vfoot{display:grid;justify-items:start;gap:10px;padding-top:16px;border-top:1px solid var(--hair)}
+.dfig .appr2{display:inline-grid;font:600 15px/1 var(--sans)}
+.dfig .appr2>span{grid-area:1/1;padding:11px 16px;border-radius:2px;white-space:nowrap;transition:opacity .35s,transform .35s var(--ease)}
 .dfig .appr2 .a1{background:var(--ink);color:var(--paper)}
 .dfig .appr2 .a2{background:var(--mint);color:var(--teal-deep);opacity:0;transform:scale(.92)}
 .dfig .appr2.done .a1{opacity:0}
 .dfig .appr2.done .a2{opacity:1;transform:none}
+.dfig .saved{font-size:15px;font-weight:600;color:var(--teal-deep)}
 .dfig .never{font-size:14px;color:var(--muted)}
-.dfig .dc.ok .sg{font-family:var(--sans);font-size:1em;font-style:normal;color:var(--ink);animation:df-acc 1.4s ease}
-@keyframes df-acc{0%{background:rgba(143,209,198,.6)}100%{background:rgba(143,209,198,0)}}
-.dfig .eg-voice{margin-top:20px;padding:16px 18px 0;border:1px solid var(--hair);border-radius:2px;overflow:hidden}
-.dfig .eg-voice .vh{font-size:15px;font-weight:600}
-.dfig .eg-voice .vsub{margin-top:2px;font-size:14px;color:var(--muted)}
-.dfig .eg-voice ul{margin:12px 0 0;padding:0;list-style:none}
-.dfig .eg-voice li{position:relative;padding:9px 0 9px 24px;border-top:1px solid var(--hair);font-size:15px;line-height:1.4;color:var(--muted);transition:color .4s}
-.dfig .eg-voice li::before{content:"";position:absolute;left:2px;top:16px;width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--edge);transition:background-color .4s,box-shadow .4s}
-.dfig .eg-voice li.lit{color:var(--ink)}
-.dfig .eg-voice li.lit::before{background:var(--teal);box-shadow:0 0 0 4px rgba(143,209,198,.45)}
-.js .dfig .saved:not(.on){display:none}
-.dfig .saved{margin:0 -18px;padding:12px 18px;border-top:1px solid var(--hair);background:rgba(143,209,198,.18);font-size:14.5px;font-weight:600;color:var(--teal-deep)}
 
-/* scene: the difference */
-.dfig .df-diff{padding-top:4px}
+/* scene 5: the difference */
 .dfig .lg{border-top:2px solid var(--ink)}
-.dfig .lg-h,.dfig .lg-r{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,1.5fr);gap:6px 32px;align-items:baseline;border-bottom:1px solid var(--hair)}
+.dfig .lg-h,.dfig .lg-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:6px 32px;align-items:baseline;border-bottom:1px solid var(--hair)}
 .dfig .lg-h{padding:12px 0;font-size:14.5px;font-weight:600;color:var(--muted)}
 .dfig .lg-h .e{color:var(--teal-deep)}
-.dfig .lg-r{padding:14px 0 15px;font-size:17px;line-height:1.45}
+.dfig .lg-r{padding:15px 0 16px;font-size:18px;line-height:1.45}
 .dfig .lg-r .k{font-weight:600}
 .dfig .lg-r .a{color:var(--muted)}
 .dfig .lg-r .e{display:flex;align-items:baseline;gap:12px;font-weight:500}
 .dfig .lg-r .e::before{content:"";flex:none;width:10px;height:5px;border-left:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:translateY(-4px) rotate(-45deg)}
-.dfig .lg-line{margin-top:36px;font:600 clamp(26px,2.8vw,38px)/1.15 var(--sans);letter-spacing:-.025em;text-wrap:balance}
+.dfig .lg-line{margin-top:34px;font:600 clamp(26px,2.8vw,38px)/1.15 var(--sans);letter-spacing:-.025em;text-wrap:balance}
 
-.dfig .case-tab .ts,.dfig .chip-r .ts,.dfig .vcap,.dfig .saved-m,.dfig .m-only{display:none}
-@starting-style{.js .dfig [data-at].on{opacity:0;transform:translateY(8px)}}
+@starting-style{.js .dfig [data-at].on,.js .dfig .rw .new.in,.js .dfig .add.in{opacity:0}}
 
 @media (max-width:900px){
-  .dfig .df-ga{grid-template-columns:1fr}
-  .dfig .df-eg{column-gap:36px}
-  .dfig .rg{grid-template-columns:minmax(0,1fr) 150px}
+  .dfig .ga-grid{column-gap:32px}
+  .dfig .vgrid{column-gap:32px}
 }
 @media (max-width:760px){
-  .dfig .df-top{flex-direction:column;align-items:stretch;gap:18px;margin-bottom:28px}
-  .dfig .df-ask{flex:none}
-  .dfig .case-tabs{gap:2px 18px}
-  .dfig .case-tab{font-size:14px}
-  .dfig .df-ga,.dfig .df-eg{display:flex;flex-direction:column;align-items:stretch;gap:20px}
-  .js .dfig .df-ga [data-at]:not(.on):not(.w),.js .dfig .df-eg [data-at]:not(.on):not(.w){display:none}
-  .js .dfig .ga-in.sent .ga-list{display:none}
-  .js .dfig .ga-in.sent .ga-sum{display:block}
-  .dfig .ga-miss{margin-top:0}
-  .dfig .ga-card{padding:18px 18px 20px}
-  .dfig .ga-text{font-size:17px}
-  .dfig .fun{gap:0 16px;margin-top:28px}
-  .dfig .fv{font-size:42px}
-  .dfig .farr{margin-top:36px}
-  .dfig .fk{font-size:15px}
-  .js .dfig .df-eg.drafting .eg-rail{display:none}
-  .js .dfig .tray-fold.late{grid-template-rows:0fr;opacity:0}
-  .dfig .eg-voice{margin-top:0}
-  .dfig .dc-bar{padding:12px 18px}
-  .dfig .dc-status,.dfig .tray,.dfig .dc-foot{margin-left:18px;margin-right:18px}
-  .dfig .rows{padding:2px 18px 4px}
-  .dfig .refine{padding:14px 18px 2px}
-  .dfig .rg{grid-template-columns:1fr;gap:4px;padding:11px 0 12px}
-  .dfig .st{padding-top:0}
-  .dfig .t{font-size:16.5px}
-  .dfig .t.line{font-size:18px}
+  .dfig .df-top{display:block;margin-bottom:14px}
+  .dfig .df-top>.label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .dfig .case-tabs{flex-wrap:nowrap;gap:0 16px}
+  .dfig .case-tab{font-size:14.5px}
+  .dfig .tl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .dfig .ts{display:inline}
+  .dfig .ga-sum-fold{display:grid}
+  .dfig .case-tab{padding:6px 0 9px}
+  .dfig .df-clock{grid-template-columns:1fr;grid-template-areas:"ask" "ga" "eg";gap:6px;margin-bottom:16px;padding:10px 0 12px}
+  .dfig .df-ask{margin-bottom:4px;font-size:14.5px}
+  .dfig .dk{grid-template-columns:72px minmax(0,1fr) 62px;gap:10px}
+  .dfig .dk-k{font-size:14px}
+  .dfig .dk-v{font-size:17px}
+  .dfig .dk-bar{height:8px}
+  .dfig .df-cap{margin-bottom:14px;font-size:19px;line-height:1.3}
+  .dfig .ga-grid,.dfig .vgrid{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .js .dfig .sc [data-at]:not(.on):not(.w){display:none}
+  .js .dfig .pfold.pout{grid-template-rows:0fr;opacity:0}
+  .dfig .ga-sum{display:block;font-size:15px;font-weight:500;color:var(--ink-2)}
+  .dfig .ga-steps li{padding:9px 0;font-size:15px}
+  .dfig .ga-card{padding:15px 16px 17px}
+  .dfig .ga-text{font-size:15.5px;line-height:1.6}
+  .dfig .ga-notes li{padding:7px 0 7px 26px;font-size:14.5px}
+  .dfig .ga-notes li::before{top:10px}
+  .dfig .ga-end{padding-top:4px;font-size:16.5px}
+  .dfig .rr-head{display:none}
+  .dfig .eg-search{position:static}
+  .dfig .fun{margin-top:6px;gap:0 14px}
+  .dfig .fv{font-size:38px}
+  .dfig .fr{padding-top:14px}
+  .dfig .farr{margin-top:26px}
+  .dfig .fk{margin-top:4px;font-size:14.5px}
+  .dfig .fun-note{display:none}
+  .dfig .rg3{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:5px 0}
+  .dfig .rr-arr{transform:rotate(90deg);margin:2px 0}
+  .dfig .src{padding:8px 11px 9px}
+  .dfig .src .mk{font-size:13px}
+  .dfig .src .q{font-size:13.5px}
+  .dfig .src .q.line{font-size:15.5px}
+  .js .dfig .df-eg:not(.drafting) .rr-arr,.js .dfig .df-eg:not(.drafting) .rr-out{display:none}
+  .js .dfig .df-eg:not(.drafting) .rr:not(.old) .src .q{display:none}
+  .js .dfig .df-eg.drafting .rr:not(.focus):not(.done){display:none}
+  .js .dfig .df-eg.drafting .rr:not(.focus) .rr-src,.js .dfig .df-eg.drafting .rr:not(.focus) .rr-arr{display:none}
+  .dfig .rr.done .rr-out{padding:6px 0 5px;border-bottom:1px solid var(--hair)}
+  .dfig .rr-chk{margin-top:3px}
+  .dfig .rr-out .t{font-size:15.5px}
+  .dfig .t.line{font-size:17.5px}
+  .dfig .tray{font-size:14.5px}
+  .dfig .you{font-size:15px}
+  .dfig .doc-bar{padding:12px 16px}
+  .dfig .doc-p{padding:14px 16px 2px;font-size:16.5px;line-height:1.65}
+  .dfig .doc-key{padding:8px 16px 13px;gap:4px 14px;font-size:12.5px}
+  .dfig .doc-key .ll,.dfig .doc-key .ls{font-size:13.5px}
+  .dfig .vside{gap:10px}
+  .dfig .refine2 .sk{margin-bottom:8px}
+  .dfig .chip-r{padding:7px 13px;font-size:14px}
+  .dfig .vsub2,.dfig .rechk{font-size:14px}
+  .dfig .vfoot{gap:8px;padding-top:12px}
   .dfig .lg-h{display:none}
-  .dfig .lg-r{grid-template-columns:1fr;gap:3px;padding:12px 0 13px;font-size:16px}
-  .dfig .lg-r .a::before{content:attr(data-l) ": "}
+  .dfig .lg-r{grid-template-columns:1fr;gap:2px;padding:10px 0 11px;font-size:15px}
+  .dfig .lg-r .a::before{content:attr(data-s) ": "}
   .dfig .lg-r .e{gap:6px}
   .dfig .lg-r .e::before{content:attr(data-l) ":";width:auto;height:auto;border:0;transform:none;font-weight:600;color:var(--teal-deep)}
-  /* phones: short chapter names, and each moment fits on one screen */
-  .dfig .case-tabs{flex-wrap:nowrap;gap:0 16px}
-  .dfig .case-tab .tl,.dfig .chip-r .tl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-  .dfig .case-tab .ts,.dfig .chip-r .ts{display:inline}
-  .dfig .case-tab{font-size:14.5px}
-  .dfig .df-ask{padding-left:14px}
-  .dfig .df-ask .mk{font-size:13px}
-  .dfig .df-ask p{font-size:15.5px}
-  .js .dfig .pfold.pout{grid-template-rows:0fr;opacity:0}
-  .dfig .src{padding:10px 12px}
-  .dfig .src .mk{font-size:13px}
-  .dfig .src .q{font-size:14px}
-  .dfig .src .q.line{font-size:15.5px}
-  .dfig .eg-voice{display:none}
-  .js .dfig .df-eg.refining .dc-status{display:none}
-  .dfig .refine .mk{display:none}
-  .dfig .vcap{display:grid;margin:10px 18px 0;font-size:14px;line-height:1.4;color:var(--teal-deep)}
-  .dfig .vcap>span{grid-area:1/1;opacity:0;transition:opacity .35s ease}
-  .dfig .vcap>span.cur{opacity:1}
-  .dfig .saved-m{display:block;flex-basis:100%;font-size:14px;font-weight:600;color:var(--teal-deep)}
-  .dfig .df-intro>.label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-  .dfig .m-only{display:inline}
-  .dfig .ga-miss{display:none}
-  .dfig .ga-card{padding:16px 16px 18px}
-  .dfig .ga-text{font-size:16px;line-height:1.65}
-  .dfig .ga-notes li{padding:8px 0 8px 26px;font-size:14.5px}
-  .dfig .ga-notes li::before{top:10px}
-  .dfig .ga-end{margin-top:12px;font-size:16px}
-  .dfig .rg{padding:10px 0 11px}
-  .dfig .t{font-size:16px}
-  .dfig .t.line{font-size:17.5px}
-  .dfig .chip-r{padding:7px 12px;font-size:14px}
-  .dfig .lg-r{gap:2px;padding:9px 0 10px;font-size:14.5px}
-  .dfig .lg-r .a::before{content:attr(data-s) ": "}
-  .dfig .lg-line{margin-top:20px;font-size:22px}
-  .dfig .fun-note{display:none}
+  .dfig .lg-line{margin-top:20px;font-size:23px}
 }

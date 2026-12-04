@@ -189,7 +189,7 @@
       });
       var meters = {};
       $$('[data-meter]', el).forEach(function (m) {
-        meters[m.getAttribute('data-meter')] = { box: m, v: $('.v', m), steps: [], shown: '', fmt: m.getAttribute('data-fmt') };
+        meters[m.getAttribute('data-meter')] = { box: m, v: $('.v', m), steps: [], shown: '', fmt: m.getAttribute('data-fmt'), max: parseFloat(m.getAttribute('data-max')) || 0 };
       });
       $$('[data-add]', el).forEach(function (s) {
         var parts = s.getAttribute('data-add').split(':');
@@ -229,6 +229,7 @@
             : (m.fmt === 'n' ? Math.round(total).toLocaleString('en-GB') : fmtMinutes(total));
           if (text !== m.shown) { m.v.textContent = text; m.shown = text; }
           m.box.classList.toggle('zero', total < 0.5);
+          if (m.max) m.box.style.setProperty('--p', Math.min(1, total / m.max).toFixed(4));   /* a bar that fills with the clock */
         });
 
         chapters.forEach(function (c, i) {
