@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
-<title>How Eglur handles data — Eglur</title>
+<title>How Eglur handles data | Eglur</title>
 <meta name="description" content="How Eglur handles office data: what it holds, how each office is kept separate, how language models are used, where data lives, and what is never collected.">
 <link rel="canonical" href="https://www.eglurtech.com/data">
-<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#286A6C">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:site_name" content="Eglur">
-<meta property="og:title" content="How Eglur handles data — Eglur">
+<meta property="og:title" content="How Eglur handles data | Eglur">
 <meta property="og:description" content="How Eglur handles office data: what it holds, how each office is kept separate, how language models are used, where data lives, and what is never collected.">
 <meta property="og:url" content="https://www.eglurtech.com/data">
 <meta property="og:type" content="website">
@@ -48,7 +48,7 @@
 <p class="label ld" data-nosnippet>Trust and data</p>
 <h1 class="ld">How Eglur handles your office’s data<span class="stop ld-dot">.</span></h1>
 <p class="lede ld d1">The plain-English version. Eglur is in development, so these are the commitments every office will get, written down before the first one signs up.</p>
-<p class="meta ld d2">Last updated 3 December 2026 · Questions: <a href="mailto:security@eglurtech.com">security@eglurtech.com</a></p>
+<p class="meta ld d2">Last updated 4 December 2026 · Questions: <a href="mailto:security@eglurtech.com">security@eglurtech.com</a></p>
 </div></section>
 
 <div class="wrap">
@@ -56,7 +56,7 @@
 
 <div class="flow" role="group" aria-label="What happens to an office’s material">
 <div><p class="k">Stays in your workspace</p><p>Your issues, agreed lines, drafts, diary and record. Visible only to the people your office invites.</p></div>
-<div><p class="k">Sent to a language model, then forgotten</p><p>Only the text a task needs, under terms where the model provider keeps nothing and trains on nothing.</p></div>
+<div><p class="k">Sent to a language model</p><p>Only the text a task needs, never used for training. Before any office data is sent, the provider will keep none of it.</p></div>
 <div><p class="k never">Never collected</p><p>Constituents’ casework, and health, housing or immigration details. Casework stays in your casework system.</p></div>
 </div>
 
@@ -98,10 +98,24 @@
 <ul class="sts"><li><b>Passkeys from day one:</b> sign-in that can’t be phished, and is easier than a password.</li><li><b>Sessions expire,</b> and a lost phone or laptop can be signed out remotely in one step.</li><li><b>Leavers lose access immediately</b> when they leave the office.</li><li><b>Eglur’s own team has no standing access</b> to your data. Support access needs your office’s permission, is limited in time, and appears in your audit log.</li><li><b>A tamper-evident audit log</b> records who did what and when, and your office can read it.</li><li class="plan"><span class="sr">Planned: </span><b>Single sign-on</b> with Microsoft work accounts. <span class="when">Planned</span></li></ul>
 </section>
 <section class="dsec" id="ai"><h2>How Eglur uses language models</h2>
-<p class="lead">Language models draft and summarise. People decide. These rules hold for every request Eglur sends to a model.</p><ul class="sts"><li><b>One gateway</b> for every model request, so each one can be logged, tested and controlled in one place.</li><li><b>Zero data retention:</b> the model provider stores nothing and trains on nothing. Any narrow exception, such as abuse monitoring required by law, will be stated here in full.</li><li><b>Only the text a task needs is sent,</b> never contacts, diaries or case details it doesn’t need.</li><li><b>Answers cite their sources,</b> and Eglur checks that each citation points to a real document.</li><li><b>Text from the news, documents and emails is treated as information, never as instructions,</b> so hidden commands in a web page or an email can’t steer the model.</li><li><b>Models propose and never act.</b> Suggested text stays marked as a suggestion until a person checks it, and nothing is sent or published without approval.</li><li><b>If a model provider is unavailable,</b> everything except drafting keeps working, and providers can be switched.</li></ul>
+<p class="lead">Language models draft and summarise. People decide. These rules hold for every request Eglur sends to a model.</p><ul class="sts"><li><b>One gateway</b> for every model request, so each one can be logged, tested and controlled in one place.</li><li><b>Never used for training.</b> The model provider doesn’t train on anything Eglur sends.</li><li><b>Public information only, for now.</b> No office data is sent to a model until the step below is done.</li><li class="plan"><span class="sr">Planned: </span><b>Zero data retention:</b> a written agreement that the model provider keeps nothing once a request is answered, with any narrow exception, such as misuse monitoring required by law, stated here in full. Where the model runs will be published here too. <span class="when">Before any office data</span></li><li><b>Only the text a task needs is sent,</b> never contacts, diaries or case details it doesn’t need.</li><li><b>Answers cite their sources,</b> and Eglur checks that each citation points to a real document.</li><li><b>Text from the news, documents and emails is treated as information, never as instructions,</b> so hidden commands in a web page or an email can’t steer the model.</li><li><b>Models propose and never act.</b> Suggested text stays marked as a suggestion until a person checks it, and nothing is sent or published without approval.</li><li><b>If a model provider is unavailable,</b> everything except drafting keeps working, and providers can be switched.</li></ul>
 </section>
 <section class="dsec" id="where"><h2>Where your data lives</h2>
-<ul class="sts"><li><b>Hosted in the UK,</b> and encrypted in transit and at rest.</li><li><b>Backups are encrypted,</b> and restored regularly to prove they work.</li><li><b>No advertising, no data sales,</b> and no paid or sponsored content.</li><li class="plan"><span class="sr">Planned: </span><b>Every supplier listed:</b> each company that processes your data, what it does and where it operates, published on this page. <span class="when">Before the first pilot</span></li></ul>
+<ul class="sts"><li><b>Stored in the UK,</b> in London, and encrypted in transit and at rest. Requests to the language model are handled by the model provider, listed below.</li><li><b>Backups are encrypted,</b> and restored regularly to prove they work.</li><li><b>No advertising, no data sales,</b> and no paid or sponsored content.</li></ul>
+<p class="lead sup-lead" id="suppliers"><b>Every supplier:</b> each company that processes data for Eglur, what it does and where it operates.</p>
+<table class="tbl sup">
+<thead><tr><th scope="col">Supplier</th><th scope="col">What it does for Eglur</th><th scope="col">Where</th></tr></thead>
+<tbody>
+<tr><td>Supabase</td><td data-l="What it does">Eglur’s database: the public record now, and each office’s own data from the pilot</td><td data-l="Where">London, UK</td></tr>
+<tr><td>Supabase</td><td data-l="What it does">Messages and Eglur Daily sign-ups sent from this website</td><td data-l="Where">[CHECK-SUPABASE]</td></tr>
+<tr><td>Anthropic</td><td data-l="What it does">The language model: drafts and summaries, and choosing items for Eglur Daily. It receives public information, and an Eglur Daily subscriber’s area and topics, never their name or email address</td><td data-l="Where">United States</td></tr>
+<tr><td>GitHub</td><td data-l="What it does">Hosts this website, and runs the daily jobs that read the public record and send Eglur Daily</td><td data-l="Where">United States</td></tr>
+<tr><td>Google</td><td data-l="What it does">A private sheet of contact messages and Eglur Daily sign-ups, and sending Eglur Daily emails</td><td data-l="Where">United States</td></tr>
+<tr><td>Microsoft 365</td><td data-l="What it does">Email to eglurtech.com addresses</td><td data-l="Where">[CHECK-MICROSOFT]</td></tr>
+<tr><td>postcodes.io</td><td data-l="What it does">Turns an Eglur Daily postcode into a council area and constituency</td><td data-l="Where">United Kingdom</td></tr>
+<tr class="plan"><td>Vercel</td><td data-l="What it does">Will run the Eglur app for pilot offices</td><td data-l="Where">London, UK</td></tr>
+</tbody>
+</table>
 </section>
 <section class="dsec" id="casework"><h2>Casework</h2>
 <ul class="sts"><li><b>The first release holds no constituent casework.</b></li><li><b>Possible casework is left alone.</b> If Eglur sees mail that looks like an individual’s case, it labels it and leaves it in your mailbox, untouched and never imported.</li><li class="plan"><span class="sr">Planned: </span><b>Casework support in stages:</b> first links to your existing casework system, then anonymised themes, then fuller support, each only after legal review and independent security checks. <span class="when">Later</span></li></ul>
@@ -128,7 +142,7 @@
 <p class="lead">If you think you’ve found a vulnerability in Eglur or this website, email <a href="mailto:security@eglurtech.com">security@eglurtech.com</a>.</p><ul class="sts"><li><b>Give us reasonable time</b> to fix it before sharing it.</li><li><b>Don’t access, change or keep</b> data that isn’t yours.</li><li><b>Good faith is protected:</b> we won’t take action against research that follows these rules.</li><li><b>A machine-readable contact</b> is at <a href="/.well-known/security.txt">/.well-known/security.txt</a>.</li></ul>
 </section>
 
-<p class="updated">Last updated 3 December 2026.</p>
+<p class="updated">Last updated 4 December 2026.</p>
 </div>
 </div>
 </div>
