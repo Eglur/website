@@ -542,6 +542,9 @@ textarea.inp{min-height:184px;resize:vertical}
 .flinks a{color:var(--ink-2);text-decoration:none}
 .flinks a:hover{color:var(--ink);text-decoration:underline}
 .fine{width:100%;margin:0}
+.legal{width:100%;margin:0;padding-top:20px;border-top:1px solid var(--hair);font:400 12px/1.6 var(--mono);letter-spacing:.02em;color:var(--muted)}
+.legal span:not(.sep){white-space:nowrap}
+@media (max-width:600px){.legal span:not(.sep){display:block;white-space:normal}.legal .sep{display:none}}
 
 @starting-style{
   .js .case [data-at].on{opacity:0;transform:translateY(8px)}
