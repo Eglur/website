@@ -262,7 +262,7 @@ def render_email(items: list[dict], sub: dict, geo: dict, today: dt.date) -> tup
             f'{esc(headline)}<span style="color:#286A6C">.</span></h1>'
             f'<p style="margin:0;font-size:15px;color:#3D4A49">{esc(sub_line)}</p>'
             + section("Today", now) + section("Coming up", ahead) +
-            '<p style="margin:30px 0 0;font-size:13px;line-height:1.6;color:#5F6B6A">Summaries are written by AI and can be wrong, so every item links to the official record. '
+            '<p style="margin:30px 0 0;font-size:13px;line-height:1.6;color:#5F6B6A">Summaries are written by a language model and can be wrong, so every item links to the official record. '
             'Reply to this email to change what you follow.</p>')
     council_note = ""
     covered = {x["name"] for x in councils_for(geo)}
@@ -276,7 +276,7 @@ def render_email(items: list[dict], sub: dict, geo: dict, today: dt.date) -> tup
     html_doc = frame(body + council_note, f"{subject_line(keep)}" if keep else "Your briefing")
     text = "\n".join([f"{day}: {headline}.", ""] + [
         f"- {where_label(i)}: {heading(i)}\n  {i['summary']}\n  {i.get('why', '')}\n  {i['url']}" for i in keep
-    ] + ["", "Reply to change what you follow. Unsubscribe: {{UNSUBSCRIBE}}"])
+    ] + ["", "Reply to change what you follow. Unsubscribe: {{UNSUBSCRIBE}}", "", "Eglur Technologies Ltd · Registered in England and Wales, company number 17624540 · Registered office: 128 City Road, London EC1V 2NX"])
     return subject_line(keep), html_doc, text
 
 
@@ -290,8 +290,8 @@ def frame(inner: str, preheader: str) -> str:
             '<tr><td style="padding:0 6px 22px"><a href="https://www.eglurtech.com/"><img src="https://www.eglurtech.com/img/email-wordmark.png" width="96" height="39" alt="eglur." style="display:block;border:0;outline:none;width:96px;height:39px"></a></td></tr>'
             f'<tr><td style="background:#FFFFFF;border-radius:16px;padding:36px 34px;font-family:Arial,Helvetica,sans-serif">{inner}</td></tr>'
             '<tr><td style="padding:22px 6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#5F6B6A">'
-            'Eglur Technologies. Eglur is Welsh for clear.<br>Built from official records published by UK Parliament (Open Parliament Licence), '
-            'the Senedd, the Scottish Parliament, the Northern Ireland Assembly and councils under their open licences. <a href="{{UNSUBSCRIBE}}" style="color:#5F6B6A">Unsubscribe</a></td></tr>'
+            'Eglur is Welsh for clear.<br>Built from official records published by UK Parliament (Open Parliament Licence), '
+            'the Senedd, the Scottish Parliament, the Northern Ireland Assembly and councils under their open licences. <a href="{{UNSUBSCRIBE}}" style="color:#5F6B6A">Unsubscribe</a><br><br>Eglur Technologies Ltd · Registered in England and Wales, company number 17624540 · Registered office: 128 City Road, London EC1V 2NX</td></tr>'
             '</table></td></tr></table></body></html>')
 
 

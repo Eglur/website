@@ -162,7 +162,7 @@ class TestPipeline(Base):
         self.assertIn('What needs you today<span class="stop">.</span>', html)
         self.assertIn('<p class="label decide">Needs you today</p>', html)
         self.assertIn('<p class="label">Worth knowing</p>', html)
-        self.assertEqual(html.count("AI-drafted · check the source"), 4)
+        self.assertEqual(html.count("Drafted by a language model · check the source"), 4)
         self.assertIn("clarity for public servants", html)
         self.assertIn("Eglur is Welsh for clear", html)
         self.assertIn("Morning briefing · Friday 27 November 2026", html)
@@ -175,21 +175,21 @@ class TestPipeline(Base):
     def test_ai_outage_falls_back(self):
         FakeClaude.fail_batches = {1}
         html = self.run_pipeline()
-        self.assertIn("AI step failed", html)
+        self.assertIn("language-model step failed", html)
         self.assertIn("Matched:", html)
 
     def test_json_text_reply_is_accepted(self):
         FakeClaude.reply_as_text = True
         html = self.run_pipeline()
-        self.assertNotIn("AI step failed", html)
-        self.assertEqual(html.count("AI-drafted · check the source"), 4)
+        self.assertNotIn("language-model step failed", html)
+        self.assertEqual(html.count("Drafted by a language model · check the source"), 4)
 
     def test_keyword_only_mode(self):
         html = self.run_pipeline(use_ai=False)
         self.assertEqual(FakeClaude.calls, [])
         self.assertIn("Keyword-only mode", html)
         self.assertIn("Keyword match", html)
-        self.assertNotIn("AI-drafted", html)
+        self.assertNotIn("Drafted by a language model", html)
         self.assertNotIn("TEST ONLY", html)
 
     def test_escaping(self):
@@ -383,7 +383,7 @@ class TestMemberVoice(Base):
         html = monitor.card(it)
         self.assertIn("Connects to</span>Your 11 Nov statement on ambulance waits", html)
         self.assertIn('data-copy="Ambulance waits in &quot;west Wales&quot; must end."', html)
-        self.assertIn("Draft post · AI, edit before use", html)
+        self.assertIn("Draft post · drafted by a language model, edit before use", html)
 
     def test_statements_section_and_copy_script(self):
         html = monitor.render_digest([], 0, "Office", "2026-11-27", "2026-11-26", 6, "./",

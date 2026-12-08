@@ -303,7 +303,7 @@ function ackEmail_(m) {
     'and we\'ll reply to you personally.</p>' +
     '<p style="margin:0;font-size:17px;line-height:1.6;color:#3D4A49">Need to add something? Just reply to this email.</p>';
   var text = "Thanks for getting in touch.\n\nYour message has reached us. We read every message, and we'll reply to you personally.\n\n" +
-    'Need to add something? Just reply to this email.\n\nEglur Technologies. Eglur is Welsh for clear.\n' +
+    'Need to add something? Just reply to this email.\n\nEglur is Welsh for clear.\nEglur Technologies Ltd · Registered in England and Wales, company number 17624540 · Registered office: 128 City Road, London EC1V 2NX\n' +
     "You're getting this because this address was entered on the contact form at eglurtech.com. If that wasn't you, " +
     "ignore this email and you won't hear from us again.";
   return { to: m.email, from: contactFrom_(), name: 'Eglur', replyTo: prop_('CONTACT_TO') || CONTACT_TO, subject: 'We got your message', text: text,
@@ -483,8 +483,9 @@ function frame_(inner, preheader, unsub, foot) {
     '<tr><td style="padding:0 6px 22px">' + wordmark_(26) + '</td></tr>' +
     '<tr><td style="background:#FFFFFF;border-radius:16px;padding:40px 36px;font-family:Arial,Helvetica,sans-serif">' + inner + '</td></tr>' +
     '<tr><td style="padding:22px 6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#5F6B6A">' +
-    'Eglur Technologies. Eglur is Welsh for clear.<br>' +
+    'Eglur is Welsh for clear.<br>' +
     (foot ? esc_(foot) : 'You signed up at eglurtech.com/daily. <a href="' + unsub + '" style="color:#5F6B6A">Unsubscribe</a>') +
+    '<br><br>Eglur Technologies Ltd · Registered in England and Wales, company number 17624540 · Registered office: 128 City Road, London EC1V 2NX' +
     '</td></tr>' +
     '</table></td></tr></table></body></html>';
 }

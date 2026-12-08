@@ -979,10 +979,10 @@ def card(it: dict) -> str:
     if it.get("link"):
         parts.append(f'<p class="link"><span class="k">Connects to</span>{esc(it["link"])}</p>')
     if it.get("post"):
-        parts.append(f'<div class="post"><div class="post-head"><span class="k">Draft post · AI, edit before use</span>'
+        parts.append(f'<div class="post"><div class="post-head"><span class="k">Draft post · drafted by a language model, edit before use</span>'
                      f'<button type="button" class="copy" data-copy="{esc(it["post"])}">Copy</button></div>'
                      f'<p>{esc(it["post"])}</p><span class="count">{len(it["post"])}/280</span></div>')
-    tag = ('<span class="ai">AI-drafted · check the source</span>' if it.get("ai")
+    tag = ('<span class="ai">Drafted by a language model · check the source</span>' if it.get("ai")
            else "<span>Keyword match</span>")
     parts.append(f'<div class="src">{tag}<a href="{esc(it["url"])}" target="_blank" rel="noopener">Official record ↗</a></div>')
     parts.append("</article>")
@@ -1017,7 +1017,7 @@ def page(title: str, main: str, root: str) -> str:
 <p class="fine">Built from public data published by UK Parliament under the
 <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Open Parliament Licence v3.0</a>
 and by the Senedd under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence</a>.
-Summaries are drafted by AI and can be wrong, so every item links to the official record.</p>
+Summaries are drafted by a language model and can be wrong, so every item links to the official record.</p>
 <p class="fine">In development · Eglur is Welsh for clear</p>
 <p class="legal"><span>Eglur Technologies Ltd</span><span class="sep" aria-hidden="true"> · </span><span>Registered in England and Wales</span><span class="sep" aria-hidden="true"> · </span><span>Company number 17624540</span><span class="sep" aria-hidden="true"> · </span><span>Registered office: 128&nbsp;City&nbsp;Road, London&nbsp;EC1V&nbsp;2NX</span></p>
 </div></footer>
@@ -1141,10 +1141,10 @@ def run(profile: dict, today: dt.date, days: int, use_ai: bool, extra_note: str 
     note = ""
     if use_ai:
         if assess(shortlist, profile, statements):
-            note = "Part of today's AI step failed, so some items below are keyword matches only."
+            note = "Part of today's language-model step failed, so some items below are keyword matches only."
     else:
         assess_without_ai(shortlist)
-        note = "Keyword-only mode: no AI ranking or explanations in this briefing yet."
+        note = "Keyword-only mode: no language-model ranking or explanations in this briefing yet."
     note = " ".join(x for x in (extra_note, note) if x)
 
     args = (shortlist, scanned, profile["office"]["name"], today.isoformat(), since, f.get("min_score", 6))
