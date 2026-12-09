@@ -110,6 +110,7 @@ a:hover{color:var(--ink)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .say{display:flex;align-items:center;gap:12px;margin-top:52px;font-size:15px;color:var(--muted)}
 .meta{margin-top:28px;font:400 13px/1.5 var(--mono);color:var(--muted)}
+.hero p.meta{max-width:110ch;text-wrap:balance}
 .meta a{color:var(--muted)}
 .ld-line{display:inline-block}
 .ld-line,.ld-dot,.ld{animation:ld-rise .95s var(--ease) both}
