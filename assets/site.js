@@ -437,6 +437,49 @@
 
     $$('[data-demo]').forEach(initDemo);
 
+    /* ---------- Office tabs: one task for each kind of office ----------
+       Without this script every panel shows, one after another, each under its own heading. */
+    function initTabs(box) {
+      var list = $('[role="tablist"]', box), tabs = $$('[role="tab"]', box);
+      if (!list || !tabs.length) return;
+      var panels = tabs.map(function (t) { return doc.getElementById(t.getAttribute('aria-controls')); });
+      function show(i, focus) {
+        tabs.forEach(function (t, k) {
+          var on = k === i;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          panels[k].hidden = !on;
+          panels[k].classList.toggle('in', on && !reduce.matches);
+        });
+        if (focus) tabs[i].focus();
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { show(i, false); });
+        t.addEventListener('keydown', function (e) {
+          var n = tabs.length, to = -1;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') to = (i + 1) % n;
+          else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') to = (i - 1 + n) % n;
+          else if (e.key === 'Home') to = 0;
+          else if (e.key === 'End') to = n - 1;
+          if (to < 0) return;
+          e.preventDefault();
+          show(to, true);
+        });
+      });
+      list.hidden = false;
+      box.classList.add('on');
+      show(0, false);
+    }
+    $$('[data-tabs]').forEach(initTabs);
+
+    /* ---------- "Watch it answer": open the film at that chapter ---------- */
+    $$('a[data-film-ch]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var btn = $$('#film .film-ch button')[+a.getAttribute('data-film-ch')];
+        if (btn) window.setTimeout(function () { btn.click(); }, 0);
+      });
+    });
+
     /* ---------- Contact form: saved to our database, which emails it on to us ----------
        The public key can only add a message; it can't read any back. */
     function initContact(form) {
@@ -447,8 +490,9 @@
                      organisation: doc.getElementById('cf-org'), message: doc.getElementById('cf-message') };
       var fails = $$('[data-fail]', form);
 
-      /* "Join an early conversation" links here with ?about=conversation */
+      /* "Book a demo" links here with ?about=demo, which is the "conversation" topic */
       var about = (/[?&]about=([a-z-]{1,40})/.exec(window.location.search) || [])[1];
+      if (about === 'demo') about = 'conversation';
       $$('input[name="topic"]', form).forEach(function (r) { if (r.value === about) r.checked = true; });
 
       /* which of our pages they came from, so the reply can pick up the thread */

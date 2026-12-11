@@ -1051,3 +1051,60 @@ html:not(.js) .dfig .rw .old{display:none}
   .dfig .doc-key,.dfig .vtools .sk{display:none}
   .dfig .doc-p{padding-bottom:12px;font-size:16px;line-height:1.6}
 }
+
+/* ---------- The six tools: one name, one line each (home hero and product page) ---------- */
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px}
+.tool{padding-top:22px;border-top:1px solid var(--hair)}
+.tool h2,.tool h3{margin:0 0 10px;font-size:clamp(22px,2vw,26px);line-height:1.2;letter-spacing:-.015em}
+.tool p{max-width:36ch;margin:0;font-size:16.5px;line-height:1.55;color:var(--ink-2)}
+.tool a{display:inline-block;margin-top:12px;font-size:15px;font-weight:600;color:var(--teal-deep);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.tool a:hover{color:var(--ink)}
+.hero .tools{margin-top:60px}
+.tools-note{margin-top:28px;font-size:15px;line-height:1.5;color:var(--muted)}
+.tools-note a{font-weight:600;white-space:nowrap}
+@media (max-width:900px){.tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}.hero .tools{margin-top:48px}}
+@media (max-width:560px){.tools{grid-template-columns:1fr;gap:22px}.tool{padding-top:16px}.tool h2,.tool h3{margin-bottom:6px;font-size:21px}.tool p{font-size:16px}}
+
+/* ---------- Every office: four tabs, one task each ----------
+   Without the script, every panel shows in turn under its own heading. */
+.otab-list{display:flex;flex-wrap:wrap;gap:0 40px;border-bottom:1px solid var(--hair)}
+.otab-list[hidden]{display:none}
+.otab{position:relative;margin:0 0 -1px;padding:14px 0 15px;border:0;border-bottom:2px solid transparent;background:none;font:600 16px/1.3 var(--sans);color:var(--muted);text-align:left;cursor:pointer;transition:color .2s,border-color .2s}
+.otab:hover{color:var(--ink)}
+.otab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--teal)}
+.otab:focus-visible{outline-offset:2px}
+.opanel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;padding-top:44px}
+.opanel[hidden]{display:none}
+.opanel:focus-visible{outline-offset:8px}
+.otabs:not(.on) .opanel + .opanel{margin-top:48px;border-top:1px solid var(--hair)}
+.op-name{margin:0 0 10px;font:500 15px/1.4 var(--sans);color:var(--teal-deep)}
+.otabs.on .op-name{display:none}
+.op-who h3{margin:0 0 14px;font-size:clamp(26px,2.6vw,34px);line-height:1.15;letter-spacing:-.02em}
+.op-who p{max-width:38ch;font-size:17px;line-height:1.6;color:var(--ink-2)}
+.op-k{display:block;margin-bottom:10px;font:500 13px/1.4 var(--mono);color:var(--muted)}
+.op-ask{max-width:44ch;margin:0 0 22px;font-size:clamp(19px,1.7vw,22px);line-height:1.45;letter-spacing:-.01em;color:var(--ink)}
+.op-steps{margin:0;padding:0;list-style:none;counter-reset:op;border-top:1px solid var(--ink)}
+.op-steps li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:14px 0 15px;border-bottom:1px solid var(--hair);counter-increment:op}
+.op-steps li::before{content:counter(op);font:500 13px/1 var(--mono);color:var(--teal)}
+.op-steps p{font-size:16.5px;line-height:1.55;color:var(--ink)}
+.op-src{font:400 12.5px/1.4 var(--mono);color:var(--muted);white-space:nowrap}
+.op-end{margin-top:18px;font-size:16px;font-weight:600;color:var(--teal-deep)}
+.op-note{margin-top:40px;font:400 12.5px/1.4 var(--mono);color:var(--muted)}
+.opanel.in{animation:op-in .35s var(--ease) both}
+@keyframes op-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.opanel.in{animation:none}}
+@media (max-width:900px){
+  .opanel{grid-template-columns:1fr;gap:28px;padding-top:32px}
+  .op-steps li{grid-template-columns:24px minmax(0,1fr)}
+  .op-src{grid-column:2;white-space:normal}
+}
+@media (max-width:640px){
+  .otab-list{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;border-bottom:0}
+  .otab{margin:0;padding:12px 0 13px;border-bottom:1px solid var(--hair);font-size:15px}
+  .otab[aria-selected="true"]{border-bottom:2px solid var(--teal);padding-bottom:12px}
+}
+
+/* ---------- Product: four kinds of office ---------- */
+.cols4{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}
+@media (max-width:1100px){.cols4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.cols4{grid-template-columns:1fr}}
