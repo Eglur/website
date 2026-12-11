@@ -27,8 +27,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-serif-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20261204">
+<link rel="stylesheet" href="/assets/site.css?v=20261211">
+<link rel="stylesheet" href="/assets/film.css?v=20261210">
 <script src="/assets/site.js?v=20261204"></script>
+<script src="/assets/film.js?v=20261210" defer></script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.eglurtech.com/#site", "name": "Eglur", "alternateName": ["Eglur Technologies", "eglurtech.com"], "url": "https://www.eglurtech.com/", "publisher": {"@id": "https://www.eglurtech.com/#org"}, "inLanguage": "en-GB"}, {"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.eglurtech.com/#org", "name": "Eglur", "legalName": "Eglur Technologies Ltd", "url": "https://www.eglurtech.com/", "sameAs": ["https://www.linkedin.com/company/eglur-technologies"], "logo": "https://www.eglurtech.com/img/logo.png", "email": "contact@eglurtech.com", "description": "Eglur is the workspace for the offices of elected representatives."}]</script>
 </head>
 <body>
@@ -66,9 +68,19 @@
 </div></section>
 
 <div class="glimpse"><div class="wrap ld d4">
-<figure>
-<div class="frame"><img src="/img/today.webp" width="1600" height="1000" alt="Eglur's Today screen for a Senedd office: three decisions waiting, four engagements and five new developments, with sample data." fetchpriority="high"></div>
-<figcaption class="cap"><span>Today, for a Senedd office.</span><span class="mono">Sample data</span></figcaption>
+<figure class="film" id="film" aria-labelledby="film-t">
+<p class="film-sr" id="film-t">A 42-second film of Eglur at work in a Senedd office, with sample data: searching the record, asking a question, researching an issue and drafting a statement that a person then approves.</p>
+<div class="film-bar">
+<ol class="film-ch">
+<li><button type="button"><span>Search</span><i><b></b></i></button></li>
+<li><button type="button"><span>Ask</span><i><b></b></i></button></li>
+<li><button type="button"><span>Research</span><i><b></b></i></button></li>
+<li><button type="button"><span>Draft</span><i><b></b></i></button></li>
+</ol>
+<button class="film-pp" type="button" aria-pressed="false"><span>Pause</span></button>
+</div>
+<div class="frame film-view"><img src="/img/today.webp" width="1600" height="1000" alt="Eglur's Today screen for a Senedd office, with sample data." fetchpriority="high"></div>
+<figcaption class="cap"><span class="film-cap">Each morning at 05:30, the office starts with what changed overnight.</span><span class="mono">Sample data · Aberwen is fictional</span></figcaption>
 </figure>
 </div></div>
 
@@ -276,6 +288,7 @@
 <p class="label">Mission</p>
 <h2 class="mission-title">Take the admin. Give back the human work<span class="stop">.</span></h2>
 <p class="big">Public service is human work: judgement, care and relationships. Eglur takes the searching, checking and filing, and gives that time back to people.</p>
+<p class="later"><b>Coming later: casework.</b> It follows once it has been legally reviewed and independently tested. The first release leaves cases untouched.</p>
 
 <figure class="case" data-nosnippet data-duration="46" aria-labelledby="case-title" aria-describedby="case-summary">
 <div class="case-top">
@@ -289,8 +302,8 @@
 </div>
 </div>
 <div class="case-meters" data-at="0" data-off="36.5" aria-hidden="true">
-<div class="meter" data-meter="hand"><span class="k">By hand</span><span class="v">2h 55m</span></div>
-<div class="meter eg" data-meter="eglur"><span class="k">With Eglur</span><span class="v">36 min</span></div>
+<div class="meter" data-meter="hand"><span class="k">By hand</span><span class="v">1h 40m</span></div>
+<div class="meter eg" data-meter="eglur"><span class="k">With Eglur</span><span class="v">27 min</span></div>
 </div>
 </div>
 
@@ -308,21 +321,21 @@
 <p>MP, 4 Feb: raised in a Westminster debate<br>Councillor, 10 Jan: asked at full council</p>
 </div>
 <div class="srows">
-<div class="srow" data-at="21" data-add="eglur:15"><span>Question drafted from agreed lines</span><span class="tm">15 min</span></div>
+<div class="srow" data-at="21" data-add="eglur:8"><span>Question drafted from agreed lines</span><span class="tm">8 min</span></div>
 <div class="srow" data-at="28" data-add="eglur:2"><span>Chase set for the deadline</span><span class="tm">2 min</span></div>
 </div>
 </div>
 <div class="cw-r">
 <div class="lst" data-at="1.2" data-off="14.9">
 <p class="lst-h">By hand</p>
-<div class="hrow" data-at="2" data-add="hand:10" data-min="10"><span class="tm">10 min</span><span class="lab">Log the email in the tracker</span></div>
+<div class="hrow" data-at="2" data-add="hand:5" data-min="5"><span class="tm">5 min</span><span class="lab">Log the email in the tracker</span></div>
 <div class="hrow" data-at="3.3" data-add="hand:40" data-min="40"><span class="tm">40 min</span><span class="lab">Search old emails and Hansard for past lines</span></div>
-<div class="hrow" data-at="4.7" data-add="hand:30" data-min="30"><span class="tm">30 min</span><span class="lab">Check it hasn’t already been asked</span></div>
-<div class="hrow" data-at="6.1" data-add="hand:45" data-min="45"><span class="tm">45 min</span><span class="lab">Draft a written question</span></div>
-<div class="hrow" data-at="7.6" data-add="hand:30" data-min="30"><span class="tm">30 min</span><span class="lab">Write the reply</span></div>
-<div class="hrow" data-at="9" data-add="hand:20" data-min="20"><span class="tm">20 min</span><span class="lab">Diary a chase for the answer</span></div>
+<div class="hrow" data-at="4.7" data-add="hand:15" data-min="15"><span class="tm">15 min</span><span class="lab">Check it hasn’t already been asked</span></div>
+<div class="hrow" data-at="6.1" data-add="hand:15" data-min="15"><span class="tm">15 min</span><span class="lab">Draft a written question</span></div>
+<div class="hrow" data-at="7.6" data-add="hand:20" data-min="20"><span class="tm">20 min</span><span class="lab">Write the reply</span></div>
+<div class="hrow" data-at="9" data-add="hand:5" data-min="5"><span class="tm">5 min</span><span class="lab">Diary a chase for the answer</span></div>
 <div class="hrow skipped" data-at="10.4"><span class="tm">skipped</span><span class="lab">See what the MP and the council have said</span></div>
-<div class="htot" data-at="11.4"><span>Start to finish</span><span class="v">2h 55m</span></div>
+<div class="htot" data-at="11.4"><span>Start to finish</span><span class="v">1h 40m</span></div>
 </div>
 <div class="lst" data-at="14.9">
 <p class="lst-h">With Eglur · a person approves</p>
@@ -333,8 +346,8 @@
 <p class="a">Answered 19 March: a drainage survey is planned.</p>
 </div>
 <div class="erow" data-at="18.4" data-add="eglur:2"><span class="chk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Not asked again this session</span><span class="tm">2 min</span></div>
-<div class="draftc" data-at="22.2" data-add="eglur:12">
-<div class="top"><span class="mk">Draft reply · sample data · <em>12 min</em></span><span class="appr" data-at="26.6" data-cls-at="27.6" data-cls="done"><span class="a1">Approve</span><span class="a2">Approved by the Member ✓</span></span></div>
+<div class="draftc" data-at="22.2" data-add="eglur:10">
+<div class="top"><span class="mk">Draft reply · sample data · <em>10 min</em></span><span class="appr" data-at="26.6" data-cls-at="27.6" data-cls="done"><span class="a1">Approve</span><span class="a2">Approved by the Member ✓</span></span></div>
 <p data-type data-type-from="22.6" data-type-to="26.2">Thank you for writing about Station Road. I raised flood defences with the Minister on <span class="cite">12 March</span>, and a drainage survey is planned. Our MP and a county councillor have raised it too, so I have asked for a start date and will work with them on it.</p>
 </div>
 </div>
@@ -342,9 +355,9 @@
 </div>
 
 <div class="sc sc-diff" data-scene data-from="30" data-to="36.5">
-<div class="drow hand" data-at="30.5"><span class="k">By hand</span><span class="dbar"><i></i><b>2h 55m</b></span></div>
-<div class="drow eg" data-at="31.3"><span class="k">With Eglur</span><span class="dbar"><i></i><b>36 min</b></span></div>
-<p class="dline" data-at="32.6">2h 19m back, for the constituent<span class="stop">.</span></p>
+<div class="drow hand" data-at="30.5"><span class="k">By hand</span><span class="dbar"><i></i><b>1h 40m</b></span></div>
+<div class="drow eg" data-at="31.3"><span class="k">With Eglur</span><span class="dbar"><i></i><b>27 min</b></span></div>
+<p class="dline" data-at="32.6">1h 13m back, for the constituent<span class="stop">.</span></p>
 <p class="dnote" data-at="33.4">Estimates for one case, not measurements · sample data</p>
 </div>
 
@@ -379,9 +392,9 @@
 
 <div class="case-ctrl">
 <button class="case-play" type="button" data-state="play" aria-label="Play the animation"><span class="ic" aria-hidden="true"><svg class="i-play" viewBox="0 0 16 16"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg><svg class="i-replay" viewBox="0 0 16 16"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5M3 2.6v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="case-play-txt">Play</span></button>
-<p class="case-note">Estimates for one case, not measurements. Sample data: no real constituent. Casework support like this comes later, after legal review and independent security checks; the first release leaves cases untouched.</p>
+<p class="case-note">Estimates for one case, not measurements. Sample data: no real constituent.</p>
 </div>
-<figcaption class="sr" id="case-summary">An animation with sample data, showing casework support planned for a later stage. A constituent emails about flooding on Station Road. By hand, logging the email, searching old emails and Hansard, checking the question hasn’t been asked, drafting a written question, writing the reply and diarying a chase take 2 hours 55 minutes, and nobody checks what the MP and the council have said. With Eglur, the email is linked to the issue, the Member’s question of 12 March and its answer are found, the same issue is found raised by the local MP and a county councillor, and a reply citing them is drafted for the Member to approve: 36 minutes, 2 hours 19 minutes less. The case is then logged to the office record as a local issue, with the constituent’s name, email and address left out.</figcaption>
+<figcaption class="sr" id="case-summary">An animation with sample data, showing casework support planned for a later stage. A constituent emails about flooding on Station Road. By hand, logging the email, searching old emails and Hansard, checking the question hasn’t been asked, drafting a written question, writing the reply and diarying a chase take 1 hour 40 minutes, and nobody checks what the MP and the council have said. With Eglur, the email is linked to the issue, the Member’s question of 12 March and its answer are found, the same issue is found raised by the local MP and a county councillor, and a reply citing them is drafted for the Member to approve: 27 minutes, 1 hour 13 minutes less. The case is then logged to the office record as a local issue, with the constituent’s name, email and address left out.</figcaption>
 </figure>
 
 <div class="commit">
@@ -409,7 +422,7 @@
 <div class="fd">
 <div><p class="label">Who’s building it</p><h2>The idea came from a Senedd office<span class="stop">.</span></h2><img class="fd-photo" src="/img/toby-middlemist-400.webp" srcset="/img/toby-middlemist-400.webp 400w, /img/toby-middlemist-800.webp 800w" sizes="(max-width: 900px) 160px, 220px" width="400" height="500" alt="Toby Middlemist, Eglur’s founder" loading="lazy" decoding="async"></div>
 <div class="fd-body">
-<p>I’m Toby Middlemist. During work experience in a Senedd office, I built a small tool for press briefings and draft questions. It showed me how much of a good team’s week goes on finding and checking things, and how much is lost when someone moves on.</p>
+<p>I’m Toby Middlemist. During a placement in a Senedd office, I built a small tool for press briefings and draft questions. It showed me how much of a good team’s week goes on finding and checking things, and how much is lost when someone moves on.</p>
 <p>Eglur is the tool I wish that office had: impartial, careful with data, and built to give time back to the people doing the work.</p>
 <p class="fd-sign">Toby Middlemist, founder</p>
 </div>
@@ -419,6 +432,7 @@
 <section class="contact ground" id="contact"><div class="wrap">
 <h2 class="promise"><span>Better information.</span> <span>Less administration.</span> <span>More public service<span class="stop">.</span></span></h2>
 <p class="sub">Our first design partners start in January. From February, working prototypes in MP, Senedd and council offices: free through the pilot, shaping what Eglur does.</p>
+<p class="sub pay">After the pilot, MPs can pay from IPSA’s office costs budget, which covers software.</p>
 <div class="offer-cta"><a class="biglink" href="/contact?about=design-partner">Become a design partner</a><a class="more" href="/contact">Or ask us anything <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </div></section>
 

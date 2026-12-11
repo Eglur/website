@@ -176,6 +176,7 @@ figure{margin:0}
 .contact{padding:136px 0 120px}
 .contact h2{max-width:14ch;margin:24px 0 28px;font-size:clamp(46px,6vw,80px);line-height:1;letter-spacing:-.02em}
 .contact .sub{max-width:48ch;margin:0 0 40px;font-size:20px;color:var(--ink-2)}
+.contact .sub + .sub.pay{margin-top:-28px;font-size:17px;color:var(--muted)}
 .biglink{font-family:var(--serif);font-size:clamp(28px,3.4vw,44px);color:var(--ink);text-decoration:none;background:linear-gradient(var(--teal),var(--teal)) 0 100%/100% 2px no-repeat;padding-bottom:4px;transition:color .2s,background-size .4s var(--ease)}
 .biglink:hover{color:var(--teal-deep);background-size:0 2px;background-position:100% 100%}
 
@@ -261,16 +262,18 @@ figure{margin:0}
 
 /* scene: the difference */
 .sc-diff{padding-top:8px}
+.later{max-width:62ch;margin:22px 0 0;padding:12px 16px;border-left:2px solid var(--mint);background:rgba(252,255,254,.06);font-size:17px;line-height:1.5}
+.later b{font-weight:600}
 .drow{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:center;gap:24px;margin-bottom:18px}
 .drow .k{font-size:17px;color:var(--t2)}
 .dbar{position:relative;display:block;height:54px}
 .dbar i{position:absolute;inset:0 auto 0 0;border-radius:2px;transform-origin:left;transition:transform 1.2s var(--ease)}
 .drow.hand .dbar i{width:100%;background:rgba(252,255,254,.94)}
-.drow.eg .dbar i{width:20.6%;background:var(--mint)}
+.drow.eg .dbar i{width:27%;background:var(--mint)}
 .js .drow:not(.on) .dbar i{transform:scaleX(0)}
 .dbar b{position:absolute;top:50%;font:400 30px/1 var(--serif);transform:translateY(-50%);transition:opacity .5s ease .7s}
 .drow.hand .dbar b{right:18px;color:var(--teal-deep)}
-.drow.eg .dbar b{left:calc(20.6% + 18px);color:var(--paper)}
+.drow.eg .dbar b{left:calc(27% + 18px);color:var(--paper)}
 .js .drow:not(.on) .dbar b{opacity:0;transition-delay:0s}
 .dline{margin-top:44px;font:400 clamp(32px,3.8vw,50px)/1.1 var(--serif);letter-spacing:-.01em;color:var(--mint)}
 .dnote{margin-top:16px;font:500 12px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--t2)}
