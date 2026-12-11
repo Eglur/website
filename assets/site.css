@@ -1114,3 +1114,8 @@ html:not(.js) .dfig .rw .old{display:none}
 .casework .case{margin-top:8px}
 .mission .later a{color:var(--paper);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap}
 .mission .later a:hover{color:var(--mint)}
+
+/* ---------- Four tools: one row on wide screens ---------- */
+.tools.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 40px}
+@media (max-width:1100px){.tools.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tools.four{grid-template-columns:1fr}}
