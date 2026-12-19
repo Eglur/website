@@ -472,6 +472,22 @@
     }
     $$('[data-tabs]').forEach(initTabs);
 
+    /* ---------- Films: the morning film plays while it's on screen, never for reduced motion,
+       and stays paused once someone pauses it ---------- */
+    $$('video[data-autoplay]').forEach(function (v) {
+      if (reduce.matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+      if (!('IntersectionObserver' in window)) return;
+      var wanted = true, ours = false;
+      v.addEventListener('pause', function () { if (!ours) wanted = false; ours = false; });
+      v.addEventListener('play', function () { wanted = true; });
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting && wanted && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          else if (!e.isIntersecting && !v.paused) { ours = true; v.pause(); }
+        });
+      }, { threshold: 0.3 }).observe(v);
+    });
+
     /* ---------- "Watch it answer": open the film at that chapter ---------- */
     $$('a[data-film-ch]').forEach(function (a) {
       a.addEventListener('click', function () {

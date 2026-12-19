@@ -1119,3 +1119,9 @@ html:not(.js) .dfig .rw .old{display:none}
 .tools.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 40px}
 @media (max-width:1100px){.tools.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.tools.four{grid-template-columns:1fr}}
+
+/* Films: the morning film at the top, the casework film on the product page */
+.frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#f2f4f3}
+.casework .vcase{margin:40px 0 0}
+.casework .vcase .frame{border-color:transparent}
+.casework .vcase .cap{color:inherit}
