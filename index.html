@@ -27,7 +27,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-serif-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20261211d">
+<link rel="stylesheet" href="/assets/site.css?v=20261219a">
 <link rel="stylesheet" href="/assets/film.css?v=20261210">
 <script src="/assets/site.js?v=20261211"></script>
 <script src="/assets/film.js?v=20261210" defer></script>
@@ -61,11 +61,12 @@
 <div class="tool"><h2>Draft<span class="stop">.</span></h2><p>Questions, statements, briefings and letters, with every fact checked against its source. Anything unsupported is stopped.</p></div>
 <div class="tool"><h2>Memory<span class="stop">.</span></h2><p>Everything the Member has said and asked, and the office’s agreed lines and promises, kept when staff move on.</p></div>
 </div>
-<p class="tools-note ld d3">Today, Ask and Draft work in the prototype now, on the public record. The office’s own lines and promises join Memory in the pilot. <a href="/product#tools">See how each works</a></p>
+<p class="tools-note ld d3">Today, Ask and Draft work in the prototype now, on the public record. The office’s own lines and promises join Memory in the pilot. Tested on 17 December with ten real questions from a Senedd office: no wrong facts shown. <a href="/product#tools">See how each works</a></p>
 <ul class="stages ld d4" aria-label="Where Eglur is now">
-<li><b>January</b>Free for our first design partners, on public information only.</li>
-<li><b>February</b>Working prototypes in MP, Senedd and council offices, after an independent security test.</li>
-<li><b>Later</b>Casework replies, once proven safe.</li>
+<li><b>January</b>Three offices start, two at Westminster and one in the Senedd, on public information only.</li>
+<li><b>February</b>An independent security test, then each office’s own memory.</li>
+<li><b>March</b>Ten real office tasks, tested against the general tools offices use today.</li>
+<li><b>Later</b>Casework, after legal review and a second security test.</li>
 </ul>
 </div></section>
 
@@ -88,7 +89,7 @@
 
 <section class="statement-block" id="gap"><div class="wrap">
 <h2 class="statement"><span>Ministers have a private office.</span> <span>Members have a small team and long evenings.</span> <span>Councillors usually work alone<span class="stop">.</span></span></h2>
-<p class="statement-sub">The people who scrutinise government have a fraction of its support, and what they learn leaves when their staff do. Eglur gives every public servant the capacity of an institution.</p>
+<p class="statement-sub">The people who scrutinise government have a fraction of its support, and what they learn leaves when their staff do: within four years, nearly two in three MPs’ staff have moved on, Demos found. Eglur gives every public servant the capacity of an institution.</p>
 </div></section>
 
 <section class="block" id="offices"><div class="wrap">
@@ -348,7 +349,7 @@
 
 <div class="case-ctrl">
 <button class="case-play" type="button" data-state="play" aria-label="Play the animation"><span class="ic" aria-hidden="true"><svg class="i-play" viewBox="0 0 16 16"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg><svg class="i-replay" viewBox="0 0 16 16"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5M3 2.6v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="case-play-txt">Play</span></button>
-<p class="case-note">Sample data, with no real records or people. Times are estimates. Shows drafting as it will work for pilot offices from February. A person approves every word, and nothing is sent automatically.</p>
+<p class="case-note">Sample data, with no real records or people. Times are estimates. Shows drafting as it will work for pilot offices from February, once the security test is passed. A person approves every word, and nothing is sent automatically.</p>
 </div>
 <figcaption class="sr" id="df-summary">An animation with sample data and estimated times, comparing two ways to write a short statement on flooding on Station Road for the local paper. With a general assistant, a member of staff digs out the Member’s past statements, searches the Senedd record, finds the Minister’s answer, takes out names and addresses and pastes it all in: 42 minutes before a word is written. The draft comes back in seconds, but it says over 200 homes were affected when the real figure is 46, repeats an out-of-date answer, invents a promise by the Minister and does not sound like the Member. Checking every fact and rewriting it takes another 23 minutes: about 1 hour 5 minutes in all. With Eglur, nothing is pasted. It searches the Senedd, both Houses of Parliament, the Welsh Government and the Member’s past statements, finds 31 items about Station Road and uses the 4 that are current and relevant, setting aside an answer that has been replaced and a debate about a different Station Road. Each sentence of the draft is written from one of those sources and shown beside it. One sentence that no source supports is stopped and never shown as fact. The member of staff asks for the statement to be warmer, shorter and in the Member’s words, and each change is checked again. The Member approves it, and it is saved for next time: about 11 minutes in all. Eglur never sends anything itself.</figcaption>
 </figure>
@@ -375,7 +376,7 @@
 <div class="tgrid">
 <div><h3>Walled off<span class="stop">.</span></h3><p>Each office separated inside the database. Nothing is shared unless the office asks.</p></div>
 <div><h3>Never trained on<span class="stop">.</span></h3><p>Your data is never used to train models. No office data goes to a model until its provider has agreed in writing to keep none of it.</p></div>
-<div><h3>Stored in the UK<span class="stop">.</span></h3><p>Encrypted, in London. Every supplier is named on our data page.</p></div>
+<div><h3>Stored in London<span class="stop">.</span></h3><p>Encrypted, and kept in London. The language model is run by Anthropic in the United States. Every supplier is named on our data page.</p></div>
 <div><h3>A person decides<span class="stop">.</span></h3><p>Nothing is sent from Eglur, and every action is logged.</p></div>
 </div>
 <div class="tail"><p></p><a class="more" href="/data">How Eglur handles data <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
@@ -394,7 +395,7 @@
 
 <section class="contact ground" id="contact"><div class="wrap">
 <h2 class="promise"><span>Better information.</span> <span>Less administration.</span> <span>More public service<span class="stop">.</span></span></h2>
-<p class="sub">Our first design partners start in January. From February, working prototypes in MP, Senedd and council offices: free through the pilot, shaping what Eglur does.</p>
+<p class="sub">Our first three offices start in January, and councils join next. Free through the pilot, with the hours given back measured, and shaping what Eglur does.</p>
 <p class="sub pay">After the pilot, MPs can pay from IPSA’s office costs budget, which covers software.</p>
 <div class="offer-cta"><a class="biglink" href="/contact?about=demo">Book a demo</a><a class="more" href="/contact?about=design-partner">Or become a design partner <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </div></section>
