@@ -475,7 +475,18 @@
     /* ---------- Films: the morning film plays while it's on screen, never for reduced motion,
        and stays paused once someone pauses it ---------- */
     $$('video[data-autoplay]').forEach(function (v) {
-      if (reduce.matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+      /* No player controls, so a quiet Pause / Play button in the caption */
+      var cap = v.closest('figure') && v.closest('figure').querySelector('figcaption span');
+      var btn = doc.createElement('button');
+      btn.type = 'button'; btn.className = 'vtoggle';
+      function label() { btn.textContent = v.paused ? 'Play' : 'Pause'; }
+      btn.addEventListener('click', function () {
+        if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+      });
+      v.addEventListener('play', label); v.addEventListener('pause', label);
+      if (cap) cap.appendChild(btn);
+      if (reduce.matches) { v.removeAttribute('autoplay'); v.pause(); label(); return; }
+      label();
       if (!('IntersectionObserver' in window)) return;
       var wanted = true, ours = false;
       v.addEventListener('pause', function () { if (!ours) wanted = false; ours = false; });
