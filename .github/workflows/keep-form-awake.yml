@@ -1,0 +1,45 @@
+name: Keep the contact form awake
+
+# The contact form saves to a database on Supabase's free plan, which pauses
+# after a quiet week. This makes a few harmless requests twice a day so it
+# stays awake. It reads nothing: the website's public key can only add messages.
+# If the database stops answering, the run fails, and GitHub sends an email.
+#
+# GitHub switches off scheduled jobs in a public repository after 60 days with
+# no changes to it. If that email arrives, open Actions and switch this on again.
+
+on:
+  schedule:
+    - cron: "17 7,19 * * *"   # 07:17 and 19:17 UTC, every day
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask the database three times
+        run: |
+          set -euo pipefail
+          URL=$(grep -o 'data-endpoint="[^"]*"' contact.html | cut -d'"' -f2)
+          KEY=$(grep -o 'data-key="[^"]*"' contact.html | cut -d'"' -f2)
+          for i in 1 2 3; do
+            rm -f reply.json
+            code=$(curl -sS -o reply.json -w '%{http_code}' --max-time 30 \
+              "$URL?select=id&limit=1" -H "apikey: $KEY" || true)
+            echo "Request $i: HTTP $code $(head -c 200 reply.json 2>/dev/null)"
+            # "Permission denied" (42501) is the right answer: the database is
+            # awake, and the public key is not allowed to read messages.
+            if ! grep -q '"42501"' reply.json; then
+              echo "::error::The contact form's database did not answer as expected. Is it paused?"
+              exit 1
+            fi
+            # A second kind of request, which succeeds and returns an empty list.
+            curl -sS -o /dev/null -w "Storage list $i: HTTP %{http_code}\n" --max-time 30 \
+              "${URL%%/rest/v1/*}/storage/v1/bucket" -H "apikey: $KEY" || true
+            sleep 20
+          done
