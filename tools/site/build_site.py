@@ -3,8 +3,8 @@ usage: build_site.py <website folder> [<folder of built design pages>]"""
 import json, os, re, sys
 from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.abspath(sys.argv[1]); DESIGN = sys.argv[2] if len(sys.argv) > 2 else HERE + "/_built/project"
-V = "20261222b"; SITE = "https://www.eglurtech.com"
-WHAT = "Eglur is the institution we’re building behind every elected office: one place that knows the public record, remembers the work and has the next thing ready."
+V = "20261222c"; SITE = "https://www.eglurtech.com"
+WHAT = "Every public servant, with the capacity of an institution. The whole record. Your office’s memory. Your next move, ready."
 PAGES = { # design page: (file, address, title, description)
  "Main": ("index.html", "/", "Eglur | Clarity for public servants", WHAT),
  "Product": ("product.html", "/product", "Product | Eglur", "Ask the official record, turn the same facts into the shape you need, and keep what your office knows. You decide what happens next."),

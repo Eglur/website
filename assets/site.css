@@ -15,6 +15,7 @@ body{margin:0;background:#FFFFFF}
 .h3{font:500 clamp(22px,1.75cqw,25px)/1.28 Geist,system-ui,sans-serif;letter-spacing:-.018em}
 .lead{font-size:clamp(19px,1.53cqw,22px);line-height:1.5;color:#3D4A49;text-wrap:pretty}.p{color:#3D4A49;text-wrap:pretty}.sm{font-size:16px;line-height:25px;color:#4E5B5A}
 .dk .lead,.dk .p{color:#D3E2DF}.dk .sm{color:#B9CCC9}
+.lead.punch{font-size:clamp(24px,2.35cqw,36px);line-height:1.3;letter-spacing:-.012em;font-weight:500;text-wrap:balance}.dk .lead.punch{color:#fff}.punch span{display:block}
 .st{display:inline-block;width:.15em;height:.15em;margin-left:.06em;border-radius:50%;background:#286A6C}.dk .st{background:#8FD1C6}
 .on,.off{flex:none;width:11px;height:11px;border-radius:50%;background:#286A6C}.off{background:none;border:2px solid #4E5B5A}.dk .on{background:#8FD1C6}
 .stat{display:flex;align-items:center;gap:10px;font-size:16px;line-height:24px;font-weight:500;color:#101A1A}

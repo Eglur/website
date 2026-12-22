@@ -3,9 +3,9 @@ import os
 from story import TALE
 GOV_S = "https://www.gov.wales/written-statement-consultation-classification-self-catering-properties-local-tax-purposes-summary"
 GOV_R = "https://www.gov.wales/sites/default/files/consultations/2026-12/classification-self-catering-properties-local-tax-purposes-summary-responses.pdf"
-HERO = f'''<section class="hero dk"><div class="w"><h1 class="h1">No one who serves the public should have to do it alone{ST}</h1>
+HERO = f'''<section class="hero dk"><div class="w"><h1 class="h1">Every public servant, with the capacity of an institution{ST}</h1>
 <div class="stage"><canvas ref="{{{{ hero }}}}" role="img" aria-label="A single dot. Three great halls of columns rise up behind it."></canvas>{PAUSER}</div>
-<p class="lead">Eglur is the institution we’re building behind every elected office: one place that knows the public record, remembers the work and has the next thing ready.</p>
+<p class="lead punch"><span>The whole record.</span> <span>Your office’s memory.</span> <span>Your next move, ready.</span></p>
 <div class="acts"><a class="btn li" href="Contact.dc.html">Book a demo</a><a class="lnk" href="#how">See how it works</a></div></div></section>
 '''
 def gap(n, t, d, alt): return f'<li><canvas ref="{{{{ why{n} }}}}" role="img" aria-label="{alt}"></canvas><div><h3 class="h3">{t}</h3><p class="p">{d}</p></div></li>'
@@ -19,7 +19,7 @@ def icon(k):
 def part(n, k, t, d, s=None, yes=True):
     st = f'<span class="stat"><span class="{"on" if yes else "off"}"></span>{s}</span>' if s else ""
     return f'<li><button class="pt" aria-pressed="{{{{ on{n} }}}}" onClick="{{{{ go{n} }}}}">{icon(k)}<span><span class="t">{t}{st}</span><span class="x"><span>{d}</span></span></span></button></li>'
-HOW = f'''<section class="dk {{{{ pinned }}}}" id="how"><div ref="{{{{ run }}}}" style="min-height: {{{{ runH }}}}"><div class="w sec how" style="height: {{{{ howH }}}}"><div class="tell"><h2 class="h2">Every public servant, with the capacity of an institution{ST}</h2>
+HOW = f'''<section class="dk {{{{ pinned }}}}" id="how"><div ref="{{{{ run }}}}" style="min-height: {{{{ runH }}}}"><div class="w sec how" style="height: {{{{ howH }}}}"><div class="tell"><h2 class="h2">Built around you{ST}</h2>
 <ol class="pts" ref="{{{{ list }}}}">''' + part(0, 3, "The record", "More than 200,000 official records from the Senedd, the UK Parliament and the Welsh Government. Ask in plain words, and see the page it came from.", "In testing now") \
   + part(1, 2, "The memory", "What your office has said, promised and agreed, and why. When someone leaves, it stays.", "Next, after security testing", False) \
   + part(2, 1, "The work", "Questions, letters, speeches and briefings, drafted and checked against their sources, so nobody starts from a blank page.", "In testing now") \
