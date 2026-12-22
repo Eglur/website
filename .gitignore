@@ -1,3 +1,4 @@
 daily-email/preview/
 __pycache__/
 *.pyc
+tools/site/_built/

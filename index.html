@@ -5,397 +5,84 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>Eglur | Clarity for public servants</title>
-<meta name="description" content="Eglur gives every public servant the capacity of an institution. Built first for everyone who works in UK political offices, it reads the official record, remembers the office’s lines, and shows what matters each day, and why.">
+<meta name="description" content="Eglur is the institution we’re building behind every elected office: one place that knows the public record, remembers the work and has the next thing ready.">
 <link rel="canonical" href="https://www.eglurtech.com/">
+<meta property="og:site_name" content="Eglur">
+<meta property="og:title" content="Eglur | Clarity for public servants">
+<meta property="og:description" content="Eglur is the institution we’re building behind every elected office: one place that knows the public record, remembers the work and has the next thing ready.">
+<meta property="og:url" content="https://www.eglurtech.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://www.eglurtech.com/img/og-2026.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eglur: clarity for public servants. A small sphere, with three halls of columns behind it.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#286A6C">
+<meta name="theme-color" content="#0F2E30">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta property="og:site_name" content="Eglur">
-<meta property="og:title" content="Eglur | Clarity for public servants">
-<meta property="og:description" content="Eglur gives every public servant the capacity of an institution. Built first for everyone who works in UK political offices, it reads the official record, remembers the office’s lines, and shows what matters each day, and why.">
-<meta property="og:url" content="https://www.eglurtech.com/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="en_GB">
-<meta property="og:image" content="https://www.eglurtech.com/img/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="eglur. Clarity for public servants.">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/dm-serif-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20261219c">
-<link rel="stylesheet" href="/assets/film.css?v=20261210">
-<script src="/assets/site.js?v=20261219c"></script>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.eglurtech.com/#site", "name": "Eglur", "alternateName": ["Eglur Technologies", "eglurtech.com"], "url": "https://www.eglurtech.com/", "publisher": {"@id": "https://www.eglurtech.com/#org"}, "inLanguage": "en-GB"}, {"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.eglurtech.com/#org", "name": "Eglur", "legalName": "Eglur Technologies Ltd", "url": "https://www.eglurtech.com/", "sameAs": ["https://www.linkedin.com/company/eglur-technologies"], "logo": "https://www.eglurtech.com/img/logo.png", "email": "contact@eglurtech.com", "description": "Eglur is the workspace for the offices of elected representatives."}]</script>
+<link rel="preload" href="/fonts/eglur-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=20261222">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.eglurtech.com/#site", "name": "Eglur", "alternateName": ["Eglur Technologies", "eglurtech.com"], "url": "https://www.eglurtech.com/", "publisher": {"@id": "https://www.eglurtech.com/#org"}, "inLanguage": "en-GB"}, {"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.eglurtech.com/#org", "name": "Eglur", "legalName": "Eglur Technologies Ltd", "url": "https://www.eglurtech.com/", "sameAs": ["https://www.linkedin.com/company/eglur-technologies"], "logo": "https://www.eglurtech.com/img/logo.png", "email": "contact@eglurtech.com", "description": "Eglur is software for the offices of elected representatives: research on the official record, checked drafting, and a memory for the office."}]</script>
+<script src="/assets/home.js?v=20261222" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="wrap bar">
-<a class="brand" href="#top" aria-label="Eglur, home"><svg xmlns="http://www.w3.org/2000/svg" class="wm" role="img" aria-label="eglur." viewBox="0 0 350.2 141.8"><path d="M38.56 32.34Q48.18 32.34 54.98 36.26Q61.79 40.18 65.42 46.92Q69.04 53.65 69.04 62.24Q69.04 63.86 68.90 65.57Q68.75 67.27 68.30 68.6H24.2Q24.35 84.58 29.90 91.61Q35.45 98.64 46.4 98.64Q53.8 98.64 58.39 96.28Q62.98 93.91 66.97 89.32L68.45 90.65Q63.86 98.79 56.24 103.38Q48.62 107.97 37.96 107.97Q27.46 107.97 19.32 103.45Q11.18 98.94 6.59 90.50Q2.0 82.07 2.0 70.38Q2.0 58.24 7.33 49.73Q12.66 41.22 21.02 36.78Q29.38 32.34 38.56 32.34ZM38.11 35.3Q33.82 35.3 30.79 37.89Q27.75 40.48 26.05 47.07Q24.35 53.65 24.2 65.64H49.51Q50.99 49.51 48.32 42.40Q45.66 35.3 38.11 35.3Z" fill="currentColor"/><path d="M104.71 80.14Q94.50 80.14 87.39 76.74V81.77Q87.39 86.36 91.98 87.25L119.80 92.43Q126.76 93.76 132.38 95.91Q138.01 98.05 141.41 101.97Q144.82 105.90 144.82 112.70Q144.82 119.96 140.08 126.10Q135.34 132.24 126.09 136.01Q116.84 139.79 103.08 139.79Q91.24 139.79 84.28 137.35Q77.33 134.90 74.44 131.06Q71.56 127.21 71.56 122.92Q71.56 117.59 75.18 112.19Q78.81 106.78 84.14 103.53Q79.55 101.75 77.48 98.94Q75.40 96.13 75.40 92.87Q75.40 89.91 76.96 87.32Q78.51 84.73 80.73 82.07L85.62 75.85Q74.81 69.64 74.81 56.32Q74.81 45.66 82.43 39.00Q90.06 32.34 104.86 32.34Q112.40 32.34 118.10 34.12Q123.80 35.89 127.5 39.15Q132.24 38.41 136.45 36.71Q140.67 35.00 144.08 32.04L146.15 33.52V41.07H129.42Q134.75 46.99 134.75 56.32Q134.75 66.68 127.13 73.41Q119.51 80.14 104.71 80.14ZM104.56 77.18Q110.48 77.18 113.22 72.3Q115.96 67.42 115.96 56.02Q115.96 44.62 113.22 39.96Q110.48 35.3 104.86 35.3Q99.38 35.3 96.57 40.11Q93.76 44.92 93.76 56.32Q93.76 67.71 96.35 72.45Q98.94 77.18 104.56 77.18ZM82.51 118.18Q82.51 126.91 87.91 131.35Q93.31 135.79 105.00 135.79Q117.29 135.79 123.50 131.80Q129.72 127.80 129.72 120.55Q129.72 116.40 126.69 113.89Q123.65 111.37 116.4 110.04L89.61 105.01Q88.43 104.71 87.24 104.42Q85.17 107.38 83.84 111.15Q82.51 114.92 82.51 118.18Z" fill="currentColor"/><path d="M147.48 105.75V104.27L149.25 103.68Q154.58 101.90 154.58 96.28V17.10Q154.58 14.14 153.40 12.58Q152.21 11.03 149.25 10.29L147.33 9.84V8.36L174.41 2.0L176.19 3.33L175.60 24.05V74.67Q175.60 80.14 175.67 85.55Q175.74 90.95 175.74 96.28Q175.74 99.24 176.93 101.09Q178.11 102.94 180.92 103.82L182.85 104.27V105.75Z" fill="currentColor"/><path d="M212.15 107.97Q206.38 107.97 201.57 105.75Q196.76 103.53 194.02 98.57Q191.28 93.61 191.43 85.47L191.87 47.44Q191.87 44.03 190.69 42.55Q189.50 41.07 186.99 40.48L185.21 39.89V38.41L211.70 33.23L213.18 34.71L212.44 55.72V91.39Q212.44 96.13 215.18 98.35Q217.92 100.57 222.06 100.57Q226.21 100.57 229.46 99.38Q232.72 98.20 235.98 95.83L236.57 47.58Q236.57 44.18 235.53 42.77Q234.50 41.37 231.68 40.78L230.20 40.33V38.85L256.10 33.23L257.58 34.71L257.14 55.72V95.83Q257.14 99.09 258.03 100.86Q258.92 102.64 261.88 103.82L263.36 104.27V105.75L237.46 107.23L236.12 98.50Q231.24 102.49 225.54 105.23Q219.84 107.97 212.15 107.97Z" fill="currentColor"/><path d="M265.28 105.75V104.27L267.50 103.68Q270.46 102.79 271.57 101.01Q272.68 99.24 272.68 96.42V50.10Q272.68 46.84 271.57 45.29Q270.46 43.74 267.50 43.14L265.28 42.55V41.07L290.73 32.49L292.21 33.97L293.54 46.70V47.88Q295.62 43.74 298.95 40.26Q302.28 36.78 306.35 34.56Q310.42 32.34 314.41 32.34Q320.04 32.34 323.00 35.45Q325.96 38.56 325.96 43.29Q325.96 48.32 323.07 51.06Q320.18 53.80 316.19 53.80Q309.97 53.80 305.24 47.58L304.94 47.29Q303.46 45.22 301.54 44.99Q299.61 44.77 297.98 46.84Q296.50 48.18 295.54 50.03Q294.58 51.88 293.69 54.24V95.54Q293.69 101.46 298.87 102.94L303.61 104.27V105.75Z" fill="currentColor"/><path d="M335.42 107.97Q330.10 107.97 326.40 104.27Q322.70 100.57 322.70 95.39Q322.70 90.21 326.40 86.36Q330.10 82.51 335.42 82.51Q340.75 82.51 344.45 86.36Q348.15 90.21 348.15 95.39Q348.15 100.57 344.45 104.27Q340.75 107.97 335.42 107.97Z" class="dot"/></svg></a>
-<nav class="nav" aria-label="Main">
-<ul class="nav-list"><li><a href="/product">Product</a></li><li><a href="/data">Data</a></li><li><a href="/daily/">Eglur Daily</a></li></ul>
-<a class="btn primary small nav-cta" href="/contact?about=demo">Book a demo</a>
-<details class="menu">
-<summary class="menu-btn"><span class="menu-ic" aria-hidden="true"><i></i><i></i></span>Menu</summary>
-<div class="menu-panel"><ul><li><a href="/product">Product</a></li><li><a href="/data">Data</a></li><li><a href="/daily/">Eglur Daily</a></li></ul><a class="btn primary" href="/contact?about=demo">Book a demo</a></div>
-</details>
-</nav>
-</div></header>
-<main id="main">
-<section class="hero" id="top"><div class="wrap">
-<h1 class="vision"><span class="ld-line">Every public servant,</span> <span class="ld-line">with the capacity</span> <span class="ld-line">of an institution<span class="stop ld-dot">.</span></span></h1>
-<p class="lede ld d1"><b>An office of three with the reach of three hundred.</b> Eglur gives political offices the complete public record, every fact linked to its source and brought up to date every morning.</p>
-<div class="actions ld d2">
-<a class="btn primary" href="/contact?about=demo">Book a demo</a>
-<a class="btn ghost" href="/contact?about=design-partner">Become a design partner</a>
-</div>
-<p class="meta ld d2">Built first for the UK, for everyone who works in a political office: both Houses at Westminster, the Senedd, the Scottish Parliament, the Northern Ireland Assembly and local councils.</p>
-<div class="tools four ld d3">
-<div class="tool"><h2>Today<span class="stop">.</span></h2><p>What changed overnight that matters to the Member, and why, with every source. Ready by 05:30.</p></div>
-<div class="tool"><h2>Ask<span class="stop">.</span></h2><p>Search the record, ask a question, or open an issue to see where it stands. Every answer links to its source.</p></div>
-<div class="tool"><h2>Draft<span class="stop">.</span></h2><p>Questions, statements, briefings and letters, with every fact checked against its source. Anything unsupported is stopped.</p></div>
-<div class="tool"><h2>Memory<span class="stop">.</span></h2><p>Everything the Member has said and asked, and the office’s agreed lines and promises, kept when staff move on.</p></div>
-</div>
-<p class="tools-note ld d3">Today, Ask and Draft work in the prototype now, on the public record. The office’s own lines and promises join Memory in the pilot. Tested on 17 December with ten real questions from a Senedd office: no wrong facts shown. <a href="/product#tools">See how each works</a></p>
-<ul class="stages ld d4" aria-label="Where Eglur is now">
-<li><b>January</b>Choosing our first partner offices and working alongside them, on public information only.</li>
-<li><b>February</b>An independent security test, then each office’s own memory.</li>
-<li><b>March</b>Ten real office tasks, tested against the general tools offices use today.</li>
-<li><b>Later</b>Casework, after legal review and a second security test.</li>
-</ul>
+<a class="to-main" href="#top">Skip to content</a>
+<div class="pg">
+<header class="hdr od" data-ref="head"><div class="w hd"><a class="logo" href="/" aria-label="Eglur, home">eglur<span>.</span></a><nav class="nv dt" aria-label="Main"><a href="/product">Product</a><a href="/trust">Trust</a><a href="/about">About</a></nav><a class="btn dt" href="/contact">Book a demo</a><button class="btn gh ph" aria-expanded="false" data-b="{&quot;aria-expanded&quot;:&quot;{{ menu }}&quot;}" data-on="click:toggleMenu"><span data-t="menuWord">Menu</span></button></div></header>
+<template data-if="menu"><nav class="mn ph" aria-label="Main menu"><a href="/product" data-on="click:closeMenu">Product</a><a href="/trust" data-on="click:closeMenu">Trust</a><a href="/about" data-on="click:closeMenu">About</a><a class="btn" href="/contact" data-on="click:closeMenu">Book a demo</a></nav></template>
+<main id="top">
+<section class="hero dk"><div class="w"><h1 class="h1">No one who serves the public should have to do it alone<span class="st"></span></h1>
+<div class="stage"><canvas data-ref="hero" role="img" aria-label="A single dot. Three great halls of columns rise up behind it."></canvas><button class="pz" aria-label="Stop the movement" data-b="{&quot;aria-label&quot;:&quot;{{ pauseWord }}&quot;}" data-on="click:togglePause"><e-if data-if="playing"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3.4v12H2zM8.6 1H12v12H8.6z"></path></svg></e-if><template data-if="paused"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1l10 6-10 6z"></path></svg></template></button></div>
+<p class="lead">Eglur is the institution we’re building behind every elected office: one place that knows the public record, remembers the work and has the next thing ready.</p>
+<div class="acts"><a class="btn li" href="/contact">Book a demo</a><a class="lnk" href="#how">See how it works</a></div></div></section>
+<section class="w sec">
+<h2 class="h2 s0">The people who hold power to account have a fraction of its support<span class="st"></span></h2>
+<ul class="gap"><li><canvas data-ref="why1" role="img" aria-label="One dot with three tall halls behind it"></canvas><div><h3 class="h3">Ministers</h3><p class="p">A whole department behind them.</p></div></li><li><canvas data-ref="why2" role="img" aria-label="One dot with a single low wall behind it"></canvas><div><h3 class="h3">Members</h3><p class="p">A small team, and long evenings.</p></div></li><li><canvas data-ref="why3" role="img" aria-label="One dot, alone"></canvas><div><h3 class="h3">Councillors</h3><p class="p">Usually on their own.</p></div></li></ul>
+<p class="say fill s0" data-ref="say"><span class="s1">And</span> <span class="s2">when</span> <span class="s3">someone</span> <span class="s4">leaves,</span> <span class="s5">what</span> <span class="s6">they</span> <span class="s7">knew</span> <span class="s8">goes</span> <span class="s9">with</span> <span class="s10">them.</span> <span class="s11">Eglur</span> <span class="s12">exists</span> <span class="s13">to</span> <span class="s14">close</span> <span class="s15">that</span> <span class="s16">gap.</span></p>
+</section>
+<section class="dk " id="how" data-b="{&quot;class&quot;:&quot;dk {{ pinned }}&quot;}"><div data-ref="run" data-b="{&quot;style&quot;:&quot;min-height: {{ runH }}&quot;}"><div class="w sec how" data-b="{&quot;style&quot;:&quot;height: {{ howH }}&quot;}"><div class="tell"><h2 class="h2">Every public servant, with the capacity of an institution<span class="st"></span></h2>
+<ol class="pts" data-ref="list"><li><button class="pt" aria-pressed="true" data-b="{&quot;aria-pressed&quot;:&quot;{{ on0 }}&quot;}" data-on="click:go0"><svg width="32" height="32" viewBox="-20 -20 644 644" aria-hidden="true"><circle class="c me" cx="302" cy="302" r="300" stroke-width="38"></circle><circle class="c" cx="302" cy="377" r="225" stroke-width="38"></circle><circle class="c" cx="302" cy="452" r="150" stroke-width="38"></circle><circle class="d" cx="302" cy="527" r="75"></circle></svg><span><span class="t">The record<span class="stat"><span class="on"></span>In testing now</span></span><span class="x"><span>More than 200,000 official records from the Senedd, the UK Parliament and the Welsh Government. Ask in plain words, and see the page it came from.</span></span></span></button></li><li><button class="pt" aria-pressed="false" data-b="{&quot;aria-pressed&quot;:&quot;{{ on1 }}&quot;}" data-on="click:go1"><svg width="32" height="32" viewBox="-20 -20 644 644" aria-hidden="true"><circle class="c" cx="302" cy="302" r="300" stroke-width="38"></circle><circle class="c me" cx="302" cy="377" r="225" stroke-width="38"></circle><circle class="c" cx="302" cy="452" r="150" stroke-width="38"></circle><circle class="d" cx="302" cy="527" r="75"></circle></svg><span><span class="t">The memory<span class="stat"><span class="off"></span>Next, after security testing</span></span><span class="x"><span>What your office has said, promised and agreed, and why. When someone leaves, it stays.</span></span></span></button></li><li><button class="pt" aria-pressed="false" data-b="{&quot;aria-pressed&quot;:&quot;{{ on2 }}&quot;}" data-on="click:go2"><svg width="32" height="32" viewBox="-20 -20 644 644" aria-hidden="true"><circle class="c" cx="302" cy="302" r="300" stroke-width="38"></circle><circle class="c" cx="302" cy="377" r="225" stroke-width="38"></circle><circle class="c me" cx="302" cy="452" r="150" stroke-width="38"></circle><circle class="d" cx="302" cy="527" r="75"></circle></svg><span><span class="t">The work<span class="stat"><span class="on"></span>In testing now</span></span><span class="x"><span>Questions, letters, speeches and briefings, drafted and checked against their sources, so nobody starts from a blank page.</span></span></span></button></li><li><button class="pt" aria-pressed="false" data-b="{&quot;aria-pressed&quot;:&quot;{{ on3 }}&quot;}" data-on="click:go3"><svg width="32" height="32" viewBox="-20 -20 644 644" aria-hidden="true"><circle class="c" cx="302" cy="302" r="300" stroke-width="38"></circle><circle class="c" cx="302" cy="377" r="225" stroke-width="38"></circle><circle class="c" cx="302" cy="452" r="150" stroke-width="38"></circle><circle class="d me" cx="302" cy="527" r="75"></circle></svg><span><span class="t">You</span><span class="x"><span>Every decision is yours. Eglur never sends, publishes or takes a side.</span></span></span></button></li></ol></div>
+<div class="art" data-b="{&quot;style&quot;:&quot;height: {{ artH }}&quot;}"><canvas data-ref="how" role="img" aria-label="The Eglur mark. You are the dot. The work, the memory and the record are three rings around you."></canvas></div></div></div></section>
+<section class="tale " id="station-road" data-ref="tale" data-b="{&quot;class&quot;:&quot;tale {{ okc }}&quot;}"><div class="w sec">
+<div class="hs"><h2 class="h2">One email from Station Road<span class="st"></span></h2><div><p class="p">A resident asks if anyone has raised the flooding. The same morning, by hand and then with Eglur.</p></div></div>
+<div class="tabs"><button class="tb4 s17" aria-pressed="false" data-b="{&quot;aria-pressed&quot;:&quot;{{ ch0 }}&quot;}" data-on="click:jump0">By hand</button><button class="tb4 s17" aria-pressed="false" data-b="{&quot;aria-pressed&quot;:&quot;{{ ch1 }}&quot;}" data-on="click:jump1">With Eglur</button><button class="tb4 s18" aria-pressed="true" data-b="{&quot;aria-pressed&quot;:&quot;{{ ch2 }}&quot;}" data-on="click:jump2">You decide</button><button class="tb4 s19" aria-pressed="false" data-b="{&quot;aria-pressed&quot;:&quot;{{ ch3 }}&quot;}" data-on="click:jump3">What’s kept</button></div>
+<div class="capr"><p class="cap"><span class="sw"><span>An email comes in.</span><span>By hand, it takes most of the morning. No one has time to see what the MP and the council said.</span><span>Eglur finds what’s been said, at every level, in minutes.</span><span>Then it drafts the reply. Everything it found becomes a full stop.</span><span data-on="">The last sentence is a promise, so it waits for you.</span><span>The office keeps the issue and the promise, not the person.</span></span></p><dl class="clk"><div><dt>By hand, about</dt><dd class="k1">1h 40m</dd></div><div><dt>With Eglur, about</dt><dd class="k2">25 min</dd></div></dl><button class="pz2" aria-label="Play it again" data-b="{&quot;aria-label&quot;:&quot;{{ taleWord }}&quot;}" data-on="click:talePress"><template data-if="tRun"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 3v10M10.8 3v10"></path></svg></template><template data-if="tHeld"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l8 5-8 5z" fill="currentColor"></path></svg></template><e-if data-if="tOver"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.4v2.8h2.8"></path></svg></e-if></button></div>
+<div class="stg">
+<div><div class="em"><p class="sm em-t"><span class="sw"><span data-on="">Your inbox, 09:12</span><span>Stays in your inbox</span></span></p><h3 class="h3">Flooding again</h3>
+<p class="sm">From <span class="bar s19">Mrs A. Example, 14 Station Road</span></p>
+<div class="fold"><p class="p">Our street has flooded three times this year. <span class="qh">Has anyone raised this with the Government?</span></p></div></div>
+<p class="ttl"><span class="sw"><span>What it takes to answer</span><span data-on="">What Eglur brings</span><span>What the office keeps</span></span></p>
+<ul class="rows"><li class="rw s20"><i class="dot" aria-hidden="true"></i><span class="tx"><span class="ch"><span class="st2">Log the email</span></span><span class="fd"><b>Linked to Station Road flooding</b><span>Your agreed line, and three earlier emails.</span></span></span><span class="mn2"><span class="ch">5 min</span><span class="fd">3 min</span></span><i class="br" aria-hidden="true"></i></li><li class="rw s21"><i class="dot" aria-hidden="true"></i><span class="tx"><span class="ch"><span class="st2">Search old emails and Hansard</span></span><span class="fd"><b>12 March, Senedd</b><span>You asked the Minister to pay for flood defences.</span></span></span><span class="mn2"><span class="ch">40 min</span><span class="fd">2 min</span></span><i class="br" aria-hidden="true"></i></li><li class="rw s22"><i class="dot" aria-hidden="true"></i><span class="tx"><span class="ch"><span class="st2">Check it hasn’t been asked already</span></span><span class="fd"><b>19 March, written answer</b><span>“A drainage survey is planned.” Not asked since.</span></span></span><span class="mn2"><span class="ch">15 min</span><span class="fd">2 min</span></span><i class="br" aria-hidden="true"></i></li><li class="rw skip s23"><i class="dot" aria-hidden="true"></i><span class="tx"><span class="ch"><span class="st2">See what the MP and the council said</span></span><span class="fd"><b>February and January</b><span>The MP and a councillor have both raised it.</span></span></span><span class="mn2"><span class="ch">no time</span><span class="fd">found</span></span><i class="br" aria-hidden="true"></i></li><li class="rw s24"><i class="dot" aria-hidden="true"></i><span class="tx"><span class="ch"><span class="st2">Write the reply</span></span><span class="fd"><b><span class="sw"><span data-on="">The reply, drafted</span><span>Your promise</span></span></b><span><span class="sw"><span data-on="">From four sources and your agreed line.</span><span>To write back when the Minister answers.</span></span></span></span></span><span class="mn2"><span class="ch">20 min</span><span class="fd">10 min</span></span><i class="br" aria-hidden="true"></i></li><li class="rw s24"><i class="dot" aria-hidden="true"></i><span class="tx"><span class="ch"><span class="st2">Draft a question, and diary a chase</span></span><span class="fd"><b><span class="sw"><span data-on="">A question, ready to send</span><span>A reminder, set</span></span></b><span><span class="sw"><span data-on="">“When will work start?”</span><span>For the day the answer is due.</span></span></span></span></span><span class="mn2"><span class="ch">20 min</span><span class="fd">10 min</span></span><i class="br" aria-hidden="true"></i></li></ul></div>
+<div class="rep"><div class="tp"><p class="sm hd2"><span>Reply, first draft</span><template data-if="tDone"><span class="stat"><span class="on"></span>Approved by you</span></template></p><p class="l"><span class="sent s25"><span class="wo s1">I’m</span> <span class="wo s2">sorry</span> <span class="wo s3">this</span> <span class="wo s4">has</span> <span class="wo s5">happened</span> <span class="wo s6">again.</span></span></p><p class="l"><span class="sent s26"><span class="wo s1">On</span> <span class="wo s2">12</span> <span class="wo s3">March</span> <span class="wo s4">I</span> <span class="wo s5">asked</span> <span class="wo s6">the</span> <span class="wo s7">Minister</span> <span class="wo s8">to</span> <span class="wo s9">pay</span> <span class="wo s10">for</span> <span class="wo s11">flood</span> <span class="s27"><span class="wo s12">defences</span><button class="stp" data-row="1" aria-label="Where this comes from" aria-pressed="false" data-b="{&quot;aria-pressed&quot;:&quot;{{ s0 }}&quot;}" data-on="click:from0"></button></span></span> <span class="sent s28"><span class="wo s1">The</span> <span class="wo s2">answer</span> <span class="wo s3">was</span> <span class="wo s4">that</span> <span class="wo s5">a</span> <span class="wo s6">drainage</span> <span class="wo s7">survey</span> <span class="wo s8">is</span> <span class="s27"><span class="wo s9">planned</span><button class="stp" data-row="2" aria-label="Where this comes from" aria-pressed="false" data-b="{&quot;aria-pressed&quot;:&quot;{{ s1 }}&quot;}" data-on="click:from1"></button></span></span> <span class="sent s28"><span class="wo s1">Your</span> <span class="wo s2">MP</span> <span class="wo s3">raised</span> <span class="wo s4">it</span> <span class="wo s5">in</span> <span class="wo s6">the</span> <span class="wo s7">Commons</span> <span class="wo s8">in</span> <span class="s27"><span class="wo s9">February</span><button class="stp" data-row="3" aria-label="Where this comes from" aria-pressed="false" data-b="{&quot;aria-pressed&quot;:&quot;{{ s2 }}&quot;}" data-on="click:from2"></button></span></span> <span class="sent s25"><span class="wo s1">Your</span> <span class="wo s2">councillor</span> <span class="wo s3">raised</span> <span class="wo s4">it</span> <span class="wo s5">in</span> <span class="s27"><span class="wo s6">January</span><button class="stp" data-row="3" aria-label="Where this comes from" aria-pressed="false" data-b="{&quot;aria-pressed&quot;:&quot;{{ s3 }}&quot;}" data-on="click:from3"></button></span></span></p><p class="l"><span class="sent s29"><span class="wo s1">Families</span> <span class="wo s2">on</span> <span class="wo s3">Station</span> <span class="wo s4">Road</span> <span class="wo s5">need</span> <span class="wo s6">a</span> <span class="wo s7">start</span> <span class="wo s8">date,</span> <span class="wo s9">not</span> <span class="wo s10">another</span> <span class="s27"><span class="wo s11">survey</span><button class="stp" data-row="0" aria-label="Where this comes from" aria-pressed="false" data-b="{&quot;aria-pressed&quot;:&quot;{{ s4 }}&quot;}" data-on="click:from4"></button></span></span> <span class="sent prm s30"><span class="wo s1">I’ll</span> <span class="wo s2">ask</span> <span class="wo s3">for</span> <span class="wo s4">one,</span> <span class="wo s5">and</span> <span class="wo s6">write</span> <span class="wo s7">to</span> <span class="wo s8">you</span> <span class="wo s9">when</span> <span class="wo s10">I</span> <span class="wo s11">have</span> <span class="wo s12">an</span> <span class="s27"><span class="wo s13">answer</span><span class="stp no"></span></span></span></p><p class="sm hint"><span class="on"></span>Press a full stop to see its source.</p><template data-if="s0"><div class="srcn dk" role="status"><b>12 March, Senedd</b><span>You asked the Minister to pay for flood defences on Station Road.</span></div></template><template data-if="s1"><div class="srcn dk" role="status"><b>19 March, written answer</b><span>“A drainage survey is planned.”</span></div></template><template data-if="s2"><div class="srcn dk" role="status"><b>4 February, House of Commons</b><span>The MP raised it in a debate on flooding.</span></div></template><template data-if="s3"><div class="srcn dk" role="status"><b>10 January, county council</b><span>Raised at a meeting of the full council.</span></div></template><template data-if="s4"><div class="srcn dk" role="status"><b>Your office, 2 October</b><span>Your agreed line, used word for word.</span></div></template></div>
+<div class="ft2 dk"><e-if data-if="tWait"><p>Is that a promise you can keep?</p><button class="btn li" data-on="click:approve">Approve the reply</button></e-if><template data-if="tDone"><p>Now send it yourself. Eglur never does.</p></template><template data-if="tPlay"><p>You have the last word.</p></template></div></div>
+<i class="fly" aria-hidden="true"></i><i class="fly" aria-hidden="true"></i><i class="fly" aria-hidden="true"></i><i class="fly" aria-hidden="true"></i><i class="fly" aria-hidden="true"></i></div>
+<p class="sm note">Everyone and everything here is made up, and the times are our own estimates until partner offices measure them. Searching the public record is in testing now. Replies to residents, council papers and an office’s own memory come next.</p>
 </div></section>
-
-<div class="glimpse"><div class="wrap ld d4">
-<figure class="film vfilm" id="film" aria-labelledby="film-t">
-<p class="sr" id="film-t">Film of one morning in a Member’s office, with sample data and estimated times. Four jobs, each timed three ways: by hand, with a general assistant, and with Eglur. Today, ready at 05:30, with the Member’s day and five ranked priorities: 45 minutes, 25 minutes, 3 minutes. A brief on the stroke unit for First Minister’s Questions, every fact traced to its source: 1 hour 30, 30 minutes, 4 minutes. A constituent’s email answered from the office’s agreed line and saved to drafts, with nothing sent: 40 minutes, 15 minutes, 5 minutes. The Member’s record and memory: 2 weeks for new staff, no memory with a general assistant, day one with Eglur. The morning’s work: 2 hours 55 by hand, 1 hour 10 with a general assistant, 12 minutes with Eglur.</p>
-<div class="frame"><video class="vid" data-autoplay src="/video/eglur-one-morning.mp4" poster="/img/one-morning.webp" width="1920" height="1080" muted loop playsinline autoplay preload="auto" aria-labelledby="film-t"></video></div>
-<figcaption class="cap"><span>One morning in a Member’s office: four jobs, timed by hand, with a general assistant and with Eglur.</span><span class="mono">Sample data · times estimated</span></figcaption>
-</figure>
-</div></div>
-
-<section class="statement-block" id="gap"><div class="wrap">
-<h2 class="statement"><span>Ministers have a private office.</span> <span>Members have a small team and long evenings.</span> <span>Councillors usually work alone<span class="stop">.</span></span></h2>
-<p class="statement-sub">The people who scrutinise government have a fraction of its support, and what they learn leaves when their staff do: within four years, nearly two in three MPs’ staff have moved on, Demos found. Eglur gives every public servant the capacity of an institution.</p>
+<section><div class="w sec">
+<h2 class="h2 s31">Built so every side can trust it<span class="st"></span></h2>
+<div class="four"><div><h3 class="h3">Stored in London</h3><p class="p">Encrypted, and backed up every day.</p></div><div><h3 class="h3">Never used to train models</h3><p class="p">Not by us, and not by the company that runs the model.</p></div><div><h3 class="h3">The same for every party</h3><p class="p">No party data, no paid content and no views of its own.</p></div><div><h3 class="h3">A person always decides</h3><p class="p">Eglur never sends or publishes anything.</p></div></div>
+<div class="acts s32"><a class="btn" href="/trust">Read our straight answers</a><p class="stat"><span class="on"></span>Cyber Essentials certified, December 2026</p></div>
 </div></section>
-
-<section class="block" id="offices"><div class="wrap">
-<div class="head">
-<div><p class="label">For every office</p><h2>Every office. Every level<span class="stop">.</span></h2></div>
-<p>The same record and the same care, shaped to each institution’s procedure. Choose an office to see one task Eglur does for it.</p>
-</div>
-<div class="otabs" data-tabs>
-<div class="otab-list" role="tablist" aria-label="Kinds of office" hidden>
-<button class="otab" type="button" role="tab" id="ot-mp" aria-controls="op-mp" aria-selected="true">MPs’ offices</button>
-<button class="otab" type="button" role="tab" id="ot-dev" aria-controls="op-dev" aria-selected="false" tabindex="-1">Senedd, Holyrood and Stormont</button>
-<button class="otab" type="button" role="tab" id="ot-cllr" aria-controls="op-cllr" aria-selected="false" tabindex="-1">Councillors</button>
-<button class="otab" type="button" role="tab" id="ot-lords" aria-controls="op-lords" aria-selected="false" tabindex="-1">Lords and front-bench teams</button>
-</div>
-
-<div class="opanel" id="op-mp" role="tabpanel" aria-labelledby="ot-mp" tabindex="0">
-<div class="op-who"><p class="op-name">MPs’ offices</p><h3>Two offices, one record<span class="stop">.</span></h3><p>Westminster procedure, questions for the right department, and a team split between Westminster and the constituency.</p></div>
-<div class="op-task">
-<p class="op-ask"><span class="op-k">One task</span>“Has anyone asked about funding for Aberwen harbour? If not, draft a written question.”</p>
-<ol class="op-steps">
-<li><p>Finds the four written questions on harbour funding this Parliament, and the latest answer.</p><span class="op-src">Commons written questions</span></li>
-<li><p>Shows what that answer left open: no date for a decision.</p><span class="op-src">Written answer, 19 March</span></li>
-<li><p>Drafts a question asking for the date, for the right department, with every fact cited.</p><span class="op-src">Each source linked</span></li>
-</ol>
-<p class="op-end">A person checks it and tables it. Eglur never sends anything.</p>
-</div>
-</div>
-
-<div class="opanel" id="op-dev" role="tabpanel" aria-labelledby="ot-dev" tabindex="0">
-<div class="op-who"><p class="op-name">Senedd, Holyrood and Stormont</p><h3>Every statement, the morning it lands<span class="stop">.</span></h3><p>Devolved procedure, government statements that land each morning, and Welsh and English side by side. The Senedd first; Holyrood and Stormont to follow.</p></div>
-<div class="op-task">
-<p class="op-ask"><span class="op-k">One task</span>“The Welsh Government has announced harbour funding. What has the Member said before, and what should we say now?”</p>
-<ol class="op-steps">
-<li><p>Reads this morning’s statement and sets it beside the Government’s earlier answers.</p><span class="op-src">Welsh Government, 05:30</span></li>
-<li><p>Finds the Member’s own words on the harbour, including those spoken in Welsh.</p><span class="op-src">Senedd plenary record</span></li>
-<li><p>Drafts a short response in the Member’s voice, with every fact linked to its source.</p><span class="op-src">Each source linked</span></li>
-</ol>
-<p class="op-end">The Member approves every word before it goes anywhere.</p>
-</div>
-</div>
-
-<div class="opanel" id="op-cllr" role="tabpanel" aria-labelledby="ot-cllr" tabindex="0">
-<div class="op-who"><p class="op-name">Councillors</p><h3>One person, the reach of a team<span class="stop">.</span></h3><p>Built to work for one person with no staff. Council papers and committees join next, with each council’s agreement.</p></div>
-<div class="op-task">
-<p class="op-ask"><span class="op-k">One task</span>“Planning committee meets on Thursday. What have our Member of the Senedd and our MP said about the harbour?”</p>
-<ol class="op-steps">
-<li><p>Finds the Member’s questions in the Senedd and the MP’s debate at Westminster.</p><span class="op-src">Senedd and Commons</span></li>
-<li><p>Puts them on one page with where things stand, marked as Eglur’s reading until you check it.</p><span class="op-src">Dates side by side</span></li>
-<li><p>Writes a short briefing for Thursday, with every fact cited.</p><span class="op-src">Each source linked</span></li>
-</ol>
-<p class="op-end">Ready in minutes, for a councillor who works alone.</p>
-</div>
-</div>
-
-<div class="opanel" id="op-lords" role="tabpanel" aria-labelledby="ot-lords" tabindex="0">
-<div class="op-who"><p class="op-name">Lords and front-bench teams</p><h3>Both Houses, one view<span class="stop">.</span></h3><p>Questions and debates across both Houses, and a whole department’s record, not just one member’s.</p></div>
-<div class="op-task">
-<p class="op-ask"><span class="op-k">One task</span>“Our peer has an oral question on coastal ports next week. What has the Government said, in both Houses?”</p>
-<ol class="op-steps">
-<li><p>Gathers the Government’s answers on coastal ports in the Lords and the Commons.</p><span class="op-src">Lords and Commons Hansard</span></li>
-<li><p>Shows where the answers have changed, and which one is current.</p><span class="op-src">Dates side by side</span></li>
-<li><p>Suggests supplementary questions, each built on an answer it cites.</p><span class="op-src">Each source linked</span></li>
-</ol>
-<p class="op-end">The peer chooses what to ask. Eglur prepares; people decide.</p>
-</div>
-</div>
-<p class="op-note">Sample data · Aberwen is fictional</p>
-</div>
-</div></section>
-
-<section class="block ground" id="record"><div class="wrap">
-<div class="head">
-<div><p class="label">The record today</p><h2>The public record, ready by 05:30<span class="stop">.</span></h2></div>
-<p>A general assistant knows only what you give it. Eglur already holds the record, with every item linked to its source.</p>
-</div>
-<div class="figures">
-<div><p class="v">220,718</p><p>contributions from 1,302 Senedd committee meetings, since May 2021</p></div>
-<div><p class="v">999</p><p>MP profiles: all 650 current MPs and 349 former members</p></div>
-<div><p class="v">11,505</p><p>posts and committee roles held by those members</p></div>
-<div><p class="v">15,300+</p><p>Welsh Government statements and announcements, back to January 2011</p></div>
-</div>
-<ol class="morning reveal" aria-label="Every morning">
-<li><span class="t">03:00</span><p><b>The update begins.</b> The Senedd, both Houses of Parliament and the Welsh Government.</p></li>
-<li class="ready"><span class="t">05:30</span><p><b>The briefing is ready.</b> What changed overnight, sorted for each office.</p></li>
-<li class="open"><span class="t">Your morning</span><p><b>Start with what matters.</b> Check anything at its source in one click.</p></li>
-</ol>
-<div class="srcline">
-<p class="k">Read every day</p>
-<ul><li><i class="dt" aria-hidden="true"></i>Senedd Cymru</li><li><i class="dt" aria-hidden="true"></i>House of Commons</li><li><i class="dt" aria-hidden="true"></i>House of Lords</li><li><i class="dt" aria-hidden="true"></i>Welsh Government</li><li class="next"><i class="dt ring" aria-hidden="true"></i>Councils, next</li><li class="next"><i class="dt ring" aria-hidden="true"></i>Holyrood and Stormont, to follow</li></ul>
-</div>
-<p class="fnote">Counted on 3 December 2026. Senedd material is re-used under the Open Government Licence, as confirmed in writing by the Senedd. <a href="/product#record">See everything Eglur holds</a></p>
-</div></section>
-
-<section class="block" id="drafting"><div class="wrap">
-<div class="head">
-<div><p class="label">Drafting</p><h2>Drafts that start from the record<span class="stop">.</span></h2></div>
-<p>Ask for a statement and Eglur finds the facts in the official record, writes every sentence from a source, stops anything it can’t back up and writes in the Member’s voice. A person approves every word.</p>
-</div>
-
-<figure class="dfig" data-nosnippet data-duration="76" aria-labelledby="df-title" aria-describedby="df-summary">
-<div class="df-top">
-<p class="label" id="df-title">One statement, two ways · sample data, times estimated</p>
-<div class="case-tabs" role="group" aria-label="Chapters of the animation">
-<button class="case-tab" type="button" data-start="0" data-end="19"><span class="tl">A general assistant</span><span class="ts" aria-hidden="true">Assistant</span></button>
-<button class="case-tab" type="button" data-start="19" data-end="30"><span class="tl">Eglur finds the facts</span><span class="ts" aria-hidden="true">Finds</span></button>
-<button class="case-tab" type="button" data-start="30" data-end="49"><span class="tl">Eglur drafts</span><span class="ts" aria-hidden="true">Drafts</span></button>
-<button class="case-tab" type="button" data-start="49" data-end="66"><span class="tl">The Member’s voice</span><span class="ts" aria-hidden="true">Voice</span></button>
-<button class="case-tab" type="button" data-start="66" data-end="76"><span class="tl">The difference</span><span class="ts" aria-hidden="true">Difference</span></button>
-</div>
-</div>
-<div class="df-clock">
-<p class="df-ask"><span class="tl"><b>The ask, 09:40.</b> A short statement on the Station Road flooding, for the local paper by 4pm.</span><span class="ts" aria-hidden="true"><b>The ask:</b> a Station Road flooding statement</span></p>
-<div class="dk" data-meter="ga" data-max="65"><span class="dk-k"><span class="tl">A general assistant</span><span class="ts" aria-hidden="true">Assistant</span></span><span class="dk-bar"><i></i></span><span class="dk-v"><span class="v">–</span></span></div>
-<div class="dk eg" data-meter="eg" data-max="65"><span class="dk-k"><span class="tl">With Eglur</span><span class="ts" aria-hidden="true">Eglur</span></span><span class="dk-bar"><i></i></span><span class="dk-v"><span class="v">–</span></span></div>
-</div>
-
-<div class="case-stage">
-
-<div class="sc df-ga" data-scene data-from="0" data-to="19">
-<p class="df-cap" data-at="0.3">With a general assistant, you gather it all, then check it by hand.</p>
-<div class="ga-grid">
-<div class="fold pfold ga-fold" data-tl="pout@6.4"><div class="clip">
-<p class="colh" data-at="0.8">What you do</p>
-<ol class="ga-steps">
-<li data-at="1" data-add="ga:10"><span>Dig out the Member’s past statements</span><span class="m">10 min</span></li>
-<li data-at="2.2" data-add="ga:15"><span>Search the Senedd record for what’s been said</span><span class="m">15 min</span></li>
-<li data-at="3.4" data-add="ga:10"><span>Find the Minister’s answer</span><span class="m">10 min</span></li>
-<li data-at="4.6" data-add="ga:5"><span>Take out names and addresses</span><span class="m">5 min</span></li>
-<li data-at="5.8" data-add="ga:2"><span>Paste it all into the assistant</span><span class="m">2 min</span></li>
-</ol>
-</div></div>
-<div class="fold pfold ga-sum-fold" data-tl="pout@9.2"><div class="clip"><p class="ga-sum" data-at="6.4">Five jobs by hand: 42 minutes before a word is written.</p></div></div>
-<div class="ga-card" data-at="6.4">
-<span class="mk">What comes back, in seconds</span>
-<p class="ga-text" data-type data-type-from="6.7" data-type-to="8.5">I am <span class="fl" data-split data-tl="bad@14.2">deeply concerned</span> about the flooding on Station Road, which has affected <span class="fl" data-split data-tl="bad@9.8">over 200 homes</span>. <span class="fl" data-split data-tl="bad@11">A drainage survey is planned</span>, and <span class="fl" data-split data-tl="bad@12.2">the Minister has promised that work will start in the spring</span>.</p>
-</div>
-<ol class="ga-steps s-b"><li data-at="9.2" data-add="ga:15"><span>Check every fact by hand</span><span class="m">15 min</span></li></ol>
-<ol class="ga-notes">
-<li data-at="9.8"><b>“over 200 homes”</b> Made up. It’s 46.</li>
-<li data-at="11"><b>“survey is planned”</b> Out of date. It’s finished.</li>
-<li data-at="12.2"><b>“has promised …”</b> Invented. No one said this.</li>
-<li data-at="14.2"><b>“deeply concerned”</b> Not how the Member talks.</li>
-</ol>
-<ol class="ga-steps s-c"><li data-at="13.6" data-add="ga:8"><span>Rewrite it to sound like the Member</span><span class="m">8 min</span></li></ol>
-<p class="ga-end" data-at="15.6"><span class="tl">An hour’s work, and the draft still got the facts wrong.</span><span class="ts" aria-hidden="true">An hour’s work, and still wrong.</span></p>
-</div>
-</div>
-
-<div class="sc df-eg" data-scene data-from="19" data-to="49" data-tl="drafting@30">
-<p class="df-cap df-cap2"><span data-at="19.3" data-off="30">Eglur finds the facts in the official record. Nothing to paste.</span><span data-at="30">Every sentence is written from a source. Anything without one is stopped.</span></p>
-<div class="eg-body">
-<div class="rr-head"><span data-at="22.6">Found in the record</span><span></span><span data-at="30.3">Written into the draft</span></div>
-
-<div class="fold eg-search" data-tl="out@30"><div class="clip">
-<div class="fold pfold" data-tl="pout@21.4"><div class="clip">
-<p class="sk" data-at="19.8">Eglur searches</p>
-<ul class="srch" data-at="19.9">
-<li data-tl="hit@20">Senedd</li><li data-tl="hit@20.25">House of Commons</li><li data-tl="hit@20.5">House of Lords</li><li data-tl="hit@20.75">Welsh Government</li><li data-tl="hit@21">The Member’s past statements</li>
-</ul>
-</div></div>
-<i hidden data-add="eg:1" data-add-at="20"></i>
-<div class="fun">
-<div class="fr" data-at="21.4" data-add="found:31" data-dur="1.2"><span class="fv" data-meter="found" data-fmt="n"><span class="v">–</span></span><span class="fk"><span class="tl">found about Station Road</span><span class="ts" aria-hidden="true">found</span></span></div>
-<svg class="farr" data-at="22.2" viewBox="0 0 28 16" aria-hidden="true"><path d="M1 8h24M19 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<div class="fr" data-at="22.4" data-add="used:4" data-dur="0.6"><span class="fv" data-meter="used" data-fmt="n"><span class="v">–</span></span><span class="fk"><span class="tl">current and relevant, so used</span><span class="ts" aria-hidden="true">used</span></span></div>
-</div>
-<p class="fun-note" data-at="27.8">Set aside: an old answer that has been replaced, and a different Station Road.</p>
-</div></div>
-
-<div class="rrs">
-<div class="rr" data-at="22.8" data-tl="focus@30-33.4 done@33.4"><div class="clip"><div class="rg3">
-<div class="rr-src"><div class="src"><span class="num">1</span><div><span class="mk">Senedd committee · 14 Nov</span><p class="q"><mark data-tl="hl@30.8">Station Road has flooded three times this year; 46 homes were affected.</mark></p></div></div></div>
-<svg class="rr-arr" data-tl="draw@30.9" viewBox="0 0 36 14" aria-hidden="true"><path d="M1 7h32M27 1.5l6 5.5-6 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<div class="rr-out"><p class="t" data-type data-type-from="31.2" data-type-to="32.4">Station Road has flooded three times this year, affecting 46 homes.<sup>1</sup></p><p class="rr-chk" data-at="32.7">Matches the source</p></div>
-</div></div></div>
-
-<div class="rr" data-at="23.4" data-tl="focus@33.4-36.2 done@36.2"><div class="clip"><div class="rg3">
-<div class="rr-src"><div class="src"><span class="num">2</span><div><span class="mk">Minister’s answer · 2 Dec</span><p class="q"><mark data-tl="hl@33.6">The drainage survey is complete.</mark></p></div></div></div>
-<svg class="rr-arr" data-tl="draw@33.7" viewBox="0 0 36 14" aria-hidden="true"><path d="M1 7h32M27 1.5l6 5.5-6 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<div class="rr-out"><p class="t" data-type data-type-from="34" data-type-to="35.2">On 2 December the Minister confirmed the drainage survey is complete.<sup>2</sup></p><p class="rr-chk" data-at="35.5">Matches the source</p></div>
-</div></div></div>
-
-<div class="rr old" data-at="24" data-tl="struck@24.6 gone@26.6"><div class="clip"><div class="rg3">
-<div class="rr-src"><div class="src old"><span class="num">–</span><div><span class="mk">Minister’s answer · 19 Mar</span><p class="q">A drainage survey is planned.</p><span class="rsn">Out of date: replaced on 2 December</span></div></div></div>
-</div></div></div>
-
-<div class="rr" data-at="25.2" data-tl="focus@36.2-39 done@39"><div class="clip"><div class="rg3">
-<div class="rr-src"><div class="src"><span class="num">3</span><div><span class="mk">The Member’s own words · approved 2 Oct</span><p class="q line"><mark data-tl="hl@36.4">Families on Station Road need a start date, not another survey.</mark></p></div></div></div>
-<svg class="rr-arr" data-tl="draw@36.5" viewBox="0 0 36 14" aria-hidden="true"><path d="M1 7h32M27 1.5l6 5.5-6 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<div class="rr-out"><p class="t line" data-type data-type-from="36.8" data-type-to="38">Families on Station Road need a start date, not another survey.<sup>3</sup></p><p class="rr-chk" data-at="38.3">The Member’s own words</p></div>
-</div></div></div>
-
-<div class="rr old" data-at="25.8" data-tl="struck@26.4 gone@28.4"><div class="clip"><div class="rg3">
-<div class="rr-src"><div class="src old"><span class="num">–</span><div><span class="mk">Commons debate · 2019</span><p class="q">Flooding on Station Road, Bristol.</p><span class="rsn">Wrong place: a different Station Road</span></div></div></div>
-</div></div></div>
-
-<div class="rr" data-at="27" data-tl="focus@39-41.6 done@41.6"><div class="clip"><div class="rg3">
-<div class="rr-src"><div class="src"><span class="num">4</span><div><span class="mk">Senedd · 12 Mar</span><p class="q"><mark data-tl="hl@39.2">The Member asked the Minister to fund flood defences for Station Road.</mark></p></div></div></div>
-<svg class="rr-arr" data-tl="draw@39.3" viewBox="0 0 36 14" aria-hidden="true"><path d="M1 7h32M27 1.5l6 5.5-6 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<div class="rr-out"><p class="t" data-type data-type-from="39.6" data-type-to="40.5">I raised this in the Senedd on 12 March.<sup>4</sup></p><p class="rr-chk" data-at="40.8">Matches the source</p></div>
-</div></div></div>
-
-<div class="rr nosrc" data-at="41.6" data-tl="focus@41.6-45 flag@43.4 held@45"><div class="clip"><div class="rg3">
-<div class="rr-src"><div class="src none"><span class="num">?</span><div><span class="mk">No source found</span><p class="q">Nothing in the record says this.</p></div></div></div>
-<svg class="rr-arr" data-tl="draw@41.8" viewBox="0 0 36 14" aria-hidden="true"><path d="M1 7h32M27 1.5l6 5.5-6 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/></svg>
-<div class="rr-out"><p class="t" data-type data-type-from="42.2" data-type-to="42.9">Work is expected to start in the spring.</p><p class="rr-chk no" data-at="43.4">Stopped: no source says this</p></div>
-</div></div></div>
-</div>
-
-<div class="fold later tray-fold" data-tl="in@45.2"><div class="clip"><p class="tray"><b>Stopped, never shown as fact:</b> “Work is expected to start in the spring.”</p></div></div>
-<i hidden data-add="eg:1" data-add-at="30.5"></i>
-<p class="you" data-at="45.8" data-add="eg:4"><span>You read each sentence beside its source</span><span class="m">4 min</span></p>
-</div>
-</div>
-
-<div class="sc df-voice" data-scene data-from="49" data-to="66">
-<p class="df-cap" data-at="49.3">It sounds like the Member. You make changes, and you approve it.</p>
-<div class="vgrid">
-<div class="doc" data-at="49.5" data-tl="ok@60.8">
-<div class="doc-bar"><span class="mk">Statement for the local paper</span><span class="mk ver">Version <span data-meter="ver" data-fmt="n"><span class="v">1</span></span></span></div>
-<i hidden data-add="ver:1" data-add-at="49.5" data-dur="0.05"></i><i hidden data-add="ver:1" data-add-at="52.85" data-dur="0.05"></i><i hidden data-add="ver:1" data-add-at="55.25" data-dur="0.05"></i><i hidden data-add="ver:1" data-add-at="57.3" data-dur="0.05"></i>
-<p class="doc-p"><span class="sx" data-at="49.8"><span class="rw"><span class="old" data-tl="x@52.5 gone@52.85">Station Road has flooded three times this year, affecting 46 homes.</span><span class="new" data-tl="in@52.85 hl@52.85-55"><span class="sg">It has been a hard year for families on Station Road:</span> three floods, and 46 homes affected.</span></span><sup>1</sup></span> <span class="sx" data-at="50.1"><span class="rw"><span class="old" data-tl="x@54.9 gone@55.25">On 2 December the Minister confirmed the drainage survey is complete.</span><span class="new" data-tl="in@55.25 hl@55.25-57.4">The drainage survey is now complete.</span></span><sup>2</sup></span> <span class="sx line" data-at="50.4">Families on Station Road need a start date, not another survey.<sup>3</sup></span> <span class="sx" data-at="50.7">I raised this in the Senedd on 12 March<sup>4</sup><span class="add" data-tl="in@57.3 hl@57.3-59.4">, <span class="line">and I will keep pushing until work starts</span></span>.</span></p>
-<p class="doc-key" data-at="51"><span class="lf">Fact from the record</span><span class="ll">The Member’s own words</span><span class="ls">Eglur’s suggestion, until approved</span></p>
-</div>
-<div class="vside">
-<div class="fold pfold" data-tl="pout@59.6"><div class="clip vtools">
-<div class="refine2" data-at="51.2">
-<p class="sk">Ask for changes</p>
-<p class="chips"><span class="chip-r" data-tl="sel@52.2">Warmer</span><span class="chip-r" data-tl="sel@54.6">Shorter</span><span class="chip-r" data-tl="sel@57"><span class="tl">In the Member’s words</span><span class="ts" aria-hidden="true">Member’s words</span></span></p>
-</div>
-<p class="vsub2" data-at="51.4">Eglur learnt the Member’s style from 14 statements they approved.</p>
-<p class="rechk" data-tl="cur@53.2-54.6 cur@55.6-57 cur@57.7-59.4">Checked again: every fact still matches its source</p>
-</div></div>
-<i hidden data-add="eg:1" data-add-at="52.2"></i><i hidden data-add="eg:1" data-add-at="54.6"></i><i hidden data-add="eg:1" data-add-at="57"></i><i hidden data-add="eg:2" data-add-at="59.6"></i>
-<div class="fold later" data-tl="in@59.6"><div class="clip"><div class="vfoot">
-<span class="appr2" data-tl="done@60.6"><span class="a1">Send to the Member</span><span class="a2">Approved by the Member ✓</span></span>
-<p class="saved" data-at="61.6">Saved, so the next statement starts from here.</p>
-<p class="never">Eglur never sends anything itself.</p>
-</div></div></div>
-</div>
-</div>
-</div>
-
-<div class="sc df-diff" data-scene data-from="66" data-to="76">
-<p class="df-cap" data-at="66.3">The same statement: almost an hour sooner, and nothing made up.</p>
-<div class="lg">
-<div class="lg-h" data-at="66.6"><span></span><span class="a">A general assistant</span><span class="e">Eglur</span></div>
-<div class="lg-r" data-at="67"><span class="k">Finding the facts</span><span class="a" data-l="A general assistant" data-s="Assistant">You, by hand</span><span class="e" data-l="Eglur">Eglur, in seconds</span></div>
-<div class="lg-r" data-at="67.8"><span class="k">Out-of-date facts</span><span class="a" data-l="A general assistant" data-s="Assistant">Easy to miss</span><span class="e" data-l="Eglur">Set aside</span></div>
-<div class="lg-r" data-at="68.6"><span class="k">Made-up facts</span><span class="a" data-l="A general assistant" data-s="Assistant">Easy to miss</span><span class="e" data-l="Eglur">Stopped, never shown as fact</span></div>
-<div class="lg-r" data-at="69.4"><span class="k">Sounding like the Member</span><span class="a" data-l="A general assistant" data-s="Assistant">You rewrite it</span><span class="e" data-l="Eglur">Built in, and you approve it</span></div>
-</div>
-<p class="lg-line" data-at="70.6">Every sentence traced to the record<span class="stop">.</span></p>
-</div>
-
-</div>
-
-<div class="case-ctrl">
-<button class="case-play" type="button" data-state="play" aria-label="Play the animation"><span class="ic" aria-hidden="true"><svg class="i-play" viewBox="0 0 16 16"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg><svg class="i-replay" viewBox="0 0 16 16"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5M3 2.6v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="case-play-txt">Play</span></button>
-<p class="case-note">Sample data, with no real records or people. Times are estimates. Shows drafting as it will work for pilot offices from February, once the security test is passed. A person approves every word, and nothing is sent automatically.</p>
-</div>
-<figcaption class="sr" id="df-summary">An animation with sample data and estimated times, comparing two ways to write a short statement on flooding on Station Road for the local paper. With a general assistant, a member of staff digs out the Member’s past statements, searches the Senedd record, finds the Minister’s answer, takes out names and addresses and pastes it all in: 42 minutes before a word is written. The draft comes back in seconds, but it says over 200 homes were affected when the real figure is 46, repeats an out-of-date answer, invents a promise by the Minister and does not sound like the Member. Checking every fact and rewriting it takes another 23 minutes: about 1 hour 5 minutes in all. With Eglur, nothing is pasted. It searches the Senedd, both Houses of Parliament, the Welsh Government and the Member’s past statements, finds 31 items about Station Road and uses the 4 that are current and relevant, setting aside an answer that has been replaced and a debate about a different Station Road. Each sentence of the draft is written from one of those sources and shown beside it. One sentence that no source supports is stopped and never shown as fact. The member of staff asks for the statement to be warmer, shorter and in the Member’s words, and each change is checked again. The Member approves it, and it is saved for next time: about 11 minutes in all. Eglur never sends anything itself.</figcaption>
-</figure>
-</div></section>
-
-<section class="mission on-teal" id="mission"><div class="wrap">
-<p class="label">Mission</p>
-<h2 class="mission-title">Take the admin. Give back the human work<span class="stop">.</span></h2>
-<p class="big">Public service is human work: judgement, care and relationships. Eglur takes the searching, checking and filing, and gives that time back to people.</p>
-<p class="later"><b>Coming later: casework.</b> For one constituent’s case, an estimated <b>1h 40m</b> by hand becomes <b>27 minutes</b> with Eglur. It follows only after legal review and independent testing; the first release leaves cases untouched. <a href="/product#casework">See how it will work</a></p>
-
-<div class="commit">
-<div><h3>Hours given back<span class="stop">.</span></h3><p>Success is time returned to public servants each week, with the quality of their work intact.</p></div>
-<div><h3>A person always decides<span class="stop">.</span></h3><p>Eglur proposes and shows its evidence. Nothing is sent or published until someone approves it.</p></div>
-<div><h3>Impartial, for every party<span class="stop">.</span></h3><p>Eglur works only for the office using it, with no paid content from anyone.</p></div>
-</div>
-</div></section>
-
-<section class="block" id="trust"><div class="wrap">
-<div class="head">
-<div><p class="label">Trust</p><h2>Your office’s data stays your office’s<span class="stop">.</span></h2></div>
-<p>Public data only to start. Office data comes later, after independent security testing.</p>
-</div>
-<div class="tgrid">
-<div><h3>Walled off<span class="stop">.</span></h3><p>Each office separated inside the database. Nothing is shared unless the office asks.</p></div>
-<div><h3>Never trained on<span class="stop">.</span></h3><p>Your data is never used to train models. No office data goes to a model until its provider has agreed in writing to keep none of it.</p></div>
-<div><h3>Stored in London<span class="stop">.</span></h3><p>Encrypted, and kept in London. The language model is run by Anthropic in the United States. Every supplier is named on our data page.</p></div>
-<div><h3>A person decides<span class="stop">.</span></h3><p>Nothing is sent from Eglur, and every action is logged.</p></div>
-</div>
-<div class="tail"><p><b>Cyber Essentials certified.</b> The UK government-backed scheme for protecting an organisation against common cyber attacks. <a href="https://registry.blockmarktech.com/certificates/030915ef-db2f-4b48-be8f-9b79902d9b1a/?share_key=ByXTNPnPvxX7fvZOCQQYds-agTK6S4xfM5GCOFvybDI" rel="noopener">Check our certificate</a>.</p><a class="more" href="/data">How Eglur handles data <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-</div></section>
-
-<section class="block founder" id="founder"><div class="wrap">
-<div class="fd">
-<div><p class="label">Who’s building it</p><h2>The idea came from a Senedd office<span class="stop">.</span></h2><img class="fd-photo" src="/img/toby-middlemist-400.webp" srcset="/img/toby-middlemist-400.webp 400w, /img/toby-middlemist-800.webp 800w" sizes="(max-width: 900px) 160px, 220px" width="400" height="500" alt="Toby Middlemist, Eglur’s founder" loading="lazy" decoding="async"></div>
-<div class="fd-body">
-<p>I’m Toby Middlemist. While working in a Senedd office, I built a small tool for press briefings and draft questions. It showed me how much of a good team’s week goes on finding and checking things, and how much is lost when someone moves on.</p>
-<p>Eglur is the tool I wish that office had: impartial, careful with data, and built to give time back to the people doing the work.</p>
-<p class="fd-sign">Toby Middlemist, founder</p>
-</div>
-</div>
-</div></section>
-
-<section class="contact ground" id="contact"><div class="wrap">
-<h2 class="promise"><span>Better information.</span> <span>Less administration.</span> <span>More public service<span class="stop">.</span></span></h2>
-<p class="sub">We’re choosing our first partner offices now. Free through the pilot, and built with you.</p>
-<p class="sub pay">After the pilot, MPs can pay from IPSA’s office costs budget, which covers software.</p>
-<div class="offer-cta"><a class="biglink" href="/contact?about=demo">Book a demo</a><a class="more" href="/contact?about=design-partner">Or become a design partner <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-</div></section>
-
+<section class="w sec top0"><div class="fnd"><img width="800" height="1000" decoding="async" loading="lazy" src="/img/toby-middlemist-800.webp" alt="Toby Middlemist, founder of Eglur">
+<div class="s33"><p class="say">“A small tool I built showed me how much of a good team’s week goes on finding and checking things, and how much is lost when someone moves on.”</p>
+<p class="p"><strong class="s34">Toby Middlemist</strong>, founder. <a href="/about" class="s35">Our story</a></p></div></div></section>
+<section class="dk"><div class="w end " data-ref="endRef" data-b="{&quot;class&quot;:&quot;w end {{ end }}&quot;}">
+<svg class="mk" viewBox="0 0 604 604" role="img" aria-label="The Eglur mark, four growing circles"><circle class="rp" cx="302" cy="527" r="75" fill="none" stroke="#8FD1C6" stroke-width="3"></circle><g stroke="#8FD1C6" stroke-width="10" fill="none"><g class="c c4"><circle cx="302" cy="302" r="300" stroke-opacity=".3"></circle></g><g class="c c3"><circle cx="302" cy="377" r="225" stroke-opacity=".5"></circle></g><g class="c c2"><circle cx="302" cy="452" r="150" stroke-opacity=".75"></circle></g></g><circle class="c c1" cx="302" cy="527" r="75" fill="#8FD1C6"></circle></svg>
+<p class="wd">eglur<span>.</span></p>
+<h2 class="tag f s36">clarity for public servants</h2>
+<p class="m"><span class="f f2">Better information.</span> <span class="f f3">Less administration.</span><br><span class="f f4 m3">More public service.</span></p>
+<a class="btn li f f5" href="/contact">Book a demo</a></div></section>
 </main>
-<footer class="site-footer"><div class="wrap foot">
-<div class="fbrand"><svg xmlns="http://www.w3.org/2000/svg" class="wm" aria-hidden="true" focusable="false" viewBox="0 0 350.2 141.8"><path d="M38.56 32.34Q48.18 32.34 54.98 36.26Q61.79 40.18 65.42 46.92Q69.04 53.65 69.04 62.24Q69.04 63.86 68.90 65.57Q68.75 67.27 68.30 68.6H24.2Q24.35 84.58 29.90 91.61Q35.45 98.64 46.4 98.64Q53.8 98.64 58.39 96.28Q62.98 93.91 66.97 89.32L68.45 90.65Q63.86 98.79 56.24 103.38Q48.62 107.97 37.96 107.97Q27.46 107.97 19.32 103.45Q11.18 98.94 6.59 90.50Q2.0 82.07 2.0 70.38Q2.0 58.24 7.33 49.73Q12.66 41.22 21.02 36.78Q29.38 32.34 38.56 32.34ZM38.11 35.3Q33.82 35.3 30.79 37.89Q27.75 40.48 26.05 47.07Q24.35 53.65 24.2 65.64H49.51Q50.99 49.51 48.32 42.40Q45.66 35.3 38.11 35.3Z" fill="currentColor"/><path d="M104.71 80.14Q94.50 80.14 87.39 76.74V81.77Q87.39 86.36 91.98 87.25L119.80 92.43Q126.76 93.76 132.38 95.91Q138.01 98.05 141.41 101.97Q144.82 105.90 144.82 112.70Q144.82 119.96 140.08 126.10Q135.34 132.24 126.09 136.01Q116.84 139.79 103.08 139.79Q91.24 139.79 84.28 137.35Q77.33 134.90 74.44 131.06Q71.56 127.21 71.56 122.92Q71.56 117.59 75.18 112.19Q78.81 106.78 84.14 103.53Q79.55 101.75 77.48 98.94Q75.40 96.13 75.40 92.87Q75.40 89.91 76.96 87.32Q78.51 84.73 80.73 82.07L85.62 75.85Q74.81 69.64 74.81 56.32Q74.81 45.66 82.43 39.00Q90.06 32.34 104.86 32.34Q112.40 32.34 118.10 34.12Q123.80 35.89 127.5 39.15Q132.24 38.41 136.45 36.71Q140.67 35.00 144.08 32.04L146.15 33.52V41.07H129.42Q134.75 46.99 134.75 56.32Q134.75 66.68 127.13 73.41Q119.51 80.14 104.71 80.14ZM104.56 77.18Q110.48 77.18 113.22 72.3Q115.96 67.42 115.96 56.02Q115.96 44.62 113.22 39.96Q110.48 35.3 104.86 35.3Q99.38 35.3 96.57 40.11Q93.76 44.92 93.76 56.32Q93.76 67.71 96.35 72.45Q98.94 77.18 104.56 77.18ZM82.51 118.18Q82.51 126.91 87.91 131.35Q93.31 135.79 105.00 135.79Q117.29 135.79 123.50 131.80Q129.72 127.80 129.72 120.55Q129.72 116.40 126.69 113.89Q123.65 111.37 116.4 110.04L89.61 105.01Q88.43 104.71 87.24 104.42Q85.17 107.38 83.84 111.15Q82.51 114.92 82.51 118.18Z" fill="currentColor"/><path d="M147.48 105.75V104.27L149.25 103.68Q154.58 101.90 154.58 96.28V17.10Q154.58 14.14 153.40 12.58Q152.21 11.03 149.25 10.29L147.33 9.84V8.36L174.41 2.0L176.19 3.33L175.60 24.05V74.67Q175.60 80.14 175.67 85.55Q175.74 90.95 175.74 96.28Q175.74 99.24 176.93 101.09Q178.11 102.94 180.92 103.82L182.85 104.27V105.75Z" fill="currentColor"/><path d="M212.15 107.97Q206.38 107.97 201.57 105.75Q196.76 103.53 194.02 98.57Q191.28 93.61 191.43 85.47L191.87 47.44Q191.87 44.03 190.69 42.55Q189.50 41.07 186.99 40.48L185.21 39.89V38.41L211.70 33.23L213.18 34.71L212.44 55.72V91.39Q212.44 96.13 215.18 98.35Q217.92 100.57 222.06 100.57Q226.21 100.57 229.46 99.38Q232.72 98.20 235.98 95.83L236.57 47.58Q236.57 44.18 235.53 42.77Q234.50 41.37 231.68 40.78L230.20 40.33V38.85L256.10 33.23L257.58 34.71L257.14 55.72V95.83Q257.14 99.09 258.03 100.86Q258.92 102.64 261.88 103.82L263.36 104.27V105.75L237.46 107.23L236.12 98.50Q231.24 102.49 225.54 105.23Q219.84 107.97 212.15 107.97Z" fill="currentColor"/><path d="M265.28 105.75V104.27L267.50 103.68Q270.46 102.79 271.57 101.01Q272.68 99.24 272.68 96.42V50.10Q272.68 46.84 271.57 45.29Q270.46 43.74 267.50 43.14L265.28 42.55V41.07L290.73 32.49L292.21 33.97L293.54 46.70V47.88Q295.62 43.74 298.95 40.26Q302.28 36.78 306.35 34.56Q310.42 32.34 314.41 32.34Q320.04 32.34 323.00 35.45Q325.96 38.56 325.96 43.29Q325.96 48.32 323.07 51.06Q320.18 53.80 316.19 53.80Q309.97 53.80 305.24 47.58L304.94 47.29Q303.46 45.22 301.54 44.99Q299.61 44.77 297.98 46.84Q296.50 48.18 295.54 50.03Q294.58 51.88 293.69 54.24V95.54Q293.69 101.46 298.87 102.94L303.61 104.27V105.75Z" fill="currentColor"/><path d="M335.42 107.97Q330.10 107.97 326.40 104.27Q322.70 100.57 322.70 95.39Q322.70 90.21 326.40 86.36Q330.10 82.51 335.42 82.51Q340.75 82.51 344.45 86.36Q348.15 90.21 348.15 95.39Q348.15 100.57 344.45 104.27Q340.75 107.97 335.42 107.97Z" class="dot"/></svg><small>clarity for public servants</small></div>
-<nav class="flinks" aria-label="Footer"><a href="/product">Product</a><a href="/data">Data</a><a href="/daily/">Eglur Daily</a><a href="/contact">Contact</a><a href="/accessibility">Accessibility</a><a href="mailto:security@eglurtech.com">Security</a><a class="fli" href="https://www.linkedin.com/company/eglur-technologies" rel="me" aria-label="Eglur Technologies on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></nav>
-<p class="fine">In development · Cyber Essentials certified · Eglur is Welsh for clear</p>
-<p class="legal"><span>Eglur Technologies Ltd</span><span class="sep" aria-hidden="true"> · </span><span>Registered in England and Wales</span><span class="sep" aria-hidden="true"> · </span><span>Company number 17624540</span><span class="sep" aria-hidden="true"> · </span><span>Registered office: 128&nbsp;City&nbsp;Road, London&nbsp;EC1V&nbsp;2NX</span></p>
+<footer class="dk ft"><div class="w s37">
+<div class="fr"><a class="logo" href="/" aria-label="Eglur, home">eglur<span>.</span></a><nav class="fl" aria-label="Footer"><a href="/product">Product</a><a href="/trust">Trust</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/accessibility">Accessibility</a><a href="https://www.linkedin.com/company/eglur-technologies/">LinkedIn</a></nav></div>
+<p class="sm s38">Eglur is Welsh for clear. It is software for the offices of elected representatives, made by Eglur Technologies Ltd. Registered in England and Wales, company number 17624540. Registered office: 128 City Road, London EC1V 2NX.</p>
 </div></footer>
+</div>
 </body>
 </html>

@@ -19,4 +19,4 @@ Good faith is protected: we won't take action against research that follows thes
 ## More
 
 - Machine-readable contact: [/.well-known/security.txt](https://www.eglurtech.com/.well-known/security.txt)
-- How Eglur handles data: [www.eglurtech.com/data](https://www.eglurtech.com/data)
+- How Eglur handles information: [www.eglurtech.com/trust](https://www.eglurtech.com/trust)
