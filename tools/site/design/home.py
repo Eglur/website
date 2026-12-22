@@ -54,7 +54,7 @@ def tr(t, d): return f'<div><h3 class="h3">{t}</h3><p class="p">{d}</p></div>'
 TRUSTED = f'<section><div class="w sec">\n<h2 class="h2" style="max-width: 760px; margin-bottom: clamp(36px, 5cqw, 72px)">Built so every side can trust it{ST}</h2>\n<div class="four">' \
   + tr("Stored in London", "Encrypted, and backed up every day.") + tr("Never used to train models", "Not by us, and not by the company that runs the model.") \
   + tr("The same for every party", "No party data, no paid content and no views of its own.") + tr("A person always decides", "Eglur never sends or publishes anything.") \
-  + '</div>\n<div class="acts" style="margin-top: clamp(36px, 4.4cqw, 64px)"><a class="btn" href="Trust.dc.html">Read our straight answers</a><p class="stat"><span class="on"></span>Cyber Essentials certified, December 2026</p></div>\n</div></section>\n'
+  + '</div>\n<div class="acts" style="margin-top: clamp(36px, 4.4cqw, 64px)"><a class="btn" href="Trust.dc.html">Read our straight answers</a><p class="stat"><span class="on"></span><a href="/trust#report">Cyber Essentials certified, December 2026</a></p></div>\n</div></section>\n'
 FOUNDER = '''<section class="w sec top0"><div class="fnd"><img src="/_blob/86bf6799fe2fdb62049d2c14a279b2ce" alt="Toby Middlemist, founder of Eglur">
 <div style="display: flex; flex-direction: column; gap: 24px"><p class="say">“A small tool I built showed me how much of a good team’s week goes on finding and checking things, and how much is lost when someone moves on.”</p>
 <p class="p"><strong style="font-weight: 500; color: #101A1A">Toby Middlemist</strong>, founder. <a href="About.dc.html" style="font-weight: 500">Our story</a></p></div></div></section>

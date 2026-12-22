@@ -3,7 +3,7 @@ usage: build_site.py <website folder> [<folder of built design pages>]"""
 import json, os, re, sys
 from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.abspath(sys.argv[1]); DESIGN = sys.argv[2] if len(sys.argv) > 2 else HERE + "/_built/project"
-V = "20261222"; SITE = "https://www.eglurtech.com"
+V = "20261222b"; SITE = "https://www.eglurtech.com"
 WHAT = "Eglur is the institution we’re building behind every elected office: one place that knows the public record, remembers the work and has the next thing ready."
 PAGES = { # design page: (file, address, title, description)
  "Main": ("index.html", "/", "Eglur | Clarity for public servants", WHAT),
@@ -49,7 +49,7 @@ CONVERT = r"""([links]) => {
 os.makedirs(OUT + "/assets", exist_ok=True); shared, sheets, css = {}, {}, None
 def read(p): return open(p, encoding="utf-8").read()
 def write(p, t): os.makedirs(os.path.dirname(f"{OUT}/{p}") or OUT, exist_ok=True); open(f"{OUT}/{p}", "w", encoding="utf-8").write(t)
-def head(title, desc, addr, script, extra="", connect="", index=True):
+def head(title, desc, addr, script, extra="", connect="", index=True, frame=""):
     og = f'''<link rel="canonical" href="{SITE}{addr}">
 <meta property="og:site_name" content="Eglur">
 <meta property="og:title" content="{title}">
@@ -68,7 +68,7 @@ def head(title, desc, addr, script, extra="", connect="", index=True):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'{connect}; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'{connect};{frame} object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 {og}<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
@@ -116,7 +116,7 @@ for name, (html, code) in bodies.items():
     html = html.replace("<img ", '<img width="800" height="1000" decoding="async" ' + ('loading="lazy" ' if name == "Main" else ""), 1) if "<img " in html else html
     extra = '<script type="application/ld+json">' + json.dumps(LD, ensure_ascii=False) + "</script>\n" if name == "Main" else ""
     html = html.replace('<div class="pg">', '<a class="to-main" href="#top">Skip to content</a>\n<div class="pg">', 1); assert "{{" not in re.sub(r'data-b="[^"]*"', "", html), name; assert "dc.html" not in html and "_blob" not in html and " style=" not in html, name
-    write(file, head(title, desc, addr or "", scripts, extra, connect, addr is not None) + "<body>\n" + html.strip() + "\n</body>\n</html>\n")
+    write(file, head(title, desc, addr or "", scripts, extra, connect, addr is not None, " frame-src https://registry.blockmarktech.com;" if name == "Trust" else "") + "<body>\n" + html.strip() + "\n</body>\n</html>\n")
     print(f"{file:20} {len(html):7} bytes, {js}")
 # old addresses: Data is now Trust, and Eglur Daily has closed
 write("data.html", f'''<!DOCTYPE html>
