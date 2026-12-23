@@ -135,8 +135,8 @@ write("data.html", f'''<!DOCTYPE html>
 lost = bodies["NotFound"][0]
 for k, u in BLOBS.items(): lost = lost.replace("/_blob/" + k, u)
 i, j = lost.index("<main"), lost.index("</main>")
-closed = '''<main id="top"><section class="w top"><h1 class="h1">Eglur Daily has closed<span class="st"></span></h1><p class="lead">If you signed up, we no longer use your details, and we will delete them.</p></section>
-<section class="w sec top0"><p class="p">To have yours deleted straight away, write to <a href="mailto:contact@eglurtech.com">contact@eglurtech.com</a>. What we still hold, and why, is in our <a href="/privacy">privacy notice</a>.</p><p class="acts after"><a class="btn" href="/">See what Eglur does now</a></p></section>
+closed = '''<main id="top"><section class="w top"><h1 class="h1">Eglur Daily has closed<span class="st"></span></h1><p class="lead">If you signed up, we have deleted your details.</p></section>
+<section class="w sec top0"><p class="p">Thank you for reading it. If you have a question, write to <a href="mailto:contact@eglurtech.com">contact@eglurtech.com</a>. What we hold about people today is in our <a href="/privacy">privacy notice</a>.</p><p class="acts after"><a class="btn" href="/">See what Eglur does now</a></p></section>
 '''
 hdr = bodies["Privacy"][0]; hdr = hdr[:hdr.index("<main")]; ftr = lost[j:]
 write("daily/index.html", head("Eglur Daily has closed | Eglur", "Eglur Daily has closed.", "", f'<script src="/assets/menu.js?v={V}" defer></script>\n', index=False) + "<body>\n" + (hdr + closed + ftr).replace('<div class="pg">', '<a class="to-main" href="#top">Skip to content</a>\n<div class="pg">', 1).strip() + "\n</body>\n</html>\n")
