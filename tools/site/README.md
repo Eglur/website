@@ -24,4 +24,4 @@ Few of them, and plain. No slogans. Never "you" about the reader. No real exampl
 
 ## Putting the last website back
 
-The website before 26 December 2026 is kept under the tag `before-2026-12-26`. On GitHub, open the pull request that replaced it, press **Revert** at the bottom, then merge the new pull request it makes. The old pages are back within a few minutes.
+The website before 26 December 2026 is kept on the branch `website-before-2026-12-26`. On GitHub, open the pull request that replaced it, press **Revert** at the bottom, then merge the new pull request it makes. The old pages are back within a few minutes.

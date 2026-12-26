@@ -11,5 +11,5 @@ Eglur is software for the offices of elected representatives. Clarity for public
 - How Eglur handles information: [www.eglurtech.com/trust](https://www.eglurtech.com/trust)
 - Security: see [SECURITY.md](SECURITY.md)
 - Contact: [www.eglurtech.com/contact](https://www.eglurtech.com/contact). How the form is set up: [tools/contact/SETUP.md](tools/contact/SETUP.md)
-- The website as it was before 26 December 2026 is kept under the tag `before-2026-12-26`. How to put it back is in [tools/site/README.md](tools/site/README.md).
+- The website as it was before 26 December 2026 is kept on the branch `website-before-2026-12-26`. How to put it back is in [tools/site/README.md](tools/site/README.md).
 - Eglur Daily and the morning briefing closed on 22 December 2026. Their code is still in `tools/monitor` and `tools/waitlist`, but nothing runs it.
