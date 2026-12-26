@@ -482,12 +482,13 @@
     return chip;
   }
   var stopped = false;
+  var pace = 1;
   var seats = [];
   var frame = 0;
   var last = 0;
   function tick(ms) {
     frame = 0;
-    clock.run(ms, stopped || less.matches || !hasChip() ? 0 : 1);
+    clock.run(ms, stopped || less.matches || !hasChip() ? 0 : pace);
     let more = false;
     for (const s of seats) if (s.inSight) more = s.draw(ms) || more;
     last = ms;
@@ -496,10 +497,10 @@
   var wake = () => {
     frame || (frame = requestAnimationFrame(tick));
   };
-  function size(el, most = 5e6) {
+  function size(el, most = 5e6, sharpest = 2) {
     const [w, h] = [el.clientWidth, el.clientHeight];
     if (!w || !h) return null;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(most / (w * h)));
+    const dpr = Math.min(window.devicePixelRatio || 1, sharpest, Math.sqrt(most / (w * h)));
     const [pw, ph] = [Math.round(w * dpr), Math.round(h * dpr)];
     if (el.width !== pw || el.height !== ph) [el.width, el.height] = [pw, ph];
     return { w, h, dpr };
@@ -548,19 +549,36 @@
     shows: mix2(a.shows, b.shows, k),
     dot: mix2(a.dot, b.dot, k)
   });
+  var FRONT_DOOR = {
+    /** Its box on the page: beside the words, or under them. */
+    wide: (w, h) => ({ x: w * 0.385, y: h * 0.04, width: w * 0.61, height: h * 0.85 }),
+    slim: (w, h, under) => {
+      const y = Math.max(h * 0.6 + 10, under + 12);
+      return { x: 14, y, width: w - 28, height: Math.max(150, h - 12 - y) };
+    },
+    gap: { wide: 9.5, slim: 8, slow: 17 },
+    rises: { after: 0.25, over: 2.4 },
+    turns: 0.24,
+    pace: 1.3
+  };
   function walk(el, ctx) {
     const root = el.closest("[data-walk]");
     root.dataset.walks = "";
     const beats = [...root.querySelectorAll("[data-beat]")];
     const lines = [...root.querySelectorAll("[data-rises]")];
+    const first = beats[0].querySelector(".three");
     const bloom = root.querySelector("[data-bloom]");
     const stop = [...root.querySelectorAll("[data-last] .stop")].at(-1);
     const top = document.querySelector(".hdr");
-    let [began, drawn, turn, goal, seen] = [0, 0, 0, 0, -1];
+    const stage = el.parentElement;
+    let [drawn, turn, goal, seen] = [0, 0, 0, -1];
+    let t = 0;
+    let [took, frames, slow] = [0, 0, false];
+    pace = FRONT_DOOR.pace;
     if (!less.matches)
       window.addEventListener("pointermove", (e) => {
         if (e.pointerType !== "mouse" || !el.isConnected) return;
-        goal = (e.clientX / window.innerWidth - 0.5) * 0.12;
+        goal = (e.clientX / window.innerWidth - 0.5) * FRONT_DOOR.turns;
         wake();
       }, { passive: true });
     window.addEventListener("scroll", wake, { passive: true });
@@ -575,10 +593,10 @@
     const scene = (i, q, w, h) => {
       const slim = w < 900;
       const tall = Math.min(h, slim ? w * 1.75 : w * 0.72);
-      const from = (yaw, pitch, size2, x, y, far = 900) => ({ aim: [0, 0, 0], yaw: yaw + turn, pitch, scale: tall * size2, close: 1 / far, x: w * x, y: h * y });
+      const from = (yaw, pitch, size2, x, y, far = 900) => ({ aim: [0, 0, 0], yaw: yaw + turn / 2, pitch, scale: tall * size2, close: 1 / far, x: w * x, y: h * y });
       if (i === 0) {
-        const { cx, cy, scale } = standIn(slim ? { x: -w * 0.04, y: h * 0.565, width: w * 1.06, height: h * 0.355 } : { x: w * 0.43, y: h * 0.11, width: w * 0.585, height: h * 0.82 });
-        return { view: fromTheDoor({ t: 0, cx, cy, scale, top: 0, turn }), tall: [1, 1, 1], rims: 1, shows: 1, dot: 1 };
+        const { cx, cy, scale } = standIn(slim ? FRONT_DOOR.slim(w, h, (first?.getBoundingClientRect().bottom ?? 0) - beats[0].getBoundingClientRect().top) : FRONT_DOOR.wide(w, h));
+        return { view: fromTheDoor({ t, cx, cy, scale, top: 0, turn }), tall: [1, 1, 1], rims: 1, shows: 1, dot: 1 };
       }
       if (i === 1) return { view: slim ? from(-0.3, 0.05, 21e-4, 0.5, 0.86) : from(-0.56, 0.06, 222e-5, 0.618, 0.85, 1e3), tall: [1, 1, 1], rims: 1, shows: 1, dot: 1 };
       if (i === 2) return { view: slim ? from(-0.12, 0.1, 21e-4, 0.5, 0.74) : from(-0.16, 0.1, 236e-5, 0.675, 0.7), tall: [0, 0, 0], rims: 0.12, shows: 0.5, dot: 1 };
@@ -586,7 +604,7 @@
         const up = (n) => settle((q * 3.5 - n) / 1.15);
         return { view: slim ? from(0.3, 0.13, 138e-5, 0.5, 0.885) : from(0.13, 0.12, 182e-5, 0.765, 0.83), tall: [up(2), up(1), up(0)], rims: mix2(0.12, 1, up(0)), shows: mix2(0.5, 1, clamp(q * 3)), dot: 1 };
       }
-      return { view: fromWithin({ x: w * (slim ? 0.84 : 0.7), y: Math.max(h, 520) * 0.62, scale: 1.46 * (Math.max(h, 520) / 1e3), turn }), tall: [1, 1, 1], rims: 0.62, shows: 0.62, dot: 1 };
+      return { view: fromWithin({ x: w * (slim ? 0.84 : 0.7), y: Math.max(h, 520) * 0.62, scale: 1.46 * (Math.max(h, 520) / 1e3), turn: turn / 2 }), tall: [1, 1, 1], rims: 0.62, shows: 0.62, dot: 1 };
     };
     const grow = (h, w) => {
       if (!bloom || !stop) return 1;
@@ -615,32 +633,38 @@
       ctx,
       inSight: true,
       draw(ms) {
-        const s = size(el);
+        const s = size(el, 5e6, slow ? 1 : 2);
         if (!s) return false;
-        began || (began = ms);
         const h = window.innerHeight;
         const { i, through: q, on } = got(h);
         show(h, s.w, grow(h, s.w));
         const at2 = i + (on > 0 ? on : q * 1e-4) + q;
-        const rise = less.matches ? RISEN : RISEN * clamp((ms - began) / 1500);
+        const dt = last ? Math.min(0.05, (ms - last) / 1e3) : 0;
+        if (mayMove() || t < FRONT_DOOR.rises.after + FRONT_DOOR.rises.over * RISEN) t += dt;
+        const rise = less.matches ? RISEN : Math.min(RISEN, Math.max(0, t - FRONT_DOOR.rises.after) / FRONT_DOOR.rises.over);
         const steady = rise >= RISEN && Math.abs(goal - turn) < 4e-4 && at2 === seen;
-        if (steady && drawn && ms - drawn < 32 && mayMove()) return true;
+        if (steady && drawn && (i > 0 || on > 0 || slow) && ms - drawn < 32 && mayMove()) return true;
         if (steady && drawn && !mayMove()) return false;
         [drawn, seen] = [ms, at2];
-        turn += (goal - turn) * (last ? 1 - Math.exp(-Math.min(0.05, (ms - last) / 1e3) * 3) : 0);
+        turn += (goal - turn) * (1 - Math.exp(-dt * 3));
         lines.forEach((l, n) => l.toggleAttribute("data-on", less.matches || i > 3 || i === 3 && q > 0.04 + n * 0.29));
         const step = less.matches ? Math.round(on) : smooth2((on - 0.08) / 0.84);
         const here = scene(i, less.matches ? 1 : q, s.w, h);
         const now = step > 0 && i < beats.length - 1 ? blend(here, scene(i + 1, less.matches ? 1 : 0, s.w, h), step) : here;
+        stage.style.setProperty("--haze", (i > 0 ? 1 : smooth2(step * 1.6)).toFixed(3));
         ctx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
         ctx.clearRect(0, 0, s.w, s.h);
         const chip2 = hasChip();
         ctx.globalAlpha = 1;
-        drawWalls(ctx, { view: now.view, look: DAY, rise, gap: !chip2 ? 13 : s.w < 700 ? 9 : mix2(7, 11, clamp(i - 3 + step)), tall: now.tall, rims: now.rims, glow: now.shows, moving: { t: clock.now(), many: s.w < 700 ? SOME / 2 : MOST } });
+        drawWalls(ctx, { view: now.view, look: DAY, rise, gap: !chip2 ? 13 : slow ? FRONT_DOOR.gap.slow : s.w < 900 ? FRONT_DOOR.gap.slim : mix2(FRONT_DOOR.gap.wide, 11, clamp(i - 3 + step)), tall: now.tall, rims: now.rims, glow: now.shows, moving: { t: clock.now(), many: slow ? SOME / 2 : MOST } });
         const you = eye(now.view)(0, 0, 0);
         const far = 1 / now.view.close + you[3];
         const r = Math.max(4.5, 13.5 * you[2] * now.view.scale) * now.dot;
         if (far > 40 && you[0] > -r * 2 && you[0] < s.w + r * 2) drawDot(ctx, DAY, you[0], you[1], r, 0, 0);
+        if (frames < 40 && i === 0 && on === 0 && last) {
+          took += Math.min(ms - last, 100);
+          if (++frames === 40) slow = took / frames > 26;
+        }
         return rise < RISEN || Math.abs(goal - turn) > 4e-4 || mayMove();
       }
     };

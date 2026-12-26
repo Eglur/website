@@ -148,14 +148,14 @@ canvas,img,svg{display:block}
 .walk{position:relative;margin-top:-92px}
 .stage{position:sticky;z-index:0;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;background:linear-gradient(98deg,#fff 34%,var(--wash) 100%);overflow:hidden}
 .stage canvas{width:100%;height:100%}
-.stage::after{position:absolute;inset:0;background:linear-gradient(90deg,#fff 24%,rgba(255,255,255,.82) 38%,rgba(255,255,255,0) 58%);content:"";pointer-events:none}
+.stage::after{position:absolute;inset:0;background:linear-gradient(90deg,#fff 24%,rgba(255,255,255,.82) 38%,rgba(255,255,255,0) 58%);content:"";pointer-events:none;opacity:var(--haze,1)}
 .beat{position:relative;z-index:1;display:flex;align-items:center;min-height:118vh;min-height:118svh;pointer-events:none}
 .beat a,.beat button,.beat .page{pointer-events:auto}
 .beat .say,.beat>.w>.big,.beat .hold{width:min(100%,610px)}
 .beat .lead{margin-top:22px;max-width:450px}
 .beat.first{min-height:100vh;min-height:100svh;padding-top:72px}
-.beat.first .h1{font-size:clamp(54px,7.3vw,108px);line-height:.98}
-.is{margin-top:clamp(22px,2.2vw,32px);color:var(--ink);font-size:clamp(19px,1.55vw,22px);line-height:1.45;font-weight:500}
+.beat.first .h1{max-width:4.4em;font-size:clamp(54px,7.3vw,108px);line-height:.98}
+.is{max-width:23em;margin-top:clamp(22px,2.2vw,32px);color:var(--ink);font-size:clamp(19px,1.55vw,22px);line-height:1.45;font-weight:500}
 .three{margin-top:14px;font:400 clamp(21px,1.85vw,27px)/1.36 var(--display)}
 .three span{display:block}
 .walk[data-walks] .beat.long{align-items:flex-start;min-height:240vh;min-height:240svh}

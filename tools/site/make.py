@@ -5,7 +5,7 @@ import json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from parts import *
 from words import home, product, trust, company, legal
-V = "20261226f"
+V = "20261226g"
 PAGES = { # file: (address, title, description, words, how it closes)
  "index.html": ("/", "Eglur | Clarity for public servants", "Software for the offices of elected representatives. It reads what governments and parliaments publish, remembers what has been said, and drafts with a source for every fact.", home.HOME, "sea"),
  "product.html": ("/product", "Product | Eglur", "Eglur spots what has changed, prepares Members for meetings and writes the first draft. A person always decides.", product.PRODUCT, product.END),

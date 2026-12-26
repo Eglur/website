@@ -21,6 +21,8 @@ function hasChip(): boolean {
   return chip;
 }
 let stopped = false;
+/** How fast the lights go. On the front page, as fast as on the app's front door. */
+let pace = 1;
 
 interface Seat {
   el: HTMLCanvasElement;
@@ -33,7 +35,7 @@ let frame = 0;
 let last = 0;
 function tick(ms: number): void {
   frame = 0;
-  clock.run(ms, stopped || less.matches || !hasChip() ? 0 : 1);
+  clock.run(ms, stopped || less.matches || !hasChip() ? 0 : pace);
   let more = false;
   for (const s of seats) if (s.inSight) more = s.draw(ms) || more;
   last = ms;
@@ -43,10 +45,10 @@ const wake = () => {
   frame ||= requestAnimationFrame(tick);
 };
 /** As sharp as the screen, up to a sensible number of dots. */
-function size(el: HTMLCanvasElement, most = 5_000_000): { w: number; h: number; dpr: number } | null {
+function size(el: HTMLCanvasElement, most = 5_000_000, sharpest = 2): { w: number; h: number; dpr: number } | null {
   const [w, h] = [el.clientWidth, el.clientHeight];
   if (!w || !h) return null;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(most / (w * h)));
+  const dpr = Math.min(window.devicePixelRatio || 1, sharpest, Math.sqrt(most / (w * h)));
   const [pw, ph] = [Math.round(w * dpr), Math.round(h * dpr)];
   if (el.width !== pw || el.height !== ph) [el.width, el.height] = [pw, ph];
   return { w, h, dpr };
@@ -115,20 +117,43 @@ const blend = (a: Scene, b: Scene, k: number): Scene => ({
  * creative"): the drawing says it, and a sentence at a time goes by. A whole department stands behind a Minister; the walls sink, and
  * that is you; they rise again, one by one; you go in; and the last full stop grows until it is the page. Where the page has got to is
  * worked out from its scroll and nothing else, so it goes back as it came.
+ *
+ * It starts as the building on the app's own front door, and moves as that one does (Toby, 26 Dec 2026: "the animated building should be
+ * the same on the sign in page and the website. I prefer the sign in page"): the same place and size, as finely woven, rising as slowly,
+ * swaying, and turning as far with the mouse. FRONT_DOOR is app/auth/building.tsx's own numbers: change them there and here together.
  */
+const FRONT_DOOR = {
+  /** Its box on the page: beside the words, or under them. */
+  wide: (w: number, h: number) => ({ x: w * 0.385, y: h * 0.04, width: w * 0.61, height: h * 0.85 }),
+  slim: (w: number, h: number, under: number) => {
+    const y = Math.max(h * 0.6 + 10, under + 12);
+    return { x: 14, y, width: w - 28, height: Math.max(150, h - 12 - y) };
+  },
+  gap: { wide: 9.5, slim: 8, slow: 17 },
+  rises: { after: 0.25, over: 2.4 },
+  turns: 0.24,
+  pace: 1.3,
+} as const;
 function walk(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
   const root = el.closest<HTMLElement>("[data-walk]")!;
   root.dataset.walks = "";
   const beats = [...root.querySelectorAll<HTMLElement>("[data-beat]")];
   const lines = [...root.querySelectorAll<HTMLElement>("[data-rises]")];
+  const first = beats[0].querySelector<HTMLElement>(".three");
   const bloom = root.querySelector<HTMLElement>("[data-bloom]");
   const stop = [...root.querySelectorAll<HTMLElement>("[data-last] .stop")].at(-1);
   const top = document.querySelector<HTMLElement>(".hdr");
-  let [began, drawn, turn, goal, seen] = [0, 0, 0, 0, -1];
+  const stage = el.parentElement!;
+  let [drawn, turn, goal, seen] = [0, 0, 0, -1];
+  /** Seconds since it began, while it may move. */
+  let t = 0;
+  /** An old office laptop gets fewer threads, never a stutter: how far apart its first frames came. */
+  let [took, frames, slow] = [0, 0, false];
+  pace = FRONT_DOOR.pace;
   if (!less.matches)
     window.addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse" || !el.isConnected) return;
-      goal = (e.clientX / window.innerWidth - 0.5) * 0.12;
+      goal = (e.clientX / window.innerWidth - 0.5) * FRONT_DOOR.turns;
       wake();
     }, { passive: true });
   window.addEventListener("scroll", wake, { passive: true });
@@ -146,10 +171,11 @@ function walk(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
     const slim = w < 900;
     // As big as the screen is high, but on a narrow one no bigger than it is wide.
     const tall = Math.min(h, slim ? w * 1.75 : w * 0.72);
-    const from = (yaw: number, pitch: number, size: number, x: number, y: number, far = 900): View => ({ aim: [0, 0, 0], yaw: yaw + turn, pitch, scale: tall * size, close: 1 / far, x: w * x, y: h * y });
+    const from = (yaw: number, pitch: number, size: number, x: number, y: number, far = 900): View => ({ aim: [0, 0, 0], yaw: yaw + turn / 2, pitch, scale: tall * size, close: 1 / far, x: w * x, y: h * y });
     if (i === 0) {
-      const { cx, cy, scale } = standIn(slim ? { x: -w * 0.04, y: h * 0.565, width: w * 1.06, height: h * 0.355 } : { x: w * 0.43, y: h * 0.11, width: w * 0.585, height: h * 0.82 });
-      return { view: fromTheDoor({ t: 0, cx, cy, scale, top: 0, turn }), tall: [1, 1, 1], rims: 1, shows: 1, dot: 1 };
+      // On a short phone it stands under the last of the words.
+      const { cx, cy, scale } = standIn(slim ? FRONT_DOOR.slim(w, h, (first?.getBoundingClientRect().bottom ?? 0) - beats[0].getBoundingClientRect().top) : FRONT_DOOR.wide(w, h));
+      return { view: fromTheDoor({ t, cx, cy, scale, top: 0, turn }), tall: [1, 1, 1], rims: 1, shows: 1, dot: 1 };
     }
     if (i === 1) return { view: slim ? from(-0.3, 0.05, 0.0021, 0.5, 0.86) : from(-0.56, 0.06, 0.00222, 0.618, 0.85, 1000), tall: [1, 1, 1], rims: 1, shows: 1, dot: 1 };
     if (i === 2) return { view: slim ? from(-0.12, 0.1, 0.0021, 0.5, 0.74) : from(-0.16, 0.1, 0.00236, 0.675, 0.7), tall: [0, 0, 0], rims: 0.12, shows: 0.5, dot: 1 };
@@ -158,7 +184,7 @@ function walk(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
       const up = (n: number) => settle((q * 3.5 - n) / 1.15);
       return { view: slim ? from(0.3, 0.13, 0.00138, 0.5, 0.885) : from(0.13, 0.12, 0.00182, 0.765, 0.83), tall: [up(2), up(1), up(0)], rims: mix(0.12, 1, up(0)), shows: mix(0.5, 1, clamp(q * 3)), dot: 1 };
     }
-    return { view: fromWithin({ x: w * (slim ? 0.84 : 0.7), y: Math.max(h, 520) * 0.62, scale: 1.46 * (Math.max(h, 520) / 1000), turn }), tall: [1, 1, 1], rims: 0.62, shows: 0.62, dot: 1 };
+    return { view: fromWithin({ x: w * (slim ? 0.84 : 0.7), y: Math.max(h, 520) * 0.62, scale: 1.46 * (Math.max(h, 520) / 1000), turn: turn / 2 }), tall: [1, 1, 1], rims: 0.62, shows: 0.62, dot: 1 };
   };
   /** The last full stop of the story, which grows until it is the page. */
   const grow = (h: number, w: number): number => {
@@ -188,33 +214,43 @@ function walk(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
   return {
     el, ctx, inSight: true,
     draw(ms) {
-      const s = size(el);
+      const s = size(el, 5_000_000, slow ? 1 : 2);
       if (!s) return false;
-      began ||= ms;
       const h = window.innerHeight;
       const { i, through: q, on } = got(h);
       show(h, s.w, grow(h, s.w));
       const at = i + (on > 0 ? on : q * 0.0001) + q;
-      const rise = less.matches ? RISEN : RISEN * clamp((ms - began) / 1500);
+      const dt = last ? Math.min(0.05, (ms - last) / 1000) : 0;
+      // It rises whether or not it goes on moving after that.
+      if (mayMove() || t < FRONT_DOOR.rises.after + FRONT_DOOR.rises.over * RISEN) t += dt;
+      const rise = less.matches ? RISEN : Math.min(RISEN, Math.max(0, t - FRONT_DOOR.rises.after) / FRONT_DOOR.rises.over);
       const steady = rise >= RISEN && Math.abs(goal - turn) < 0.0004 && at === seen;
-      if (steady && drawn && ms - drawn < 32 && mayMove()) return true;
+      // Before the door it sways, and is drawn as often as the screen is; further on, half as often looks the same.
+      if (steady && drawn && (i > 0 || on > 0 || slow) && ms - drawn < 32 && mayMove()) return true;
       if (steady && drawn && !mayMove()) return false;
       [drawn, seen] = [ms, at];
-      turn += (goal - turn) * (last ? 1 - Math.exp(-Math.min(0.05, (ms - last) / 1000) * 3) : 0);
+      turn += (goal - turn) * (1 - Math.exp(-dt * 3));
       lines.forEach((l, n) => l.toggleAttribute("data-on", less.matches || i > 3 || (i === 3 && q > 0.04 + n * 0.29)));
       // Still for anyone who has asked for less motion: one place, then the next.
       const step = less.matches ? Math.round(on) : smooth((on - 0.08) / 0.84);
       const here = scene(i, less.matches ? 1 : q, s.w, h);
       const now = step > 0 && i < beats.length - 1 ? blend(here, scene(i + 1, less.matches ? 1 : 0, s.w, h), step) : here;
+      // Nothing is over it while it stands beside the words; the white they are read on comes as it comes nearer.
+      stage.style.setProperty("--haze", (i > 0 ? 1 : smooth(step * 1.6)).toFixed(3));
       ctx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
       ctx.clearRect(0, 0, s.w, s.h);
       const chip = hasChip();
       ctx.globalAlpha = 1;
-      drawWalls(ctx, { view: now.view, look: DAY, rise, gap: !chip ? 13 : s.w < 700 ? 9 : mix(7, 11, clamp(i - 3 + step)), tall: now.tall, rims: now.rims, glow: now.shows, moving: { t: clock.now(), many: s.w < 700 ? SOME / 2 : MOST } });
+      drawWalls(ctx, { view: now.view, look: DAY, rise, gap: !chip ? 13 : slow ? FRONT_DOOR.gap.slow : s.w < 900 ? FRONT_DOOR.gap.slim : mix(FRONT_DOOR.gap.wide, 11, clamp(i - 3 + step)), tall: now.tall, rims: now.rims, glow: now.shows, moving: { t: clock.now(), many: slow ? SOME / 2 : MOST } });
       const you = eye(now.view)(0, 0, 0);
       const far = 1 / now.view.close + you[3];
       const r = Math.max(4.5, 13.5 * you[2] * now.view.scale) * now.dot;
       if (far > 40 && you[0] > -r * 2 && you[0] < s.w + r * 2) drawDot(ctx, DAY, you[0], you[1], r, 0, 0);
+      // Told from the frames at the front door, which are drawn as often as they can be.
+      if (frames < 40 && i === 0 && on === 0 && last) {
+        took += Math.min(ms - last, 100);
+        if (++frames === 40) slow = took / frames > 26;
+      }
       return rise < RISEN || Math.abs(goal - turn) > 0.0004 || mayMove();
     },
   };
