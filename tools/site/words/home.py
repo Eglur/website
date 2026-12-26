@@ -5,12 +5,12 @@ themselves."""
 from parts import *
 
 def beat(n, inner, cls="", more=""): return f'<section class="beat{" " + cls if cls else ""}" data-beat="{n}"{more}><div class="w">{inner}</div></section>\n'
-LINES = ["It reads what governments and parliaments publish.", "It remembers what a representative has said on each issue.", "It drafts questions, letters and speeches, with a source for every fact."]
+LINES = ["It reads what governments and parliaments publish.", "It remembers what a representative has said on each issue.", "It turns both into finished work, with a source for every fact."]
 STORY = [("1 July", "A Member asks the Minister to protect the last bus home", ""), ("16 December", "Its funding is cut", ""), ("The same day", "Eglur drafts the next question, quoting July’s answer", "wait")]
 HOME = f'''<div class="walk" data-walk><div class="stage"><canvas data-hall="walk" role="img" aria-label="A small sphere stands in front of a great building of fine columns. The walls sink away and leave it alone, then rise again behind it."></canvas>{STILL}</div>
 ''' \
  + beat(0, f'''<div class="say"><h1 class="h1">Clarity for public servants{STOP}</h1>
-<p class="is">Software for the offices of elected representatives.</p>
+<p class="is">The AI platform for political offices.</p>
 <p class="three"><span>Better information.</span> <span>Less administration.</span> <span>More public service.</span></p>
 <p class="acts"><a class="btn" href="/contact">Book a demonstration</a></p></div>''', "first") \
  + beat(1, f'<h2 class="big">A Minister has a whole department behind them{STOP}</h2>') \
