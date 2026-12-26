@@ -5,19 +5,19 @@ import json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from parts import *
 from words import home, product, trust, company, legal
-V = "20261226g"
+V = "20261226h"
 PAGES = { # file: (address, title, description, words, how it closes)
- "index.html": ("/", "Eglur | Clarity for public servants", "Software for the offices of elected representatives. It reads what governments and parliaments publish, remembers what has been said, and drafts with a source for every fact.", home.HOME, "sea"),
- "product.html": ("/product", "Product | Eglur", "Eglur spots what has changed, prepares Members for meetings and writes the first draft. A person always decides.", product.PRODUCT, product.END),
+ "index.html": ("/", "Eglur | The AI platform for political offices", "Eglur is the AI platform for political offices. It connects the official record to an office’s own memory, and turns both into finished, sourced work.", home.HOME, "sea"),
+ "product.html": ("/product", "Product | Eglur", "What the Eglur platform does: tracks every issue an office follows, prepares its Member for each meeting, and completes the research and the writing, with a source for every fact.", product.PRODUCT, product.END),
  "trust.html": ("/trust", "Trust | Eglur", "How Eglur keeps information safe, who handles it, and what we can’t answer yet.", trust.TRUST, None),
- "about.html": ("/about", "Company | Eglur", "Eglur Technologies Ltd makes software for the offices of elected representatives. Who we are, what we hold ourselves to, and our details.", company.ABOUT, None),
+ "about.html": ("/about", "Company | Eglur", "Eglur Technologies Ltd builds the AI platform for political offices. Who we are, what we hold ourselves to, and our details.", company.ABOUT, None),
  "contact.html": ("/contact", "Book a demonstration | Eglur", "Name one issue, and see what Eglur finds on it, with every source.", company.CONTACT, None),
  "privacy.html": ("/privacy", "Privacy notice | Eglur", "What Eglur collects, why, how long we keep it, and what you can ask us to do.", legal.PRIVACY, None),
  "accessibility.html": ("/accessibility", "Accessibility | Eglur", "How this website is built to work for you, what isn’t perfect yet, and how to tell us.", legal.ACCESS, None),
  "404.html": (None, "Page not found | Eglur", "This page isn’t here.", legal.LOST, None),
  "daily/index.html": (None, "Eglur Daily has closed | Eglur", "Eglur Daily has closed.", legal.CLOSED, None)}
 LD = [{"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#site", "name": "Eglur", "alternateName": ["Eglur Technologies", "eglurtech.com"], "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-GB"},
-      {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": "Eglur", "legalName": "Eglur Technologies Ltd", "url": SITE + "/", "sameAs": ["https://www.linkedin.com/company/eglur-technologies"], "logo": SITE + "/img/logo.png", "email": "contact@eglurtech.com", "description": "Eglur is software for the offices of elected representatives: the official record, the office’s own memory, and work started and checked against its sources."}]
+      {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": "Eglur", "legalName": "Eglur Technologies Ltd", "url": SITE + "/", "sameAs": ["https://www.linkedin.com/company/eglur-technologies"], "logo": SITE + "/img/logo.png", "email": "contact@eglurtech.com", "description": "Eglur is the AI platform for political offices. It connects what parliaments and governments publish to an office’s own memory, then does the work that rests on them: research, meeting preparation, questions, letters and speeches. Every fact carries its source, and a person decides what is used."}]
 def read(p): return open(os.path.join(HERE, p), encoding="utf-8").read()
 def bundle(entry):
     tool = os.environ.get("ESBUILD", "esbuild")
