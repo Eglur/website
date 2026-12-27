@@ -12,7 +12,7 @@ QA = [
  ("Keeping it safe", [
   (8, "How is it protected?", "We hold Cyber Essentials, awarded on 22 December 2026, and every request to a model is logged before it is sent. An independent security test comes next.", OFF),
   (9, "What if something goes wrong?", "Our incident plan isn’t finished. It will say how quickly offices are told, what they are told and who puts it right.", JAN),
-  (10, "What if a part stops working?", "The database is backed up every day. We haven’t yet tested a full restore, so this stop stays hollow until we have.", JAN)]),
+  (10, "What if a part stops working?", "The database is backed up every day. We haven’t yet tested a full restore.", JAN)]),
  ("How well it works", [
   (11, "How accurate is it?", "We test Eglur on real questions from political offices. We’ll publish the results here, wrong answers included.", JAN),
   (12, "Does it work in Welsh?", "Eglur reads what Members say in Welsh. It writes in English only, until a Welsh-speaking reviewer has tested its Welsh separately.", LATER),
@@ -23,7 +23,7 @@ QA = [
   (16, "What happens if we leave?", "The office gets a copy of everything, then we delete it. That promise goes into the agreement once a lawyer has checked it.", OFF),
   (17, "What does it cost the environment?", "We don’t have a figure we trust yet. We use smaller models for the simpler steps, and we’ll publish what our suppliers can tell us.", LATER),
   (18, "Can we check it ourselves?", "Yes, with any questions, now. The right to see our test reports will be in the agreement.", OFF),
-  (19, "What can’t be answered yet?", "Every hollow stop on this page. We fill one only when there is evidence behind it.", NOW)]),
+  (19, "What can’t be answered yet?", "Every question on this page with an empty dot beside it. Each says when the answer is due.", NOW)]),
 ]
 FLAT = [q for _, g in QA for q in g]
 YES = sum(1 for q in FLAT if q[3] == NOW)

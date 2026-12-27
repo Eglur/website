@@ -10,10 +10,10 @@ PAGES = { # file: (address, title, description, words, how it closes)
  "index.html": ("/", "Eglur | The AI platform for political offices", "Eglur reads the official record, keeps what the office has said on each issue, and drafts the next question, speech, letter or briefing. Every fact links to where it was said.", home.HOME, "sea"),
  "product.html": ("/product", "Product | Eglur", "The seven levels of Eglur: language models, research, the official record, the office’s memory, rules and forms, the workspace, and security and checks.", product.PRODUCT, product.END),
  "trust.html": ("/trust", "Trust | Eglur", "How Eglur keeps information safe, who handles it, and what we can’t answer yet.", trust.TRUST, None),
- "about.html": ("/about", "Company | Eglur", "Eglur Technologies Ltd builds the AI platform for political offices. Who we are, what we hold ourselves to, and our details.", company.ABOUT, None),
- "contact.html": ("/contact", "Book a demonstration | Eglur", "Name one issue, and see what Eglur finds on it, with every source.", company.CONTACT, None),
+ "about.html": ("/about", "Company | Eglur", "Eglur Technologies Ltd builds the AI platform for political offices. Who we are, how we work, and our details.", company.ABOUT, None),
+ "contact.html": ("/contact", "Book a demonstration | Eglur", "Name an issue the office is working on, and the demonstration will be on that. Thirty minutes, by video.", company.CONTACT, None),
  "privacy.html": ("/privacy", "Privacy notice | Eglur", "What Eglur collects, why, how long we keep it, and what you can ask us to do.", legal.PRIVACY, None),
- "accessibility.html": ("/accessibility", "Accessibility | Eglur", "How this website is built to work for you, what isn’t perfect yet, and how to tell us.", legal.ACCESS, None),
+ "accessibility.html": ("/accessibility", "Accessibility | Eglur", "How this website is built, what isn’t right yet, and how to tell us.", legal.ACCESS, None),
  "404.html": (None, "Page not found | Eglur", "This page isn’t here.", legal.LOST, None),
  "daily/index.html": (None, "Eglur Daily has closed | Eglur", "Eglur Daily has closed.", legal.CLOSED, None)}
 LD = [{"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#site", "name": "Eglur", "alternateName": ["Eglur Technologies", "eglurtech.com"], "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-GB"},
