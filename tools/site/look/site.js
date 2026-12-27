@@ -13,10 +13,26 @@
 
   const root = document.documentElement, calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || 'stopped' in root.dataset;
 
+  // The seven levels: the floor being read about is lit, the dot is on it, and the floors above it lift a little
+  $$('[data-levels]').forEach((page) => {
+    const tower = $('.tower', page), floors = $$('.floor', tower), names = $$('.names li', tower), levels = $$('[data-level]', page), you = $('.you', tower), stands = you.dataset.stands.split(' ').map((p) => p.split(',')); let was = -1, due = 0;
+    const read = () => {
+      due = 0;
+      const line = innerHeight * 0.56, on = getComputedStyle(tower).position === 'sticky' ? levels.findLastIndex((l) => l.getBoundingClientRect().top < line) : -1;
+      if (on === was) return;
+      was = on; tower.toggleAttribute('data-reads', on >= 0);
+      [floors, names].forEach((all) => all.forEach((x, k) => { x.toggleAttribute('data-on', k === on); x.toggleAttribute('data-up', on >= 0 && k > on); }));
+      names.forEach((x, k) => { if (k === on) x.firstChild.setAttribute('aria-current', 'true'); else x.firstChild.removeAttribute('aria-current'); });
+      const [x, y] = stands[Math.max(0, on)]; you.style.transform = `translate(${x}px, ${y}px)`;
+    };
+    const soon = () => { due ||= requestAnimationFrame(read); };
+    window.addEventListener('scroll', soon, { passive: true }); window.addEventListener('resize', soon); read();
+  });
+
   // Fine lines from one thing to all that it touches, drawn to wherever the words have put them. Each comes in its turn as it comes into
   // view: its round stop runs down the line as the line is drawn, and what it leads to is there when it arrives.
   $$('[data-join]').forEach((at) => {
-    const web = $('.web', at), held = $('.held', at), from = $('[data-root]', at) || $(':scope > .dot', at), ends = [...held.children], lines = $$('path', web), falls = at.dataset.join === 'fall';
+    const web = $('.web', at), held = $('.held', at), from = $('[data-root]', at), ends = [...held.children], lines = $$('path', web);
     const middle = (e, o) => { const b = e.getBoundingClientRect(); return [b.left + b.width / 2 - o.left, b.top + b.height / 2 - o.top, b.width / 2]; };
     const draw = () => {
       const level = $('.marked .dot', at), sides = level ? [from.closest('.sheet'), held] : [];
@@ -28,7 +44,7 @@
       const [x, y, w] = middle(from, o);
       ends.forEach((li, n) => {
         const [a, ty, r] = middle($('.dot', li), o), tx = a - r, half = (x + w + tx) / 2;
-        lines[n].setAttribute('d', falls ? `M${x} ${y + w}A${tx - x} ${ty - y - w} 0 0 0 ${tx} ${ty}` : `M${x + w} ${y}C${half} ${y} ${half} ${ty} ${tx} ${ty}`);
+        lines[n].setAttribute('d', `M${x + w} ${y}C${half} ${y} ${half} ${ty} ${tx} ${ty}`);
       });
     };
     new ResizeObserver(draw).observe(at); draw(); document.fonts?.ready.then(draw);

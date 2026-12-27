@@ -570,7 +570,7 @@
     const beats = [...root.querySelectorAll("[data-beat]")];
     const words = beats.map((b) => b.firstElementChild);
     const lines = [...root.querySelectorAll("[data-rises]")];
-    const first = beats[0].querySelector(".three");
+    const first = beats[0].querySelector(".acts");
     const bloom = root.querySelector("[data-bloom]");
     const stop = [...root.querySelectorAll("[data-last] .stop")].at(-1);
     const top = document.querySelector(".hdr");
@@ -652,7 +652,7 @@
         if (steady && drawn && !mayMove()) return false;
         [drawn, seen] = [ms, at2];
         turn += (goal - turn) * (1 - Math.exp(-dt * 3));
-        lines.forEach((l, n) => l.toggleAttribute("data-on", less.matches || i > 3 || i === 3 && q > 0.04 + n * 0.29));
+        lines.forEach((l, n) => l.toggleAttribute("data-on", less.matches || i > 3 || i === 3 && q > 0.04 + n * 0.87 / lines.length));
         const step = less.matches ? Math.round(on) : smooth2((on - 0.08) / 0.84);
         const here = scene(i, less.matches ? 1 : q, s.w, h);
         const now = step > 0 && i < beats.length - 1 ? blend(here, scene(i + 1, less.matches ? 1 : 0, s.w, h), step) : here;

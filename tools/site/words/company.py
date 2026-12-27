@@ -5,7 +5,7 @@ RULES = [("We treat every party the same", "No paid content, no party data, and 
          ("Every fact shows its source", "If we can’t show where a fact comes from, we don’t call it a fact."), ("We say what isn’t ready yet", "We publish the answers we don’t have yet beside the ones we do.")]
 FACTS = [("Registered name", "Eglur Technologies Ltd"), ("Company number", "17624540, England and Wales"), ("Registered office", "128 City Road, London EC1V 2NX"), ("Data protection", "Registered with the Information Commissioner’s Office, ZC325203"),
          ("Security", '<a class="link" href="/trust#report">Cyber Essentials certified</a>, to 22 December 2027'), ("Write to us", '<a class="link" href="mailto:contact@eglurtech.com">contact@eglurtech.com</a>')]
-ABOUT = room("We build the AI platform for political offices", "So that the people asking the questions are as well prepared as the people answering them.") \
+ABOUT = room("We build the AI platform for political offices", "Eglur Technologies is a small company based in the UK.") \
  + sec(f'''<div class="story"><img src="/img/toby-middlemist-800.webp" width="800" height="1000" alt="Toby Middlemist, founder of Eglur" decoding="async"><div><h2 class="h2">It began in a Member’s office{STOP}</h2>
 <p class="lead">Working in a Senedd office, I saw how much of a good team’s week goes on finding and checking things, and how much is lost when someone moves on.</p>
 <p class="lead">Eglur is the tool I wish that office had.</p><p class="p"><strong {s("color:var(--ink);font-weight:600")}>Toby Middlemist</strong>, founder</p></div></div>''', cls="near") \

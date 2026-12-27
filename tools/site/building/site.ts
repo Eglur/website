@@ -146,7 +146,7 @@ function walk(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
   const beats = [...root.querySelectorAll<HTMLElement>("[data-beat]")];
   const words = beats.map((b) => b.firstElementChild as HTMLElement);
   const lines = [...root.querySelectorAll<HTMLElement>("[data-rises]")];
-  const first = beats[0].querySelector<HTMLElement>(".three");
+  const first = beats[0].querySelector<HTMLElement>(".acts");
   const bloom = root.querySelector<HTMLElement>("[data-bloom]");
   const stop = [...root.querySelectorAll<HTMLElement>("[data-last] .stop")].at(-1);
   const top = document.querySelector<HTMLElement>(".hdr");
@@ -180,7 +180,7 @@ function walk(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
     const tall = Math.min(h, slim ? w * 1.75 : w * 0.72);
     const from = (yaw: number, pitch: number, size: number, x: number, y: number, far = 900): View => ({ aim: [0, 0, 0], yaw: yaw + turn / 2, pitch, scale: tall * size, close: 1 / far, x: w * x, y: h * y });
     if (i === 0) {
-      // On a short phone it stands under the last of the words.
+      // On a phone it stands under the last of the words, and the button.
       const { cx, cy, scale } = standIn(slim ? FRONT_DOOR.slim(w, h, (first?.getBoundingClientRect().bottom ?? 0) - beats[0].getBoundingClientRect().top) : FRONT_DOOR.wide(w, h));
       return { view: fromTheDoor({ t, cx, cy, scale, top: 0, turn }), tall: [1, 1, 1], rims: 1, shows: 1, dot: 1 };
     }
@@ -239,7 +239,7 @@ function walk(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
       if (steady && drawn && !mayMove()) return false;
       [drawn, seen] = [ms, at];
       turn += (goal - turn) * (1 - Math.exp(-dt * 3));
-      lines.forEach((l, n) => l.toggleAttribute("data-on", less.matches || i > 3 || (i === 3 && q > 0.04 + n * 0.29)));
+      lines.forEach((l, n) => l.toggleAttribute("data-on", less.matches || i > 3 || (i === 3 && q > 0.04 + (n * 0.87) / lines.length)));
       // Still for anyone who has asked for less motion: one place, then the next.
       const step = less.matches ? Math.round(on) : smooth((on - 0.08) / 0.84);
       const here = scene(i, less.matches ? 1 : q, s.w, h);
