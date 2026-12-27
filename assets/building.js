@@ -486,13 +486,15 @@
   var seats = [];
   var frame = 0;
   var last = 0;
+  var calm = less.matches;
   function tick(ms) {
     frame = 0;
+    if (less.matches !== calm) tell();
     clock.run(ms, stopped || less.matches || !hasChip() ? 0 : pace);
     let more = false;
     for (const s of seats) if (s.inSight) more = s.draw(ms) || more;
     last = ms;
-    if (more) frame = requestAnimationFrame(tick);
+    if (more) wake();
   }
   var wake = () => {
     frame || (frame = requestAnimationFrame(tick));
@@ -561,12 +563,14 @@
     turns: 0.24,
     pace: 1.3
   };
+  var UNDER_WORDS = 346;
   function walk(el, ctx) {
     const root = el.closest("[data-walk]");
     root.dataset.walks = "";
     const beats = [...root.querySelectorAll("[data-beat]")];
+    const words = beats.map((b) => b.firstElementChild);
     const lines = [...root.querySelectorAll("[data-rises]")];
-    const first = beats[0].querySelector(".three");
+    const first = beats[0].querySelector(".acts");
     const bloom = root.querySelector("[data-bloom]");
     const stop = [...root.querySelectorAll("[data-last] .stop")].at(-1);
     const top = document.querySelector(".hdr");
@@ -602,7 +606,9 @@
       if (i === 2) return { view: slim ? from(-0.12, 0.1, 21e-4, 0.5, 0.74) : from(-0.16, 0.1, 236e-5, 0.675, 0.7), tall: [0, 0, 0], rims: 0.12, shows: 0.5, dot: 1 };
       if (i === 3) {
         const up = (n) => settle((q * 3.5 - n) / 1.15);
-        return { view: slim ? from(0.3, 0.13, 138e-5, 0.5, 0.885) : from(0.13, 0.12, 182e-5, 0.765, 0.83), tall: [up(2), up(1), up(0)], rims: mix2(0.12, 1, up(0)), shows: mix2(0.5, 1, clamp(q * 3)), dot: 1 };
+        const top2 = slim ? words[3].lastElementChild.getBoundingClientRect().bottom - words[3].getBoundingClientRect().top + 18 : 0;
+        const size2 = Math.min(138e-5 * tall, Math.max(0.3, (h - 44 - top2) / UNDER_WORDS));
+        return { view: slim ? from(0.3, 0.13, size2 / tall, 0.5, Math.min(h - 22, Math.max(h * 0.885, top2 + size2 * UNDER_WORDS)) / h) : from(0.13, 0.12, 182e-5, 0.765, 0.83), tall: [up(2), up(1), up(0)], rims: mix2(0.12, 1, up(0)), shows: mix2(0.5, 1, clamp(q * 3)), dot: 1 };
       }
       return { view: fromWithin({ x: w * (slim ? 0.84 : 0.7), y: Math.max(h, 520) * 0.62, scale: 1.46 * (Math.max(h, 520) / 1e3), turn: turn / 2 }), tall: [1, 1, 1], rims: 0.62, shows: 0.62, dot: 1 };
     };
@@ -620,7 +626,6 @@
       if (k > 0) bloom.style.clipPath = `circle(${(r + (Math.hypot(w, h) * 0.62 + Math.hypot(cx - w / 2, cy - h / 2)) * e ** 1.7).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
       return k;
     };
-    const words = beats.map((b) => b.firstElementChild);
     const show = (h, w, bloomed) => {
       words.forEach((x, n) => {
         if (n === 0 || n === words.length - 2) return;
@@ -647,7 +652,7 @@
         if (steady && drawn && !mayMove()) return false;
         [drawn, seen] = [ms, at2];
         turn += (goal - turn) * (1 - Math.exp(-dt * 3));
-        lines.forEach((l, n) => l.toggleAttribute("data-on", less.matches || i > 3 || i === 3 && q > 0.04 + n * 0.29));
+        lines.forEach((l, n) => l.toggleAttribute("data-on", less.matches || i > 3 || i === 3 && q > 0.04 + n * 0.87 / lines.length));
         const step = less.matches ? Math.round(on) : smooth2((on - 0.08) / 0.84);
         const here = scene(i, less.matches ? 1 : q, s.w, h);
         const now = step > 0 && i < beats.length - 1 ? blend(here, scene(i + 1, less.matches ? 1 : 0, s.w, h), step) : here;
@@ -727,13 +732,23 @@
     new ResizeObserver(wake).observe(el);
   });
   if (seats.length) wake();
-  document.querySelectorAll("[data-still]").forEach((b) => {
-    if (less.matches || !hasChip()) return;
-    b.hidden = false;
+  var buttons = [...document.querySelectorAll("[data-still]")];
+  var tell = () => {
+    calm = less.matches;
+    const can = !calm && hasChip();
+    document.documentElement.toggleAttribute("data-moves", can && !stopped);
+    document.documentElement.toggleAttribute("data-stopped", stopped);
+    for (const b of buttons) {
+      b.hidden = !can;
+      b.setAttribute("aria-pressed", String(stopped));
+    }
+    wake();
+  };
+  for (const b of buttons)
     b.addEventListener("click", () => {
       stopped = !stopped;
-      b.setAttribute("aria-pressed", String(stopped));
-      wake();
+      tell();
     });
-  });
+  less.addEventListener("change", tell);
+  tell();
 })();

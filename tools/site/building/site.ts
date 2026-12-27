@@ -33,13 +33,17 @@ interface Seat {
 const seats: Seat[] = [];
 let frame = 0;
 let last = 0;
+/** Whether less motion was asked for when the page was last told. */
+let calm = less.matches;
 function tick(ms: number): void {
   frame = 0;
+  // A browser may not tell of a change that has been read here first, so it is looked for as well as listened for.
+  if (less.matches !== calm) tell();
   clock.run(ms, stopped || less.matches || !hasChip() ? 0 : pace);
   let more = false;
   for (const s of seats) if (s.inSight) more = s.draw(ms) || more;
   last = ms;
-  if (more) frame = requestAnimationFrame(tick);
+  if (more) wake();
 }
 const wake = () => {
   frame ||= requestAnimationFrame(tick);
@@ -134,12 +138,15 @@ const FRONT_DOOR = {
   turns: 0.24,
   pace: 1.3,
 } as const;
+/** On a narrow screen, how high it stands in the third beat for each pixel to a unit, from the floor to the top of the far wall. */
+const UNDER_WORDS = 346;
 function walk(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
   const root = el.closest<HTMLElement>("[data-walk]")!;
   root.dataset.walks = "";
   const beats = [...root.querySelectorAll<HTMLElement>("[data-beat]")];
+  const words = beats.map((b) => b.firstElementChild as HTMLElement);
   const lines = [...root.querySelectorAll<HTMLElement>("[data-rises]")];
-  const first = beats[0].querySelector<HTMLElement>(".three");
+  const first = beats[0].querySelector<HTMLElement>(".acts");
   const bloom = root.querySelector<HTMLElement>("[data-bloom]");
   const stop = [...root.querySelectorAll<HTMLElement>("[data-last] .stop")].at(-1);
   const top = document.querySelector<HTMLElement>(".hdr");
@@ -173,7 +180,7 @@ function walk(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
     const tall = Math.min(h, slim ? w * 1.75 : w * 0.72);
     const from = (yaw: number, pitch: number, size: number, x: number, y: number, far = 900): View => ({ aim: [0, 0, 0], yaw: yaw + turn / 2, pitch, scale: tall * size, close: 1 / far, x: w * x, y: h * y });
     if (i === 0) {
-      // On a short phone it stands under the last of the words.
+      // On a phone it stands under the last of the words, and the button.
       const { cx, cy, scale } = standIn(slim ? FRONT_DOOR.slim(w, h, (first?.getBoundingClientRect().bottom ?? 0) - beats[0].getBoundingClientRect().top) : FRONT_DOOR.wide(w, h));
       return { view: fromTheDoor({ t, cx, cy, scale, top: 0, turn }), tall: [1, 1, 1], rims: 1, shows: 1, dot: 1 };
     }
@@ -182,7 +189,10 @@ function walk(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
     if (i === 3) {
       // The outer hall first, then the next, then the one nearest to you.
       const up = (n: number) => settle((q * 3.5 - n) / 1.15);
-      return { view: slim ? from(0.3, 0.13, 0.00138, 0.5, 0.885) : from(0.13, 0.12, 0.00182, 0.765, 0.83), tall: [up(2), up(1), up(0)], rims: mix(0.12, 1, up(0)), shows: mix(0.5, 1, clamp(q * 3)), dot: 1 };
+      // On a narrow screen it stands under the words, in the room they leave.
+      const top = slim ? words[3].lastElementChild!.getBoundingClientRect().bottom - words[3].getBoundingClientRect().top + 18 : 0;
+      const size = Math.min(0.00138 * tall, Math.max(0.3, (h - 44 - top) / UNDER_WORDS));
+      return { view: slim ? from(0.3, 0.13, size / tall, 0.5, Math.min(h - 22, Math.max(h * 0.885, top + size * UNDER_WORDS)) / h) : from(0.13, 0.12, 0.00182, 0.765, 0.83), tall: [up(2), up(1), up(0)], rims: mix(0.12, 1, up(0)), shows: mix(0.5, 1, clamp(q * 3)), dot: 1 };
     }
     return { view: fromWithin({ x: w * (slim ? 0.84 : 0.7), y: Math.max(h, 520) * 0.62, scale: 1.46 * (Math.max(h, 520) / 1000), turn: turn / 2 }), tall: [1, 1, 1], rims: 0.62, shows: 0.62, dot: 1 };
   };
@@ -203,7 +213,6 @@ function walk(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
     return k;
   };
   /** Words are read on the white, never over the building: on a narrow screen they come out of it as they rise, and on the last page once the dot is there. */
-  const words = beats.map((b) => b.firstElementChild as HTMLElement);
   const show = (h: number, w: number, bloomed: number): void => {
     words.forEach((x, n) => {
       if (n === 0 || n === words.length - 2) return;
@@ -230,7 +239,7 @@ function walk(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
       if (steady && drawn && !mayMove()) return false;
       [drawn, seen] = [ms, at];
       turn += (goal - turn) * (1 - Math.exp(-dt * 3));
-      lines.forEach((l, n) => l.toggleAttribute("data-on", less.matches || i > 3 || (i === 3 && q > 0.04 + n * 0.29)));
+      lines.forEach((l, n) => l.toggleAttribute("data-on", less.matches || i > 3 || (i === 3 && q > 0.04 + (n * 0.87) / lines.length)));
       // Still for anyone who has asked for less motion: one place, then the next.
       const step = less.matches ? Math.round(on) : smooth((on - 0.08) / 0.84);
       const here = scene(i, less.matches ? 1 : q, s.w, h);
@@ -316,13 +325,24 @@ document.querySelectorAll<HTMLCanvasElement>("canvas[data-hall]").forEach((el) =
 });
 if (seats.length) wake();
 
-// The button that stops it. It is there only where something moves.
-document.querySelectorAll<HTMLButtonElement>("[data-still]").forEach((b) => {
-  if (less.matches || !hasChip()) return;
-  b.hidden = false;
+// The button that stops it, wherever on the page it is. It is there only where something moves; and what else moves asks the page
+// (data-moves, data-stopped), so that one press stops all of it.
+const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-still]")];
+const tell = (): void => {
+  calm = less.matches;
+  const can = !calm && hasChip();
+  document.documentElement.toggleAttribute("data-moves", can && !stopped);
+  document.documentElement.toggleAttribute("data-stopped", stopped);
+  for (const b of buttons) {
+    b.hidden = !can;
+    b.setAttribute("aria-pressed", String(stopped));
+  }
+  wake();
+};
+for (const b of buttons)
   b.addEventListener("click", () => {
     stopped = !stopped;
-    b.setAttribute("aria-pressed", String(stopped));
-    wake();
+    tell();
   });
-});
+less.addEventListener("change", tell);
+tell();

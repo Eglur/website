@@ -1,4 +1,4 @@
-"""What every page is made of: the top, the foot, a round stop with its source, and a place for the few styles a drawing needs."""
+"""What every page is made of: the top, the foot, a round stop with its source, a screen of the app, and a place for the few styles a drawing needs."""
 import html, json, re
 SITE = "https://www.eglurtech.com"
 _styles = {}
@@ -8,10 +8,21 @@ def s(css):
 def styles(): return "".join(f'[data-s="{n}"][data-s]{{{css}}}' for css, n in _styles.items())
 
 STOP = '<span class="stop">.</span>'
-def made(text):
-    """A sentence of a made-up example, with the round stop that would open its source."""
-    a, _, z = text.rpartition(" "); return f'{a} <span class="nb">{z}<i class="proof" aria-hidden="true"></i></span>'
 def dot(kind=""): return f'<i class="dot{" " + kind if kind else ""}" aria-hidden="true"></i>'
+def cite(where, words="", on=False): return f'<button type="button" class="cite" data-from="{html.escape(where)}"{f" data-words={chr(34)}{html.escape(words)}{chr(34)}" if words else ""} aria-expanded="{"true" if on else "false"}" aria-label="Where this comes from"></button>'
+def keep(words):
+    """What belongs together stays on one line: a sum and its million, a day and its month."""
+    return re.sub(r"(£[\d.]+) (?=million)|\b(\d{1,2}) (?=(?:January|February|December|November|October)\b)", lambda m: (m[1] or m[2]) + "&nbsp;", words)
+HEARD = '<span class="sr">.</span>'  # the full stop that the round one stands for, for somebody listening
+def say(text, where=None, words="", on=False):
+    """A sentence whose full stop is the round stop. `where`: what is behind it, and `words`: what that says, which a press shows (`on`: shown from the start). None: nothing is, so it is hollow. "": what stands beside it says."""
+    a, _, z = keep(text.removesuffix(".")).rpartition(" "); stop = dot("off") if where is None else cite(where, words, on) if where else '<i class="proof" aria-hidden="true"></i>'
+    return f'<span class="says">{a} <span class="nb">{z}{"" if z.endswith("”") else HEARD}{stop}</span></span>'
+PLACES = ("Today", "Memory", "Record")
+def screen(place, name, inner):
+    """A page of the app, drawn as it looks: a slim bar with the place it is in marked, and real words under it. `place` None: it explains something and is no page of the app, so it has no bar. `name` tells a screen reader what it is."""
+    bar = '<p class="bar" aria-hidden="true"><b>eglur<i>.</i></b>' + "".join(f'<span{" class=on" if p == place else ""}>{p}</span>' for p in PLACES) + '</p>' if place else ""
+    return f'<figure class="app" aria-label="{name}">{bar}{inner}</figure>'
 
 NAV = [("Product", "/product"), ("Trust", "/trust"), ("Company", "/about")]
 def header(here):
@@ -28,7 +39,7 @@ def footer(end=None, sea=False):
     return f'''<footer class="foot{" sea" if sea else "" if end else " low"}"><div class="w">{top}
 <div class="cols"><a class="logo" href="/" aria-label="Eglur, home">eglur<i>.</i></a><ul>''' + "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in FOOT) + '''</ul></div>
 <div class="legal"><p>Eglur Technologies Ltd. Registered in England and Wales, company number 17624540, and with the Information Commissioner’s Office, ZC325203. Registered office: 128 City Road, London EC1V 2NX. Cyber Essentials certified.</p>
-<p>Every example on this website is made up.</p></div></div></footer>
+<p>The examples on this website are made up.</p></div></div></footer>
 '''
 STILL = '''<button class="still" type="button" data-still aria-pressed="false" aria-label="Stop the movement" hidden><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3.4v12H2zM8.6 1H12v12H8.6z"/></svg><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg></button>'''
 def room(title, lead, more="", tall=False):
