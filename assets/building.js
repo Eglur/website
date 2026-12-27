@@ -732,20 +732,20 @@
   if (seats.length) wake();
   var buttons = [...document.querySelectorAll("[data-still]")];
   var tell = () => {
-    document.documentElement.toggleAttribute("data-moves", mayMove());
+    const can = !less.matches && hasChip();
+    document.documentElement.toggleAttribute("data-moves", can && !stopped);
     document.documentElement.toggleAttribute("data-stopped", stopped);
-    for (const b of buttons) b.setAttribute("aria-pressed", String(stopped));
-  };
-  if (!less.matches && hasChip()) {
     for (const b of buttons) {
-      b.hidden = false;
-      b.addEventListener("click", () => {
-        stopped = !stopped;
-        tell();
-        wake();
-      });
+      b.hidden = !can;
+      b.setAttribute("aria-pressed", String(stopped));
     }
-    tell();
-  }
+    wake();
+  };
+  for (const b of buttons)
+    b.addEventListener("click", () => {
+      stopped = !stopped;
+      tell();
+    });
   less.addEventListener("change", tell);
+  tell();
 })();

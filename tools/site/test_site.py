@@ -28,6 +28,7 @@ with sync_playwright() as p:
     shown = "() => [...document.querySelectorAll('[data-form]')].filter((e) => e.checkVisibility({visibilityProperty: true})).map((e) => e.id).join()"
     pg = b.new_page(viewport={"width": 1280, "height": 800}); pg.goto(BASE + "/product"); pg.wait_for_timeout(500)
     pg.locator("[role=tab][aria-selected=true]").focus(); check(pg.evaluate(shown) == "form-letter", "the letter isn't the form that shows first")
+    check(pg.evaluate("(() => { const c = getComputedStyle(document.activeElement); return c.clipPath === 'none' || parseFloat(c.outlineOffset) < 0 })()"), "the ring round the form the keyboard is on is cut off")
     for key, form in (("ArrowRight", "press"), ("End", "news"), ("ArrowRight", "ask"), ("ArrowRight", "speech"), ("Home", "ask")):
         pg.keyboard.press(key); check(pg.evaluate(shown) == "form-" + form and pg.evaluate("document.activeElement.id") == "tab-" + form, f"{key} doesn't show {form}")
     for stop in pg.locator(".cite").all():
