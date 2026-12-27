@@ -486,13 +486,15 @@
   var seats = [];
   var frame = 0;
   var last = 0;
+  var calm = less.matches;
   function tick(ms) {
     frame = 0;
+    if (less.matches !== calm) tell();
     clock.run(ms, stopped || less.matches || !hasChip() ? 0 : pace);
     let more = false;
     for (const s of seats) if (s.inSight) more = s.draw(ms) || more;
     last = ms;
-    if (more) frame = requestAnimationFrame(tick);
+    if (more) wake();
   }
   var wake = () => {
     frame || (frame = requestAnimationFrame(tick));
@@ -732,7 +734,8 @@
   if (seats.length) wake();
   var buttons = [...document.querySelectorAll("[data-still]")];
   var tell = () => {
-    const can = !less.matches && hasChip();
+    calm = less.matches;
+    const can = !calm && hasChip();
     document.documentElement.toggleAttribute("data-moves", can && !stopped);
     document.documentElement.toggleAttribute("data-stopped", stopped);
     for (const b of buttons) {

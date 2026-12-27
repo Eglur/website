@@ -33,13 +33,17 @@ interface Seat {
 const seats: Seat[] = [];
 let frame = 0;
 let last = 0;
+/** Whether less motion was asked for when the page was last told. */
+let calm = less.matches;
 function tick(ms: number): void {
   frame = 0;
+  // A browser may not tell of a change that has been read here first, so it is looked for as well as listened for.
+  if (less.matches !== calm) tell();
   clock.run(ms, stopped || less.matches || !hasChip() ? 0 : pace);
   let more = false;
   for (const s of seats) if (s.inSight) more = s.draw(ms) || more;
   last = ms;
-  if (more) frame = requestAnimationFrame(tick);
+  if (more) wake();
 }
 const wake = () => {
   frame ||= requestAnimationFrame(tick);
@@ -325,7 +329,8 @@ if (seats.length) wake();
 // (data-moves, data-stopped), so that one press stops all of it.
 const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-still]")];
 const tell = (): void => {
-  const can = !less.matches && hasChip();
+  calm = less.matches;
+  const can = !calm && hasChip();
   document.documentElement.toggleAttribute("data-moves", can && !stopped);
   document.documentElement.toggleAttribute("data-stopped", stopped);
   for (const b of buttons) {
