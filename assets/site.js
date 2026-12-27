@@ -18,7 +18,7 @@
     const tower = $('.tower', page), floors = $$('.floor', tower), names = $$('.names li', tower), levels = $$('[data-level]', page), you = $('.you', tower), stands = you.dataset.stands.split(' ').map((p) => p.split(',')); let was = -1, due = 0;
     const read = () => {
       due = 0;
-      const line = innerHeight * 0.56, on = getComputedStyle(tower).position === 'sticky' ? levels.findLastIndex((l) => l.getBoundingClientRect().top < line) : -1;
+      const line = innerHeight * 0.56, on = getComputedStyle(tower).position === 'sticky' ? levels.filter((l) => l.getBoundingClientRect().top < line).length - 1 : -1;
       if (on === was) return;
       was = on; tower.toggleAttribute('data-reads', on >= 0);
       [floors, names].forEach((all) => all.forEach((x, k) => { x.toggleAttribute('data-on', k === on); x.toggleAttribute('data-up', on >= 0 && k > on); }));
@@ -29,7 +29,7 @@
     window.addEventListener('scroll', soon, { passive: true }); window.addEventListener('resize', soon); read();
   });
 
-  // Fine lines from one thing to all that it touches, drawn to wherever the words have put them. Each comes in its turn as it comes into
+  // Fine lines from one thing to those it bears on, drawn to wherever the words have put them. Each comes in its turn as it comes into
   // view: its round stop runs down the line as the line is drawn, and what it leads to is there when it arrives.
   $$('[data-join]').forEach((at) => {
     const web = $('.web', at), held = $('.held', at), from = $('[data-root]', at), ends = [...held.children], lines = $$('path', web);

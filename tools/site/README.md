@@ -12,15 +12,16 @@ After a change to the look or a script, change `V` at the top of `make.py`, so t
 
 Where things are:
 
-- `words/home.py`, `product.py`, `trust.py`, `company.py` and `legal.py` hold the words. `product.py` also draws the three rings and sets out the five screens. `words/answers.py` holds the nineteen answers on the Trust page. `words/form.html` and `contact.js` are the contact form.
+- `words/home.py`, `product.py`, `trust.py`, `company.py` and `legal.py` hold the words. `product.py` also sets out the example beside each level. `words/answers.py` holds the nineteen answers on the Trust page. `words/form.html` and `contact.js` are the contact form.
 - `parts.py` has the top and foot of every page, a round stop, and the frame of a screen. `look/site.css` is the look. `look/site.js` is the menu, the fine lines that run from one thing to what it touches, the round stops, and the row of forms.
-- `building/` draws the building.
-- `og.html` is the picture that shows when somebody shares a link, `img/og-2027.png`.
+- `building/` draws the building on the front page. `floors.py` draws the building of seven floors on the Product page.
+- The list on level 3 (`HELD` in `words/product.py`) is what Eglur really holds, with its day. Bring it up to date when that changes.
+- `og.html` is the picture that shows when somebody shares a link, `img/og-2027-2.png`: open it at 1200 by 630 and take a picture of it.
 - `make.py --preview <folder>` makes a private copy as one page, to look at before anything is published.
 
 ## Rules for the words
 
-Few of them, and plain. No slogans. Never "you" about the reader. No real examples, and every example says that it is made up. One made-up matter, rural buses, runs through all of them: a fact, a date or a sentence that one screen gives, the others give too. Nothing that isn't true today, or isn't marked as planned.
+Few of them, and plain, as somebody would say them aloud to a colleague: the thing itself, with its day, its place or its number. No slogans and no pairs of balanced phrases. If a sentence could be on any company's website, it is wrong. Never "you" about the reader. No real examples, and every example says that it is made up. One made-up matter, rural buses, runs through all of them: a fact, a date or a sentence that one screen gives, the others give too. Nothing that isn't true today, or isn't marked as planned.
 
 ## Putting the last website back
 

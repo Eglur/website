@@ -7,7 +7,7 @@ NAMES = ["Language models", "Research", "The official record", "The office’s m
 WIDE, HIGH = 600, 636        # the drawing's own measure
 X, Y = 196, 590              # the middle of the lowest floor
 ACROSS = [146, 145, 144, 184, 142, 141, 140]  # half as wide as each floor's wall is; the fourth, the office's memory, is the widest
-STOREY, WALL, SLAB, LEDGE, ROOF = 72, 62, 5, 7, 112  # what is left between WALL and STOREY is the gap; ROOF is how high the top floor's wall stands at the back
+STOREY, WALL, SLAB, LEDGE, ROOF = 72, 62, 5, 7, (24, 98)  # what is left between WALL and STOREY is the gap; ROOF is how high the top floor's wall stands at the front, and at the back
 DOWN = math.sin(.19)         # how far one looks down on it
 FACES = .3                   # where the dot stands on each floor: a little to the left of the front
 NAMES_AT = 424               # where the names begin
@@ -15,7 +15,7 @@ NAMES_AT = 424               # where the names begin
 def at(k, a, up=0):
     """A place on a floor's wall: how far round from where the dot stands, and how high."""
     return X + ACROSS[k] * math.sin(a - FACES), Y - k * STOREY + ACROSS[k] * math.cos(a - FACES) * DOWN - up
-def high(k, a): return WALL if k < 6 else ROOF * ((1 - math.cos(a)) / 2) ** 1.06
+def high(k, a): return WALL if k < 6 else ROOF[0] + (ROOF[1] - ROOF[0]) * ((1 - math.cos(a)) / 2) ** 1.06
 def n(v): t = f"{v:.1f}".removesuffix(".0"); return "0" if t in ("-0", "0") else t
 def move(p): return f"M{n(p[0])} {n(p[1])}"
 def bend(points):

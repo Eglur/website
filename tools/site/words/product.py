@@ -14,7 +14,7 @@ ONLY_BUS = "“For many people in these villages, this is the only bus to work.�
 WAS = "from £4.2 million to £3.5 million"
 
 # 1. One model writes, and a second checks.
-CHECKED = screen("Today", "Two drafted sentences, and what the second model found for each", f'''<div class="checked"><p class="lab">Written by one model</p><p class="lab">Checked by another</p>
+CHECKED = screen(None, "Two drafted sentences, and what the second model found for each", f'''<div class="checked"><p class="lab">Written by one model</p><p class="lab">Checked by another</p>
 <p class="sf">The grant for rural buses falls {WAS} in April.</p><div class="found"><p class="nm">{dot()}Checked</p><p class="sm">{STATEMENT}</p><p class="sf">{GRANT}</p></div>
 <p class="sf"><del>Evening services will be the first to go.</del></p><div class="found"><p class="nm">{dot("off")}No source found</p><p class="sm">Left out</p></div></div>''')
 
@@ -27,7 +27,7 @@ ASKED = screen("Record", "A question asked in plain words, and its answer", f'''
 # 3. What is held. True on 27 December 2026.
 HELD = [("Senedd", [("Debates and committees", "May 2021"), ("Written questions and answers", "May 2021")]), ("House of Commons", [("Debates", "July 2024"), ("Written questions and answers", "November 2026")]), ("House of Lords", [("Business about Wales", "October 2026")]),
         ("Welsh Government", [("Statements and announcements", "2011"), ("Ministers’ decisions", "January 2026")]), ("Audit Wales, Healthcare Inspectorate Wales and Natural Resources Wales", [("Reports and news", "Late 2026")])]
-RECORD = screen("Record", "What Eglur holds of the official record", '<div class="holds"><h3 class="tt">Held on 27 December 2026</h3><table><thead><tr><th scope="col">Where</th><th scope="col">What</th><th scope="col">Since</th></tr></thead>'
+RECORD = screen(None, "What Eglur holds of the official record", '<div class="holds"><h3 class="tt">Held on 27 December 2026</h3><table><thead><tr><th scope="col">Where</th><th scope="col">What</th><th scope="col">Since</th></tr></thead>'
   + "".join("<tbody>" + "".join("<tr>" + (f'<th scope="rowgroup" rowspan="{len(rows)}">{where}</th>' if not i else "") + f"<td>{what}</td><td>{since}</td></tr>" for i, (what, since) in enumerate(rows)) + "</tbody>" for where, rows in HELD) + "</table></div>")
 
 # 4. Nine marks on one line. A year that has gone is folded small, as in the app, and the one we are in is open.
@@ -44,7 +44,7 @@ SCHOOLS = "no school route will close."
 def words(text): return len(re.sub(r"<[^>]+>", " ", text.replace(HEARD, "")).replace("&nbsp;", " ").split())
 def head(left, right): return f'<p class="head-of"><b>{left}</b><span>{right}</span></p>'
 def lines(*some): return "".join(f'<p class="sf">{x}</p>' for x in some)
-SPEECH = [say("Most rural bus routes would not run without the grant.", REPORT), say("The grant is worth £3.5 million a year.", STATEMENT), say(f"In November the Minister told us that {SCHOOLS}", PLENARY) + " I welcome that.", "But many of the people I hear from use these buses to get to work, and to get home in the evening. Which evening services will run after April?"]
+SPEECH = [say("Most rural bus routes would not run without the grant.", REPORT), say("The grant is £3.5 million a year.", STATEMENT), say(f"In November the Minister told us that {SCHOOLS}", PLENARY) + " I welcome that.", "But many of the people I hear from use these buses to get to work, and to get home in the evening. Which evening services will run after April?"]
 ASK = say(f"To ask the Minister which evening bus services will run in rural areas after April, when the grant falls {WAS}.", STATEMENT)
 LETTER = [say(f"Today’s statement lowers the grant {WAS}.", STATEMENT) + " " + say(f"In November you said that {SCHOOLS}", PLENARY), say("The statement does not mention evening services.", STATEMENT) + " In my constituency people use them to get home from work.", "Could you tell me which evening services will run after April, and when each council will know its share?"]
 PRESS = [say(f"The grant for rural buses will fall {WAS} in April, the Minister said today.", STATEMENT), "The Member said: " + say(ONLY_BUS, PLENARY), say("Councils have until 12 February to say which routes are at risk.", STATEMENT)]
@@ -57,19 +57,19 @@ FORMS = [
  ("Press statement", "press", head("For release", "16 December") + '<h4 class="tt">Rural bus grant to fall by £700,000</h4>' + lines(*PRESS) + '<p class="ends">Ends</p>', told(" ".join(PRESS))),
  ("Newsletter", "news", head("Newsletter", "January") + '<h4 class="tt">Rural buses after April</h4><div class="cols"><div>' + lines(*NEWS) + '</div>'
   + f'<dl><dt>22 January</dt><dd>{say("The answer is due.", QUESTION)}</dd><dt>12 February</dt><dd>{say("Councils say which routes are at risk.", STATEMENT)}</dd><dt>April</dt><dd>{say("The new grant begins.", STATEMENT)}</dd></dl></div>', told(" ".join(NEWS)))]
-MADE = screen("Today", "One issue, written in five forms", f'''<div class="forms" data-forms data-first="2"><div class="tabs" data-tabs hidden aria-label="Forms">{"".join(f'<button type="button" id="tab-{c}" aria-controls="form-{c}">{n}</button>' for n, c, *_ in FORMS)}</div>
+MADE = screen(None, "One issue, written in five forms", f'''<div class="forms" data-forms data-first="2"><div class="tabs" data-tabs hidden aria-label="Forms">{"".join(f'<button type="button" id="tab-{c}" aria-controls="form-{c}">{n}</button>' for n, c, *_ in FORMS)}</div>
 <div class="pieces">{"".join(f'<section class="piece {c}" id="form-{c}" aria-labelledby="name-{c}" data-form><h3 class="name" id="name-{c}">{n}</h3><div class="sheet" data-paper>{x}<p class="measure">{l}</p></div></section>' for n, c, x, l in FORMS)}</div></div>''')
 
 # 6. A new statement, and three things of the office's own that it bears on.
 CHANGED = screen("Today", "A new statement, and three things of the office’s own that it bears on", f'''<div class="touch" data-join data-paper><svg class="web" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/></svg>
 <div class="sheet new"><p class="lab">New today</p><h3 class="tt">Rural bus grant, 2027 to 2028</h3><p class="sm">{STATEMENT}</p><p class="sf source">{GRANT[1:-1]}<i class="dot" data-root aria-hidden="true"></i></p></div>
 <ul class="held"><li class="sheet">{dot()}<p class="nm">Question of July</p><p class="st">answered</p></li>
-<li class="sheet open"><p class="nm">Speech for Thursday</p><p class="sf">{SPEECH[0]}</p><p class="sf marked">{dot("wait")}The grant is worth <del><span class="sr">no longer </span>£4.2 million</del> <span class="nb"><ins><span class="sr">now </span>£3.5 million</ins>{cite(STATEMENT)}</span> a year.</p><p class="sf">{SPEECH[2]}</p></li>
-<li class="sheet">{dot()}<p class="nm">Letter to the Minister</p><p class="st">still right</p></li></ul></div>''')
+<li class="sheet open"><p class="nm">Speech for Thursday</p><p class="sf">{SPEECH[0]}</p><p class="sf marked">{dot("wait")}The grant is <del><span class="sr">no longer </span>£4.2 million</del> <span class="nb"><ins><span class="sr">now </span>£3.5 million</ins>{cite(STATEMENT)}</span> a year.</p><p class="sf">{SPEECH[2]}</p></li>
+<li class="sheet">{dot()}<p class="nm">Letter to the Minister</p><p class="st">no change needed</p></li></ul></div>''')
 
 # 7. One request, as it is logged.
 LOG = [("10.02", "A member of staff asked for a letter to the Minister", None), ("10.02", "Public information only", None), ("10.02", "Sent to Claude", None), ("10.03", "Each sentence of the answer checked", None), ("10.03", "Two sentences marked, no source found", "off")]
-LOGGED = screen("Today", "The log of one request", f'''<div class="log"><h3 class="tt">One request, 16 December</h3><table><caption class="sr">What was logged, and when</caption><tbody>{"".join(f'<tr><th scope="row">{t}</th><td>{dot(k) if k else ""}{x}</td></tr>' for t, x, k in LOG)}</tbody></table><p class="kept">{dot()}Kept in London</p></div>''')
+LOGGED = screen(None, "The log of one request", f'''<div class="log"><h3 class="tt">One request, 16 December</h3><table><caption class="sr">What was logged, and when</caption><tbody>{"".join(f'<tr><th scope="row">{t}</th><td>{dot(k) if k else ""}{x}</td></tr>' for t, x, k in LOG)}</tbody></table><p class="kept">{dot()}Kept in London</p></div>''')
 
 LEVELS = [
  ("Claude, made by Anthropic. One model writes, and a second checks each sentence against its source.", CHECKED),
@@ -80,9 +80,9 @@ LEVELS = [
  ("Today shows what needs attention. Memory holds the issues. Record searches everything that has been said. Drafts are changed there, then copied into Word or an email.", CHANGED),
  ("The database is in London and encrypted. Each office sees only its own work. Every request to a model is logged. Anything without a source is marked.", LOGGED)]
 def name(k): return f'<li {s(f"--up:{HIGH - middle(k)}")}><a href="#level-{k + 1}"><b>{k + 1}</b>{NAMES[k]}</a></li>'
-def level(k, words, shown): return f'<section class="level" id="level-{k + 1}" data-level>{stack(k)}<h2 class="h2"><span class="nr">{k + 1}</span>{NAMES[k]}{STOP}</h2><p class="lead">{words}</p>{shown}</section>\n'
+def level(k, words, shown): return f'<section class="level" id="level-{k + 1}" data-level>{stack(k)}<h2 class="h2"><span class="nr">{k + 1}</span><span>{NAMES[k]}{STOP}</span></h2><p class="lead">{words}</p>{shown}</section>\n'
 NOW = [("Eglur is being tested, with public information only.", ""), ("Next come an office’s own documents, email and diary, once the security test is passed.", "off"), ("After that, councils, Scotland and Northern Ireland.", "off")]
-PRODUCT = f'''<div class="levels" data-levels><div class="w"><header class="told"><h1 class="h1">Seven levels{STOP}</h1><p class="lead">The first is a language model, which anyone can use. The other six are what a political office needs around it.</p><p class="sm">The examples are made up. The list on level 3 is what Eglur holds.</p></header>
+PRODUCT = f'''<div class="levels" data-levels><div class="w"><header class="told"><h1 class="h1">Seven levels{STOP}</h1><p class="lead">The first is a language model, which anyone can use. The other six are what a political office needs around it.</p><p class="sm">The examples are made up. The list on level&nbsp;3 is what Eglur holds.</p></header>
 <nav class="tower" aria-label="The seven levels">{TOWER}<ol class="names">{"".join(name(k) for k in range(7))}</ol></nav>{SMALL}
 <div class="each">''' + keep("".join(level(k, *x) for k, x in enumerate(LEVELS))) + '</div></div></div>\n' \
  + sec(f'<div class="stage-now" id="stage"><h2 class="h2">Where it is now{STOP}</h2><ul class="when">' + "".join(f'<li>{dot(k)}<p class="lead">{t}</p></li>' for t, k in NOW) + '</ul></div>')

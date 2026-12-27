@@ -19,10 +19,10 @@ def say(text, where=None, words="", on=False):
     a, _, z = keep(text.removesuffix(".")).rpartition(" "); stop = dot("off") if where is None else cite(where, words, on) if where else '<i class="proof" aria-hidden="true"></i>'
     return f'<span class="says">{a} <span class="nb">{z}{"" if z.endswith("”") else HEARD}{stop}</span></span>'
 PLACES = ("Today", "Memory", "Record")
-def screen(place, name, inner, cls=""):
-    """A screen, drawn as the app itself looks: a slim bar with the place it is in marked, and real words under it. `name` tells a screen reader what it is."""
-    bar = "".join(f'<span{" class=on" if p == place else ""}>{p}</span>' for p in PLACES)
-    return f'<figure class="app{" " + cls if cls else ""}" aria-label="{name}"><p class="bar" aria-hidden="true"><b>eglur<i>.</i></b>{bar}</p>{inner}</figure>'
+def screen(place, name, inner):
+    """A page of the app, drawn as it looks: a slim bar with the place it is in marked, and real words under it. `place` None: it explains something and is no page of the app, so it has no bar. `name` tells a screen reader what it is."""
+    bar = '<p class="bar" aria-hidden="true"><b>eglur<i>.</i></b>' + "".join(f'<span{" class=on" if p == place else ""}>{p}</span>' for p in PLACES) + '</p>' if place else ""
+    return f'<figure class="app" aria-label="{name}">{bar}{inner}</figure>'
 
 NAV = [("Product", "/product"), ("Trust", "/trust"), ("Company", "/about")]
 def header(here):
@@ -39,7 +39,7 @@ def footer(end=None, sea=False):
     return f'''<footer class="foot{" sea" if sea else "" if end else " low"}"><div class="w">{top}
 <div class="cols"><a class="logo" href="/" aria-label="Eglur, home">eglur<i>.</i></a><ul>''' + "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in FOOT) + '''</ul></div>
 <div class="legal"><p>Eglur Technologies Ltd. Registered in England and Wales, company number 17624540, and with the Information Commissioner’s Office, ZC325203. Registered office: 128 City Road, London EC1V 2NX. Cyber Essentials certified.</p>
-<p>Every example on this website is made up.</p></div></div></footer>
+<p>The examples on this website are made up.</p></div></div></footer>
 '''
 STILL = '''<button class="still" type="button" data-still aria-pressed="false" aria-label="Stop the movement" hidden><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3.4v12H2zM8.6 1H12v12H8.6z"/></svg><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg></button>'''
 def room(title, lead, more="", tall=False):
