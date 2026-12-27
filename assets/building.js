@@ -561,10 +561,12 @@
     turns: 0.24,
     pace: 1.3
   };
+  var UNDER_WORDS = 346;
   function walk(el, ctx) {
     const root = el.closest("[data-walk]");
     root.dataset.walks = "";
     const beats = [...root.querySelectorAll("[data-beat]")];
+    const words = beats.map((b) => b.firstElementChild);
     const lines = [...root.querySelectorAll("[data-rises]")];
     const first = beats[0].querySelector(".three");
     const bloom = root.querySelector("[data-bloom]");
@@ -602,7 +604,9 @@
       if (i === 2) return { view: slim ? from(-0.12, 0.1, 21e-4, 0.5, 0.74) : from(-0.16, 0.1, 236e-5, 0.675, 0.7), tall: [0, 0, 0], rims: 0.12, shows: 0.5, dot: 1 };
       if (i === 3) {
         const up = (n) => settle((q * 3.5 - n) / 1.15);
-        return { view: slim ? from(0.3, 0.13, 138e-5, 0.5, 0.885) : from(0.13, 0.12, 182e-5, 0.765, 0.83), tall: [up(2), up(1), up(0)], rims: mix2(0.12, 1, up(0)), shows: mix2(0.5, 1, clamp(q * 3)), dot: 1 };
+        const top2 = slim ? words[3].lastElementChild.getBoundingClientRect().bottom - words[3].getBoundingClientRect().top + 18 : 0;
+        const size2 = Math.min(138e-5 * tall, Math.max(0.3, (h - 44 - top2) / UNDER_WORDS));
+        return { view: slim ? from(0.3, 0.13, size2 / tall, 0.5, Math.min(h - 22, Math.max(h * 0.885, top2 + size2 * UNDER_WORDS)) / h) : from(0.13, 0.12, 182e-5, 0.765, 0.83), tall: [up(2), up(1), up(0)], rims: mix2(0.12, 1, up(0)), shows: mix2(0.5, 1, clamp(q * 3)), dot: 1 };
       }
       return { view: fromWithin({ x: w * (slim ? 0.84 : 0.7), y: Math.max(h, 520) * 0.62, scale: 1.46 * (Math.max(h, 520) / 1e3), turn: turn / 2 }), tall: [1, 1, 1], rims: 0.62, shows: 0.62, dot: 1 };
     };
@@ -620,7 +624,6 @@
       if (k > 0) bloom.style.clipPath = `circle(${(r + (Math.hypot(w, h) * 0.62 + Math.hypot(cx - w / 2, cy - h / 2)) * e ** 1.7).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
       return k;
     };
-    const words = beats.map((b) => b.firstElementChild);
     const show = (h, w, bloomed) => {
       words.forEach((x, n) => {
         if (n === 0 || n === words.length - 2) return;
@@ -727,13 +730,22 @@
     new ResizeObserver(wake).observe(el);
   });
   if (seats.length) wake();
-  document.querySelectorAll("[data-still]").forEach((b) => {
-    if (less.matches || !hasChip()) return;
-    b.hidden = false;
-    b.addEventListener("click", () => {
-      stopped = !stopped;
-      b.setAttribute("aria-pressed", String(stopped));
-      wake();
-    });
-  });
+  var buttons = [...document.querySelectorAll("[data-still]")];
+  var tell = () => {
+    document.documentElement.toggleAttribute("data-moves", mayMove());
+    document.documentElement.toggleAttribute("data-stopped", stopped);
+    for (const b of buttons) b.setAttribute("aria-pressed", String(stopped));
+  };
+  if (!less.matches && hasChip()) {
+    for (const b of buttons) {
+      b.hidden = false;
+      b.addEventListener("click", () => {
+        stopped = !stopped;
+        tell();
+        wake();
+      });
+    }
+    tell();
+  }
+  less.addEventListener("change", tell);
 })();

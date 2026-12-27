@@ -21,4 +21,23 @@ with sync_playwright() as p:
             pg.goto(BASE + path); pg.wait_for_timeout(500); r = {k: v for k, v in pg.evaluate(JS, w).items() if v}
             if errs or r: bad += 1; print(path, w, json.dumps(r, ensure_ascii=False), errs[:3])
             pg.close()
+    # What can be pressed on the Product page, and what there is of it without movement and without a script.
+    def check(ok, what):
+        global bad
+        if not ok: bad += 1; print("/product", what)
+    shown = "() => [...document.querySelectorAll('[data-form]')].filter((e) => e.checkVisibility({visibilityProperty: true})).map((e) => e.id).join()"
+    pg = b.new_page(viewport={"width": 1280, "height": 800}); pg.goto(BASE + "/product"); pg.wait_for_timeout(500)
+    pg.locator("[role=tab][aria-selected=true]").focus(); check(pg.evaluate(shown) == "form-letter", "the letter isn't the form that shows first")
+    for key, form in (("ArrowRight", "press"), ("End", "news"), ("ArrowRight", "ask"), ("ArrowRight", "speech"), ("Home", "ask")):
+        pg.keyboard.press(key); check(pg.evaluate(shown) == "form-" + form and pg.evaluate("document.activeElement.id") == "tab-" + form, f"{key} doesn't show {form}")
+    for stop in pg.locator(".cite").all():
+        if not stop.is_visible(): continue
+        if stop.get_attribute("aria-expanded") == "false": stop.press("Enter")
+        check(stop.evaluate("(e) => e.getAttribute('aria-expanded') === 'true' && (e.closest('[data-reads]')?.querySelector('[data-on]')?.dataset.is || e.closest('[data-paper]').querySelector('[role=status]').textContent).startsWith(e.dataset.from)"), "a round stop doesn't say where its sentence comes from")
+    pg.close()
+    for path in ("/", "/product"):
+        c = b.new_context(reduced_motion="reduce"); pg = c.new_page(); pg.goto(BASE + path); pg.wait_for_timeout(400)
+        if pg.evaluate("document.querySelectorAll('[data-waits]').length + [...document.querySelectorAll('.light')].filter((e) => getComputedStyle(e).animationPlayState !== 'paused').length"): bad += 1; print(path, "something waits or moves for somebody who asked for less motion")
+        c.close()
+    c = b.new_context(java_script_enabled=False); pg = c.new_page(); pg.goto(BASE + "/product"); check(all(e.is_visible() for e in pg.locator("[data-form]").all()) and pg.locator("[data-form]").count() == 5, "without a script not all five forms can be read"); c.close()
     print("looked at", len(PAGES) * len(sizes), "and found something in", bad); b.close()

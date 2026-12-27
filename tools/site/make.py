@@ -5,10 +5,10 @@ import json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from parts import *
 from words import home, product, trust, company, legal
-V = "20261226h"
+V = "20261227a"
 PAGES = { # file: (address, title, description, words, how it closes)
  "index.html": ("/", "Eglur | The AI platform for political offices", "Eglur is the AI platform for political offices. It connects the official record to an office’s own memory, and turns both into finished, sourced work.", home.HOME, "sea"),
- "product.html": ("/product", "Product | Eglur", "What the Eglur platform does: tracks every issue an office follows, prepares its Member for each meeting, and completes the research and the writing, with a source for every fact.", product.PRODUCT, product.END),
+ "product.html": ("/product", "Product | Eglur", "One system behind the whole office: the official record, the office’s own memory, and the work that rests on both, with a source for every fact.", product.PRODUCT, product.END),
  "trust.html": ("/trust", "Trust | Eglur", "How Eglur keeps information safe, who handles it, and what we can’t answer yet.", trust.TRUST, None),
  "about.html": ("/about", "Company | Eglur", "Eglur Technologies Ltd builds the AI platform for political offices. Who we are, what we hold ourselves to, and our details.", company.ABOUT, None),
  "contact.html": ("/contact", "Book a demonstration | Eglur", "Name one issue, and see what Eglur finds on it, with every source.", company.CONTACT, None),
