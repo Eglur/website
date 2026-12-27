@@ -1,7 +1,7 @@
 NOW, JAN, OFF, LATER = "Answered", "Due in January", "Before any office material", "Later in 2027"
 QA = [
  ("What it is", [
-  (1, "What is Eglur?", "The AI platform for political offices. Today it searches the official record, drafts from it, and checks each sentence against its source. The language models it uses are Anthropic’s Claude. It can’t send, publish or change anything outside itself.", NOW),
+  (1, "What is Eglur?", "The AI platform for political offices. Today it searches the official record, remembers what a Member has asked and been told, drafts from both, and checks each sentence against its source. The language models it uses are Anthropic’s Claude. It can’t send, publish or change anything outside itself.", NOW),
   (2, "Who is responsible?", "We are, for the whole service. Every company that handles information for us is named on our Trust page, with what it does and where.", NOW),
   (3, "Will you tell us if the model changes?", "Our rule isn’t written down yet. It will say when offices are told about a new model, what was tested first and how to object.", JAN)]),
  ("What happens to information", [

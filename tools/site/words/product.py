@@ -75,7 +75,7 @@ TOUCHED = screen("Today", "A new paper, and the three things of the office’s o
 MEETING = screen("Today", "A page prepared for a meeting", f'''<div class="meet" data-paper><div class="top"><h3 class="tt">Transport committee, Tuesday 10.00</h3><ol class="ready" aria-label="How ready it is"><li>Head start</li><li aria-current="step">Papers in</li><li>Ready</li></ol></div>
 <dl><div><dt>What matters</dt><dd class="ui"><p>{say("The grant falls to £3.5 million in April.", STATEMENT)}</p><p>{say("Councils must name the routes at risk by 12 February.", STATEMENT)}</p></dd></div>
 <div><dt>Said last time</dt><dd><p class="sf">{say("“No pupil will lose their place in the middle of a course.”", "")}</p><p class="sm">The Minister, May</p></dd></div>
-<div><dt>Worth asking</dt><dd><p class="tt">Does that still stand when the evening routes <span class="nb">close?{dot("wait")}</span></p></dd></div></dl></div>''')
+<div><dt>Worth asking</dt><dd><p class="tt">Does that still stand if the evening routes <span class="nb">close?{dot("wait")}</span></p></dd></div></dl></div>''')
 
 # The same facts, in five forms. Each is set as that form is, and what is stated in it has its round stop: the rest asks, or says what the Member thinks.
 WAS = "from £4.2 million to £3.5 million"
