@@ -746,6 +746,8 @@
     const tall = Array.from({ length: many }, (_, n) => fromNextDoor && n < RADII.length ? 1 : 0);
     const shows2 = Array.from({ length: many }, () => 1);
     const [goes, lights] = [tall, shows2].map((x) => x.map(() => 0));
+    const [person, comes] = [[0], [0]];
+    const other = (k) => many - 1 - k;
     let [began, drawn, wide] = [0, 0, ""];
     el.addEventListener("reads", wake);
     return {
@@ -773,12 +775,15 @@
         };
         let moves = false;
         for (let n = 0; n < many; n++) {
-          const stands = on < 0 ? still || tall[n] > 0.99 || ms - began > n * 190 ? 1 : 0 : n <= on ? 1 : 0;
-          const lit = on < 0 ? 0.92 : n === on ? 1.12 : n < on ? 0.42 : 0.5;
+          const stands = on < 0 ? still || tall[n] > 0.99 || ms - began > n * 190 ? 1 : 0 : other(n) <= on ? 1 : 0;
+          const lit = on < 0 ? 0.92 : other(n) === on ? 1.12 : on === many ? 0.6 : other(n) < on ? 0.42 : 0.5;
           drawnTo(tall, goes, n, stands, 6);
           drawnTo(shows2, lights, n, lit, 7);
           if (Math.abs(stands - tall[n]) > 2e-3 || Math.abs(goes[n]) > 4e-3 || Math.abs(lit - shows2[n]) > 4e-3 || on < 0 && !stands) moves = true;
         }
+        const told2 = on === many ? 1 : 0;
+        drawnTo(person, comes, 0, told2, 5);
+        if (Math.abs(told2 - person[0]) > 3e-3 || Math.abs(comes[0]) > 4e-3) moves = true;
         if (!moves && drawn && ms - drawn < 40 && mayMove() && wide === `${s.w} ${s.h}`) return true;
         drawn = ms;
         ctx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
@@ -787,12 +792,14 @@
         const tops = ROUNDS.radii.map((r, n) => place(0, ROUNDS.heights[n], 2 * r));
         drawWalls(ctx, { view, look: DAY, rise: 9, gap: hasChip() ? 7 : 11, tall, halls: shows2, rounds: ROUNDS, moving: { t: clock.now(), many: SOME } });
         const you = place(0, 0, 0);
-        drawDot(ctx, DAY, you[0], you[1], Math.max(5, 15 * you[2] * scale), 0, 0);
+        drawDot(ctx, DAY, you[0], you[1], Math.max(5, 15 * you[2] * scale) * (1 + 0.55 * person[0]), 0, person[0]);
         if (beside)
-          tops.forEach(([x, y], n) => {
-            const strong = tall[n] ** 3 * (n === on ? 1 : on < 0 ? 0.55 : 0.3);
+          names.forEach((name, k) => {
+            const dot = k === many;
+            const [x, y] = dot ? [you[0] - Math.max(5, 15 * you[2] * scale) * (1 + 0.55 * person[0]) - 5, you[1]] : tops[other(k)];
+            const strong = (dot ? 1 : tall[other(k)] ** 3) * (k === on ? 1 : on < 0 ? 0.55 : 0.3);
             if (strong < 0.02) return;
-            const begins = names[n].offsetLeft + names[n].offsetWidth + 10;
+            const begins = name.offsetLeft + name.offsetWidth + 10;
             ctx.strokeStyle = `rgba(44,124,113,${(0.75 * strong).toFixed(3)})`;
             ctx.fillStyle = `rgba(44,124,113,${strong.toFixed(3)})`;
             ctx.lineWidth = 1;
@@ -800,13 +807,14 @@
             ctx.moveTo(begins, y);
             ctx.lineTo(x, y);
             ctx.stroke();
+            if (dot) return;
             ctx.beginPath();
             ctx.arc(x, y, 2.4, 0, 7);
             ctx.fill();
           });
         if (wide !== `${s.w} ${s.h}`) {
           wide = `${s.w} ${s.h}`;
-          names.forEach((x, n) => beside ? x.style.setProperty("top", `${tops[n][1].toFixed(1)}px`) : x.style.removeProperty("top"));
+          names.forEach((x, k) => beside ? x.style.setProperty("top", `${(k === many ? you : tops[other(k)])[1].toFixed(1)}px`) : x.style.removeProperty("top"));
         }
         return moves || mayMove();
       }

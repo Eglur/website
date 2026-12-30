@@ -20,7 +20,7 @@
   };
   ['pointerover', 'touchstart', 'focusin'].forEach((x) => document.addEventListener(x, ready, { passive: true }));
 
-  // The six layers: the round being read about is told to the building (building/site.ts), and its name is marked
+  // The seven layers: the round being read about is told to the building (building/site.ts), and its name is marked
   $$('[data-levels]').forEach((page) => {
     const tower = $('.rounds', page), hall = $('canvas', tower), names = $$('.names li', tower), levels = $$('[data-level]', page); let was = null, due = 0;
     const read = () => {
