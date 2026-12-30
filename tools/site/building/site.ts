@@ -336,7 +336,11 @@ const ROUNDS: Rounds = { radii: [...RADII, 375, 450, 525], heights: [...HEIGHTS,
 /** Where it is seen from, and how far it reaches from there, for each pixel to a unit. `names`: how far to the left its names begin. */
 const ROUND_FROM = { aim: [0, 256, 443], yaw: -0.62, pitch: 0.16, close: 1 / 1980 } as const;
 const ROUND_BOX = { left: 478, right: 660, up: 524, down: 427, names: 800 } as const;
-/** The Product page: a round for each layer. The one being read about is lit, those before it stand about the dot, and the rest are still only lines on the floor. */
+/**
+ * The Product page: a round for each layer, from the outermost in, and the dot is the last of them: the person, whom every layer stands about
+ * (Toby, 30 Dec 2026: "these should be sort of in reverse, and the 7th layer is the dot - you, making every decision"). The one being read
+ * about is lit, those before it stand round it, and the rest are still only lines on the floor.
+ */
 function rounds(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
   const many = ROUNDS.radii.length;
   const names = [...(el.parentElement?.querySelectorAll<HTMLElement>("[data-name]") ?? [])];
@@ -345,6 +349,10 @@ function rounds(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
   const shows = Array.from({ length: many }, () => 1);
   /** How fast each is rising, and coming to light: they start and stop gently, as something with weight does. */
   const [goes, lights] = [tall, shows].map((x) => x.map(() => 0));
+  /** The dot: how much it is the one being read about. */
+  const [person, comes] = [[0], [0]];
+  /** Which round a layer is, and which layer a round is: the first is the outermost. */
+  const other = (k: number) => many - 1 - k;
   let [began, drawn, wide] = [0, 0, ""];
   el.addEventListener("reads", wake);
   return {
@@ -371,12 +379,15 @@ function rounds(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
       let moves = false;
       for (let n = 0; n < many; n++) {
         // As the page opens they go up one after another, from the dot outwards.
-        const stands = on < 0 ? (still || tall[n] > 0.99 || ms - began > n * 190 ? 1 : 0) : n <= on ? 1 : 0;
-        const lit = on < 0 ? 0.92 : n === on ? 1.12 : n < on ? 0.42 : 0.5;
+        const stands = on < 0 ? (still || tall[n] > 0.99 || ms - began > n * 190 ? 1 : 0) : other(n) <= on ? 1 : 0;
+        const lit = on < 0 ? 0.92 : other(n) === on ? 1.12 : on === many ? 0.6 : other(n) < on ? 0.42 : 0.5;
         drawnTo(tall, goes, n, stands, 6);
         drawnTo(shows, lights, n, lit, 7);
         if (Math.abs(stands - tall[n]) > 0.002 || Math.abs(goes[n]) > 0.004 || Math.abs(lit - shows[n]) > 0.004 || (on < 0 && !stands)) moves = true;
       }
+      const told = on === many ? 1 : 0;
+      drawnTo(person, comes, 0, told, 5);
+      if (Math.abs(told - person[0]) > 0.003 || Math.abs(comes[0]) > 0.004) moves = true;
       if (!moves && drawn && ms - drawn < 40 && mayMove() && wide === `${s.w} ${s.h}`) return true;
       drawn = ms;
       ctx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
@@ -385,13 +396,15 @@ function rounds(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
       const tops = ROUNDS.radii.map((r, n) => place(0, ROUNDS.heights[n], 2 * r));
       drawWalls(ctx, { view, look: DAY, rise: 9, gap: hasChip() ? 7 : 11, tall, halls: shows, rounds: ROUNDS, moving: { t: clock.now(), many: SOME } });
       const you = place(0, 0, 0);
-      drawDot(ctx, DAY, you[0], you[1], Math.max(5, 15 * you[2] * scale), 0, 0);
+      drawDot(ctx, DAY, you[0], you[1], Math.max(5, 15 * you[2] * scale) * (1 + 0.55 * person[0]), 0, person[0]);
       if (beside)
-        // From each name, a fine line to the top of its own round.
-        tops.forEach(([x, y], n) => {
-          const strong = tall[n] ** 3 * (n === on ? 1 : on < 0 ? 0.55 : 0.3);
+        // From each name, a fine line to the top of its own round, and from the last to the dot.
+        names.forEach((name, k) => {
+          const dot = k === many;
+          const [x, y] = dot ? [you[0] - Math.max(5, 15 * you[2] * scale) * (1 + 0.55 * person[0]) - 5, you[1]] : tops[other(k)];
+          const strong = (dot ? 1 : tall[other(k)] ** 3) * (k === on ? 1 : on < 0 ? 0.55 : 0.3);
           if (strong < 0.02) return;
-          const begins = names[n].offsetLeft + names[n].offsetWidth + 10;
+          const begins = name.offsetLeft + name.offsetWidth + 10;
           ctx.strokeStyle = `rgba(44,124,113,${(0.75 * strong).toFixed(3)})`;
           ctx.fillStyle = `rgba(44,124,113,${strong.toFixed(3)})`;
           ctx.lineWidth = 1;
@@ -399,13 +412,14 @@ function rounds(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
           ctx.moveTo(begins, y);
           ctx.lineTo(x, y);
           ctx.stroke();
+          if (dot) return;
           ctx.beginPath();
           ctx.arc(x, y, 2.4, 0, 7);
           ctx.fill();
         });
       if (wide !== `${s.w} ${s.h}`) {
         wide = `${s.w} ${s.h}`;
-        names.forEach((x, n) => (beside ? x.style.setProperty("top", `${tops[n][1].toFixed(1)}px`) : x.style.removeProperty("top")));
+        names.forEach((x, k) => (beside ? x.style.setProperty("top", `${(k === many ? you : tops[other(k)])[1].toFixed(1)}px`) : x.style.removeProperty("top")));
       }
       return moves || mayMove();
     },

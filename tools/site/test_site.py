@@ -36,13 +36,13 @@ with sync_playwright() as p:
         if stop.get_attribute("aria-expanded") == "false": stop.press("Enter")
         check(stop.evaluate("(e) => e.getAttribute('aria-expanded') === 'true' && (e.closest('[data-reads]')?.querySelector('[data-on]')?.dataset.is || e.closest('[data-paper]').querySelector('[role=status]').textContent).startsWith(e.dataset.from)"), "a round stop doesn't say where its sentence comes from")
     pg.close()
-    # The six layers: each name is pressed, by the keyboard or the mouse, and goes to its own, which the building is told of. Each name stands level with its own round.
+    # The seven layers: each name is pressed, by the keyboard or the mouse, and goes to its own, which the building is told of. Each name stands level with its own round.
     lit = "() => Number(document.querySelector('[data-hall=rounds]').dataset.on) + 1"
     for calm in (False, True):
         c = b.new_context(viewport={"width": 1280, "height": 800}, reduced_motion="reduce" if calm else "no-preference"); pg = c.new_page(); pg.goto(BASE + "/product"); pg.wait_for_timeout(900)
-        check(pg.evaluate(lit) == 0 and pg.locator(".names a").count() == 6 and pg.locator("[data-level] h2").count() == 6, "there aren't six layers, or one is lit before it is read")
-        tops = [pg.locator(f".names a[href='#layer-{n}']").bounding_box()["y"] for n in range(1, 7)]; check(all(a - b > 30 for a, b in zip(tops, tops[1:])), f"the names don't stand one above another: {tops}")
-        for n in (1, 4, 2, 6, 5, 3):
+        check(pg.evaluate(lit) == 0 and pg.locator(".names a").count() == 7 and pg.locator("[data-level] h2").count() == 7, "there aren't seven layers, or one is lit before it is read")
+        tops = [pg.locator(f".names a[href='#layer-{n}']").bounding_box()["y"] for n in range(1, 8)]; check(all(b - a > 26 for a, b in zip(tops, tops[1:])), f"the names don't stand one above another: {tops}")
+        for n in (1, 4, 2, 7, 6, 5, 3):
             name = pg.locator(f".names a[href='#layer-{n}']")
             if n % 2: name.press("Enter")
             else: name.click()

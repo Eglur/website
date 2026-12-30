@@ -1,5 +1,5 @@
-"""The Product page: the six layers of Eglur, from the sources at the centre to the office, and the building that shows them, a round for each, held beside the words
-(Toby, 30 December 2026: "Use the Eglur building with additional rounds"; "update the product page according to our new plans for the layers"). They are the structure
+"""The Product page: the seven layers of Eglur, from the public record all around to the person at the centre, and the building that shows them, a round for each and the dot for the last, held beside the words
+(Toby, 30 December 2026: "Use the Eglur building with additional rounds"; "update the product page according to our new plans for the layers"; "these should be sort of in reverse, and the 7th layer is the dot - you, making every decision": so this one layer says "You", and nothing else on the site does). They are the structure
 agreed that day: sources, taking in and evidence (here one layer), Memory, the researcher, the checks, and the office's three kinds of work. Each layer says the thing
 itself and shows it once. One made-up matter, rural buses, runs through the examples: a fact, a date or a sentence that one gives, the others give too. What is still to come says so. No company that makes a language model is named (Toby, 30 December)."""
 from parts import *
@@ -61,19 +61,24 @@ FORMS = [
 MADE = screen(None, "One issue, written in five forms", f'''<div class="forms" data-forms data-first="2"><div class="tabs" data-tabs hidden aria-label="Forms">{"".join(f'<button type="button" id="tab-{c}" aria-controls="form-{c}">{n}</button>' for n, c, *_ in FORMS)}</div>
 <div class="pieces">{"".join(f'<section class="piece {c}" id="form-{c}" aria-labelledby="name-{c}" data-form><h3 class="name" id="name-{c}">{n}</h3><div class="sheet" data-paper>{x}<p class="measure">{l}</p></div></section>' for n, c, x, l in FORMS)}</div></div>''')
 
+# 7. What a person did with what was drafted.
+DONE = [("Letter to the Minister", "One line changed, then sent by the office", ""), ("Speech for Thursday", "Shortened, then given in the Chamber", ""), ("Newsletter", "Used as drafted", ""), ("Press statement", "Not used", "off")]
+DECIDED = screen(None, "What a person decided on each draft", '<div class="holds item"><h3 class="tt">Decided by the office</h3><table><caption class="sr">Each draft, and what was done with it</caption><tbody>' + "".join(f'<tr><th scope="row">{k}</th><td class="did">{dot(c)}<span>{v}</span></td></tr>' for k, v, c in DONE) + '</tbody></table></div>')
+
 LAYERS = [
  ("It starts with the public record: what is said, asked, answered and decided on the public’s behalf. Parliaments, governments and public bodies publish it for anyone to read. Eglur takes it from each publisher itself.", RECORD),
  ("New items are read through the day and counted against the publisher’s own list. Each is kept as it was published, with its day and a link to the original.", KEPT),
  ("Each issue is one story, told in order: what was raised, what was said in reply, what was promised and what is still open. The office’s own work is kept beside it, and no other office can see it.", STORY),
  ("Before anything is written, Eglur looks. LLMs, the language models behind AI tools, read what was asked and what the record and Memory hold on it. The answer says what was read, and what could not be found.", ASKED),
  ("One LLM writes. A second compares each sentence with its source. Quotations, dates and figures are checked by code. What has no source is left out or marked.", CHECKED),
- ("The work comes out in three kinds. Contributions, such as questions and speeches. News and replies for constituents. Communications, such as press statements. Staff change each draft, and decide what is used.", MADE)]
+ ("The work comes out in three kinds. Contributions, such as questions and speeches. News and replies for constituents. Communications, such as press statements. Each is a first draft.", MADE),
+ ("Every layer leads to you, and you make every decision. Each draft is there to read, change, use or leave out. Eglur has no way to send or publish anything.", DECIDED)]
 def name(k): return f'<li data-name><a href="#layer-{k + 1}"><b>{k + 1}</b>{NAMES[k]}</a></li>'
 def layer(k, words, shown): return f'<section class="level" id="layer-{k + 1}" data-level>{plan(k)}<h2 class="h2"><span class="nr">{k + 1}</span><span>{NAMES[k]}{STOP}</span></h2><p class="lead">{words}</p>{shown}</section>\n'
-ROUND = [("Kept in London", "The database is encrypted and backed up every day."), ("Each office apart", "The public record is worked out once, for everyone. An office’s own work stays in that office."), ("Everything logged", "Every request to an LLM is written down before it is sent."), ("A person decides", "Eglur has no way to send or publish anything.")]
-NOW = [("Eglur is being tested, with public information only.", ""), ("Next come an office’s own documents, email and diary, once the security test is passed.", "off"), ("After that, councils, Scotland and Northern Ireland. Each brings its own names, rules and law. The six layers stay the same.", "off")]
-PRODUCT = f'''<div class="levels" data-levels><div class="w"><header class="told"><h1 class="h1">How Eglur works{STOP}</h1><p class="lead">Six layers. At the centre is the public record. Each layer is built round the one before it, until the work reaches the office.</p><p class="sm">The examples are made up.</p></header>
-<nav class="rounds" aria-label="The six layers"><canvas data-hall="rounds" aria-hidden="true"></canvas><ol class="names">{"".join(name(k) for k in range(N))}</ol></nav>
+ROUND = [("Kept in London", "The database is encrypted and backed up every day."), ("Each office apart", "The public record is worked out once, for everyone. An office’s own work stays in that office."), ("Everything logged", "Every request to an LLM is written down before it is sent."), ("Never used to train AI", "Nothing Eglur sends is used to train an LLM.")]
+NOW = [("Eglur is being tested, with public information only.", ""), ("Next come an office’s own documents, email and diary, once the security test is passed.", "off"), ("After that, councils, Scotland and Northern Ireland. Each brings its own names, rules and law. The seven layers stay the same.", "off")]
+PRODUCT = f'''<div class="levels" data-levels><div class="w"><header class="told"><h1 class="h1">How Eglur works{STOP}</h1><p class="lead">Seven layers. The public record is all around. Each layer inside it brings the work closer, and at the centre is the person who decides.</p><p class="sm">The examples are made up.</p></header>
+<nav class="rounds" aria-label="The seven layers"><canvas data-hall="rounds" aria-hidden="true"></canvas><ol class="names">{"".join(name(k) for k in range(N))}</ol></nav>
 <div class="each">''' + keep("".join(layer(k, *x) for k, x in enumerate(LAYERS))) + '</div></div></div>\n' \
  + sec(f'<div class="stage-now"><h2 class="h2">Round every layer{STOP}</h2><div class="four">' + "".join(f'<div><h3 class="h3">{t}</h3><p class="p">{d}</p></div>' for t, d in ROUND) + '</div><p class="p"><a href="/trust">How information is kept safe</a></p></div>') \
  + sec(f'<div class="stage-now" id="stage"><h2 class="h2">Where it is now{STOP}</h2><ul class="when">' + "".join(f'<li>{dot(k)}<p class="lead">{t}</p></li>' for t, k in NOW) + '</ul></div>', cls="flush")
