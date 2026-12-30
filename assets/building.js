@@ -509,6 +509,7 @@
     if (el.width !== pw || el.height !== ph) [el.width, el.height] = [pw, ph];
     return { w, h, dpr };
   }
+  var fromNextDoor = document.referrer.startsWith(location.origin + "/") || "next" in document.documentElement.dataset;
   var mayMove = () => !stopped && !less.matches && hasChip();
   function boxOf(el, w, h) {
     const leave = el.parentElement?.querySelector("[data-leave]");
@@ -578,7 +579,7 @@
     const top = document.querySelector(".hdr");
     const stage = el.parentElement;
     let [drawn, turn, goal, seen] = [0, 0, 0, -1];
-    let t = 0;
+    let t = fromNextDoor ? FRONT_DOOR.rises.after + FRONT_DOOR.rises.over * RISEN : 0;
     let [took, frames, slow] = [0, 0, false];
     pace = FRONT_DOOR.pace;
     if (!less.matches)
@@ -588,8 +589,13 @@
         wake();
       }, { passive: true });
     window.addEventListener("scroll", wake, { passive: true });
+    let follows = -1;
     const got = (h) => {
-      const tops = beats.map((b) => b.getBoundingClientRect());
+      const behind = window.scrollY - follows;
+      const tops = beats.map((b) => {
+        const r = b.getBoundingClientRect();
+        return { top: r.top + behind, height: r.height };
+      });
       let i = tops.length - 1;
       while (i > 0 && tops[i].top > 0) i--;
       const holds = tops[i].height - h;
@@ -616,9 +622,9 @@
     };
     const grow = (h, w) => {
       if (!bloom || !stop) return 1;
-      const end = beats[beats.length - 1].getBoundingClientRect();
-      const k = clamp((h * 0.92 - end.top) / (h * 0.72));
-      top?.toggleAttribute("data-sea", less.matches ? end.top < 60 : k > 0.93);
+      const end = beats[beats.length - 1].getBoundingClientRect().top + window.scrollY - follows;
+      const k = clamp((h * 0.92 - end) / (h * 0.72));
+      top?.toggleAttribute("data-sea", less.matches ? end < 60 : k > 0.93);
       if (less.matches) return 1;
       const box = stop.getBoundingClientRect();
       const [x, y, r] = [box.left + box.width / 2, box.bottom - box.height * 0.26, Math.max(3, box.width * 0.27)];
@@ -629,9 +635,18 @@
       return k;
     };
     const show = (h, w, bloomed) => {
+      const tale = words.length - 2;
       words.forEach((x, n) => {
-        if (n === 0 || n === words.length - 2) return;
-        const seen2 = n === words.length - 1 ? less.matches ? 1 : smooth2((bloomed - 0.5) / 0.32) : w >= 900 ? 1 : smooth2((h * 0.52 - (x.firstElementChild ?? x).getBoundingClientRect().top) / (h * 0.2));
+        if (n > tale) {
+          const seen3 = less.matches ? 1 : smooth2((bloomed - 0.5) / 0.32);
+          x.style.opacity = seen3 > 0.995 ? "" : seen3.toFixed(3);
+          return;
+        }
+        const box = x.getBoundingClientRect();
+        const middle = (box.top + box.height / 2) / h;
+        const comes = n === 0 ? 1 : w >= 900 ? smooth2((1.06 - middle) / 0.34) : n === tale ? 1 : smooth2((h * 0.52 - (x.firstElementChild ?? x).getBoundingClientRect().top) / (h * 0.2));
+        const goes = n === tale ? 1 : smooth2(w >= 900 ? (middle - 0.02) / 0.28 : (box.bottom / h - 0.08) / 0.26);
+        const seen2 = less.matches ? 1 : comes * goes;
         x.style.opacity = seen2 > 0.995 ? "" : seen2.toFixed(3);
       });
     };
@@ -643,6 +658,8 @@
         const s = size(el, 5e6, slow ? 1 : 2);
         if (!s) return false;
         const h = window.innerHeight;
+        const by = window.scrollY - follows;
+        follows = follows < 0 || !mayMove() || Math.abs(by) < 0.4 ? window.scrollY : follows + by * (1 - Math.exp(-Math.min(0.05, (ms - last) / 1e3) * 8.5));
         const { i, through: q, on } = got(h);
         show(h, s.w, grow(h, s.w));
         const at2 = i + (on > 0 ? on : q * 1e-4) + q;
@@ -720,14 +737,15 @@
       }
     };
   }
-  var ROUNDS = { radii: [...RADII, 375, 450], heights: [...HEIGHTS, 565, 680], threads: [...THREADS, 144, 168] };
-  var ROUND_FROM = { aim: [0, 220, 380], yaw: -0.62, pitch: 0.16, close: 1 / 1700 };
-  var ROUND_BOX = { left: 410, right: 566, up: 446, down: 366, names: 690 };
+  var ROUNDS = { radii: [...RADII, 375, 450, 525], heights: [...HEIGHTS, 565, 680, 800], threads: [...THREADS, 144, 168, 192] };
+  var ROUND_FROM = { aim: [0, 256, 443], yaw: -0.62, pitch: 0.16, close: 1 / 1980 };
+  var ROUND_BOX = { left: 478, right: 660, up: 524, down: 427, names: 800 };
   function rounds(el, ctx) {
     const many = ROUNDS.radii.length;
     const names = [...el.parentElement?.querySelectorAll("[data-name]") ?? []];
-    const tall = Array.from({ length: many }, () => 0);
+    const tall = Array.from({ length: many }, (_, n) => fromNextDoor && n < RADII.length ? 1 : 0);
     const shows2 = Array.from({ length: many }, () => 1);
+    const [goes, lights] = [tall, shows2].map((x) => x.map(() => 0));
     let [began, drawn, wide] = [0, 0, ""];
     el.addEventListener("reads", wake);
     return {
@@ -745,14 +763,21 @@
         const scale = Math.min(s.w / (from + right), s.h / (up + down));
         const view = { ...ROUND_FROM, scale, x: s.w - right * scale - (beside ? 0 : (s.w - (left + right) * scale) / 2), y: (s.h - (up + down) * scale) / 2 + up * scale };
         const still = less.matches;
-        const k = still ? 1 : 1 - Math.exp(-Math.min(0.05, last ? (ms - last) / 1e3 : 0.016) * 4.2);
+        const dt = Math.min(0.034, last ? (ms - last) / 1e3 : 0.016);
+        const drawnTo = (at2, fast, n, to, pull) => {
+          if (still) [at2[n], fast[n]] = [to, 0];
+          else {
+            fast[n] += ((to - at2[n]) * pull * pull - 2 * pull * fast[n]) * dt;
+            at2[n] = Math.max(0, at2[n] + fast[n] * dt);
+          }
+        };
         let moves = false;
         for (let n = 0; n < many; n++) {
-          const stands = on < 0 ? still || ms - began > n * 190 ? 1 : 0 : n <= on ? 1 : 0;
+          const stands = on < 0 ? still || tall[n] > 0.99 || ms - began > n * 190 ? 1 : 0 : n <= on ? 1 : 0;
           const lit = on < 0 ? 0.92 : n === on ? 1.12 : n < on ? 0.42 : 0.5;
-          tall[n] += (stands - tall[n]) * k;
-          shows2[n] += (lit - shows2[n]) * k;
-          if (Math.abs(stands - tall[n]) > 2e-3 || Math.abs(lit - shows2[n]) > 4e-3 || on < 0 && !stands) moves = true;
+          drawnTo(tall, goes, n, stands, 6);
+          drawnTo(shows2, lights, n, lit, 7);
+          if (Math.abs(stands - tall[n]) > 2e-3 || Math.abs(goes[n]) > 4e-3 || Math.abs(lit - shows2[n]) > 4e-3 || on < 0 && !stands) moves = true;
         }
         if (!moves && drawn && ms - drawn < 40 && mayMove() && wide === `${s.w} ${s.h}`) return true;
         drawn = ms;

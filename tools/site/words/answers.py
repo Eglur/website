@@ -1,13 +1,13 @@
 NOW, JAN, OFF, LATER = "Answered", "Due in January", "Before any office material", "Later in 2027"
 QA = [
  ("What it is", [
-  (1, "What is Eglur?", "The AI platform for political offices. Today it searches the official record, remembers what a Member has asked and been told, drafts from both, and checks each sentence against its source. The language models it uses are Anthropic’s Claude. It can’t send, publish or change anything outside itself.", NOW),
+  (1, "What is Eglur?", "The AI platform for political offices. Today it searches the official record, remembers what a Member has asked and been told, drafts from both, and checks each sentence against its source. It uses LLMs to read and write. It can’t send, publish or change anything outside itself.", NOW),
   (2, "Who is responsible?", "We are, for the whole service. Every company that handles information for us is named on our Trust page, with what it does and where.", NOW),
   (3, "Will you tell us if the model changes?", "Our rule isn’t written down yet. It will say when offices are told about a new model, what was tested first and how to object.", JAN)]),
  ("What happens to information", [
-  (4, "Is our work used to train models?", "No. Nothing Eglur sends is used to train a language model, by us or by the company that runs it.", NOW),
-  (5, "Where is information kept?", "In London, encrypted. The language models run in the United States, so only public information goes to them.", NOW),
-  (6, "Does anything leave the UK?", "Public information does, to reach the language model. Before any office material goes in, a lawyer will check the terms. We are also looking at running the model in London.", OFF),
+  (4, "Is our work used to train models?", "No. Nothing Eglur sends is used to train an LLM, by us or by the company that runs it.", NOW),
+  (5, "Where is information kept?", "In London, encrypted. The LLMs run in the United States, so only public information goes to them.", NOW),
+  (6, "Does anything leave the UK?", "Public information does, to reach the LLMs. Before any office material goes in, a lawyer will check the terms. We are also looking at running them in London.", OFF),
   (7, "How long do you keep things?", "The time limits are drafted and waiting for a lawyer. The company that runs the model normally deletes what we send within 30 days.", OFF)]),
  ("Keeping it safe", [
   (8, "How is it protected?", "We hold Cyber Essentials, awarded on 22 December 2026, and every request to a model is logged before it is sent. An independent security test comes next.", OFF),
