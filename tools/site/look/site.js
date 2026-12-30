@@ -13,17 +13,15 @@
 
   const root = document.documentElement, calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || 'stopped' in root.dataset;
 
-  // The seven levels: the floor being read about is lit, the dot is on it, and the floors above it lift a little
+  // The five levels: the round being read about is told to the building (building/site.ts), and its name is marked
   $$('[data-levels]').forEach((page) => {
-    const tower = $('.tower', page), floors = $$('.floor', tower), names = $$('.names li', tower), levels = $$('[data-level]', page), you = $('.you', tower), stands = you.dataset.stands.split(' ').map((p) => p.split(',')); let was = -1, due = 0;
+    const tower = $('.rounds', page), hall = $('canvas', tower), names = $$('.names li', tower), levels = $$('[data-level]', page); let was = null, due = 0;
     const read = () => {
       due = 0;
       const line = innerHeight * 0.56, on = getComputedStyle(tower).position === 'sticky' ? levels.filter((l) => l.getBoundingClientRect().top < line).length - 1 : -1;
       if (on === was) return;
-      was = on; tower.toggleAttribute('data-reads', on >= 0);
-      [floors, names].forEach((all) => all.forEach((x, k) => { x.toggleAttribute('data-on', k === on); x.toggleAttribute('data-up', on >= 0 && k > on); }));
-      names.forEach((x, k) => { if (k === on) x.firstChild.setAttribute('aria-current', 'true'); else x.firstChild.removeAttribute('aria-current'); });
-      const [x, y] = stands[Math.max(0, on)]; you.style.transform = `translate(${x}px, ${y}px)`;
+      was = on; hall.dataset.on = on; hall.dispatchEvent(new Event('reads'));
+      names.forEach((x, k) => { x.toggleAttribute('data-to-come', on >= 0 && k > on); if (k === on) x.firstChild.setAttribute('aria-current', 'true'); else x.firstChild.removeAttribute('aria-current'); });
     };
     const soon = () => { due ||= requestAnimationFrame(read); };
     window.addEventListener('scroll', soon, { passive: true }); window.addEventListener('resize', soon); read();

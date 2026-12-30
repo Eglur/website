@@ -36,18 +36,18 @@ with sync_playwright() as p:
         if stop.get_attribute("aria-expanded") == "false": stop.press("Enter")
         check(stop.evaluate("(e) => e.getAttribute('aria-expanded') === 'true' && (e.closest('[data-reads]')?.querySelector('[data-on]')?.dataset.is || e.closest('[data-paper]').querySelector('[role=status]').textContent).startsWith(e.dataset.from)"), "a round stop doesn't say where its sentence comes from")
     pg.close()
-    # The seven levels: each floor is pressed, by the keyboard or on the drawing itself, and goes to its own, which is lit. For somebody who asked for less movement nothing is moved but the dot.
-    lit = "() => [...document.querySelectorAll('.floor')].flatMap((e, n) => e.hasAttribute('data-on') ? [n + 1] : []).join()"
+    # The five levels: each name is pressed, by the keyboard or the mouse, and goes to its own, which the building is told of. Each name stands level with its own round.
+    lit = "() => Number(document.querySelector('[data-hall=rounds]').dataset.on) + 1"
     for calm in (False, True):
-        c = b.new_context(viewport={"width": 1280, "height": 800}, reduced_motion="reduce" if calm else "no-preference"); pg = c.new_page(); pg.goto(BASE + "/product"); pg.wait_for_timeout(500)
-        check(pg.evaluate(lit) == "" and pg.locator(".names a").count() == 7 and pg.locator("[data-level] h2").count() == 7, "there aren't seven levels, or one is lit before it is read")
-        for n in (1, 4, 7, 2, 5, 6, 3):
+        c = b.new_context(viewport={"width": 1280, "height": 800}, reduced_motion="reduce" if calm else "no-preference"); pg = c.new_page(); pg.goto(BASE + "/product"); pg.wait_for_timeout(900)
+        check(pg.evaluate(lit) == 0 and pg.locator(".names a").count() == 5 and pg.locator("[data-level] h2").count() == 5, "there aren't five levels, or one is lit before it is read")
+        tops = [pg.locator(f".names a[href='#level-{n}']").bounding_box()["y"] for n in range(1, 6)]; check(all(a - b > 30 for a, b in zip(tops, tops[1:])), f"the names don't stand one above another: {tops}")
+        for n in (1, 4, 2, 5, 3):
             name = pg.locator(f".names a[href='#level-{n}']")
             if n % 2: name.press("Enter")
-            else: at = name.bounding_box(); pg.mouse.click(at["x"] - 150, at["y"] + at["height"] / 2)
+            else: name.click()
             pg.wait_for_timeout(300 if calm else 1500)
-            check(pg.evaluate(lit) == str(n) and name.get_attribute("aria-current") == "true" and 0 <= pg.locator(f"#level-{n}").bounding_box()["y"] < 160, f"level {n} pressed{' with less movement' if calm else ''}: {pg.evaluate(lit) or 'nothing'} is lit")
-            if calm: check(pg.evaluate("[...document.querySelectorAll('.floor')].every((e) => getComputedStyle(e).transform === 'none')"), "a floor has moved for somebody who asked for less movement")
+            check(pg.evaluate(lit) == n and name.get_attribute("aria-current") == "true" and 0 <= pg.locator(f"#level-{n}").bounding_box()["y"] < 160, f"level {n} pressed{' with less movement' if calm else ''}: {pg.evaluate(lit) or 'nothing'} is lit")
         c.close()
     for path in ("/", "/product"):
         c = b.new_context(reduced_motion="reduce"); pg = c.new_page(); pg.goto(BASE + path); pg.wait_for_timeout(400)

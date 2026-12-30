@@ -1,12 +1,13 @@
 // The Eglur building on the website: the same drawing as in the app (hall.ts and orbits.ts are its own files), one dot and the
-// three halls of columns that stand behind it. Three ways of seeing it, by data-hall on a canvas:
+// three halls of columns that stand behind it. Four ways of seeing it, by data-hall on a canvas:
 //   door    whole, from in front, its walls rising once as the page opens, with small lights going along its lines to the dot;
 //   walk    the front page: one building, and the reader walks up to it, sees it go, sees it rise again behind them, and goes in;
+//   rounds  the Product page: the same three halls, and two more built about them. One for each level, rising as it is read about;
 //   within  from the floor inside, very large, behind the title of a page.
 // By hand: no library, nothing loaded from anywhere else. It holds still for anyone who has asked their computer for less motion
 // or pressed the button, when it is out of sight, and on a computer with no graphics chip.
-import { between, clamp, DAY, drawDot, drawHall, drawRiders, drawWalls, eye, fromTheDoor, fromWithin, mix, settle, smooth, standIn, type Point, type View } from "./hall";
-import { clock, MOST, SOME } from "./orbits";
+import { between, clamp, DAY, drawDot, drawHall, drawRiders, drawWalls, eye, fromTheDoor, fromWithin, mix, settle, smooth, standIn, type Point, type Rounds, type View } from "./hall";
+import { clock, HEIGHTS, MOST, RADII, SOME, THREADS } from "./orbits";
 
 const less = window.matchMedia("(prefers-reduced-motion: reduce)");
 const RISEN = 1.15;
@@ -101,7 +102,7 @@ function door(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
 interface Scene {
   view: View;
   /** How much of its height each hall has, the innermost first. */
-  tall: [number, number, number];
+  tall: number[];
   /** How strong the line along the top of the walls is, and all of it. */
   rims: number;
   shows: number;
@@ -110,7 +111,7 @@ interface Scene {
 }
 const blend = (a: Scene, b: Scene, k: number): Scene => ({
   view: between(a.view, b.view, k),
-  tall: a.tall.map((v, i) => mix(v, b.tall[i], k)) as Scene["tall"],
+  tall: a.tall.map((v, i) => mix(v, b.tall[i], k)),
   rims: mix(a.rims, b.rims, k),
   shows: mix(a.shows, b.shows, k),
   dot: mix(a.dot, b.dot, k),
@@ -124,11 +125,12 @@ const blend = (a: Scene, b: Scene, k: number): Scene => ({
  *
  * It starts as the building on the app's own front door, and moves as that one does (Toby, 26 Dec 2026: "the animated building should be
  * the same on the sign in page and the website. I prefer the sign in page"): the same place and size, as finely woven, rising as slowly,
- * swaying, and turning as far with the mouse. FRONT_DOOR is app/auth/building.tsx's own numbers: change them there and here together.
+ * swaying, and turning as far with the mouse. FRONT_DOOR is app/auth/building.tsx's own numbers, but for `wide`: it stands a little further to the right
+ * here, because the words beside it are larger (Toby, 30 Dec 2026: "bigger").
  */
 const FRONT_DOOR = {
   /** Its box on the page: beside the words, or under them. */
-  wide: (w: number, h: number) => ({ x: w * 0.385, y: h * 0.04, width: w * 0.61, height: h * 0.85 }),
+  wide: (w: number, h: number) => ({ x: w * 0.445, y: h * 0.04, width: w * 0.55, height: h * 0.85 }),
   slim: (w: number, h: number, under: number) => {
     const y = Math.max(h * 0.6 + 10, under + 12);
     return { x: 14, y, width: w - 28, height: Math.max(150, h - 12 - y) };
@@ -184,7 +186,7 @@ function walk(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
       const { cx, cy, scale } = standIn(slim ? FRONT_DOOR.slim(w, h, (first?.getBoundingClientRect().bottom ?? 0) - beats[0].getBoundingClientRect().top) : FRONT_DOOR.wide(w, h));
       return { view: fromTheDoor({ t, cx, cy, scale, top: 0, turn }), tall: [1, 1, 1], rims: 1, shows: 1, dot: 1 };
     }
-    if (i === 1) return { view: slim ? from(-0.3, 0.05, 0.0021, 0.5, 0.86) : from(-0.56, 0.06, 0.00222, 0.618, 0.85, 1000), tall: [1, 1, 1], rims: 1, shows: 1, dot: 1 };
+    if (i === 1) return { view: slim ? from(-0.3, 0.05, 0.0021, 0.5, 0.86) : from(-0.56, 0.06, 0.00222, 0.7, 0.85, 1000), tall: [1, 1, 1], rims: 1, shows: 1, dot: 1 };
     if (i === 2) return { view: slim ? from(-0.12, 0.1, 0.0021, 0.5, 0.74) : from(-0.16, 0.1, 0.00236, 0.675, 0.7), tall: [0, 0, 0], rims: 0.12, shows: 0.5, dot: 1 };
     if (i === 3) {
       // The outer hall first, then the next, then the one nearest to you.
@@ -194,7 +196,7 @@ function walk(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
       const size = Math.min(0.00138 * tall, Math.max(0.3, (h - 44 - top) / UNDER_WORDS));
       return { view: slim ? from(0.3, 0.13, size / tall, 0.5, Math.min(h - 22, Math.max(h * 0.885, top + size * UNDER_WORDS)) / h) : from(0.13, 0.12, 0.00182, 0.765, 0.83), tall: [up(2), up(1), up(0)], rims: mix(0.12, 1, up(0)), shows: mix(0.5, 1, clamp(q * 3)), dot: 1 };
     }
-    return { view: fromWithin({ x: w * (slim ? 0.84 : 0.7), y: Math.max(h, 520) * 0.62, scale: 1.46 * (Math.max(h, 520) / 1000), turn: turn / 2 }), tall: [1, 1, 1], rims: 0.62, shows: 0.62, dot: 1 };
+    return { view: fromWithin({ x: w * (slim ? 0.84 : 0.755), y: Math.max(h, 520) * 0.62, scale: 1.46 * (Math.max(h, 520) / 1000), turn: turn / 2 }), tall: [1, 1, 1], rims: 0.62, shows: 0.62, dot: 1 };
   };
   /** The last full stop of the story, which grows until it is the page. */
   const grow = (h: number, w: number): number => {
@@ -310,7 +312,78 @@ function within(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
   };
 }
 
-const kinds = { door, walk, within } as const;
+/** The building with two rounds more: the first three are its own. (Toby, 30 Dec 2026: "Use the Eglur building with additional rounds.") */
+const ROUNDS: Rounds = { radii: [...RADII, 375, 450], heights: [...HEIGHTS, 565, 680], threads: [...THREADS, 144, 168] };
+/** Where it is seen from, and how far it reaches from there, for each pixel to a unit. `names`: how far to the left its names begin. */
+const ROUND_FROM = { aim: [0, 220, 380], yaw: -0.62, pitch: 0.16, close: 1 / 1700 } as const;
+const ROUND_BOX = { left: 410, right: 566, up: 446, down: 366, names: 690 } as const;
+/** The Product page: a round for each level. The one being read about is lit, those before it stand about the dot, and the rest are still only lines on the floor. */
+function rounds(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
+  const many = ROUNDS.radii.length;
+  const names = [...(el.parentElement?.querySelectorAll<HTMLElement>("[data-name]") ?? [])];
+  const tall = Array.from({ length: many }, () => 0);
+  const shows = Array.from({ length: many }, () => 1);
+  let [began, drawn, wide] = [0, 0, ""];
+  el.addEventListener("reads", wake);
+  return {
+    el, ctx, inSight: true,
+    draw(ms) {
+      const s = size(el);
+      if (!s) return false;
+      began ||= ms;
+      const on = Number(el.dataset.on ?? -1);
+      const beside = getComputedStyle(names[0]).position === "absolute";
+      const { left, right, up, down } = ROUND_BOX;
+      const from = beside ? ROUND_BOX.names : left;
+      const scale = Math.min(s.w / (from + right), s.h / (up + down));
+      const view: View = { ...ROUND_FROM, scale, x: s.w - right * scale - (beside ? 0 : (s.w - (left + right) * scale) / 2), y: (s.h - (up + down) * scale) / 2 + up * scale };
+      const still = less.matches;
+      const k = still ? 1 : 1 - Math.exp(-Math.min(0.05, last ? (ms - last) / 1000 : 0.016) * 4.2);
+      let moves = false;
+      for (let n = 0; n < many; n++) {
+        // As the page opens they go up one after another, from the dot outwards.
+        const stands = on < 0 ? (still || ms - began > n * 190 ? 1 : 0) : n <= on ? 1 : 0;
+        const lit = on < 0 ? 0.92 : n === on ? 1.12 : n < on ? 0.42 : 0.5;
+        tall[n] += (stands - tall[n]) * k;
+        shows[n] += (lit - shows[n]) * k;
+        if (Math.abs(stands - tall[n]) > 0.002 || Math.abs(lit - shows[n]) > 0.004 || (on < 0 && !stands)) moves = true;
+      }
+      if (!moves && drawn && ms - drawn < 40 && mayMove() && wide === `${s.w} ${s.h}`) return true;
+      drawn = ms;
+      ctx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
+      ctx.clearRect(0, 0, s.w, s.h);
+      const place = eye(view);
+      const tops = ROUNDS.radii.map((r, n) => place(0, ROUNDS.heights[n], 2 * r));
+      drawWalls(ctx, { view, look: DAY, rise: 9, gap: hasChip() ? 7 : 11, tall, halls: shows, rounds: ROUNDS, moving: { t: clock.now(), many: SOME } });
+      const you = place(0, 0, 0);
+      drawDot(ctx, DAY, you[0], you[1], Math.max(5, 15 * you[2] * scale), 0, 0);
+      if (beside)
+        // From each name, a fine line to the top of its own round.
+        tops.forEach(([x, y], n) => {
+          const strong = tall[n] ** 3 * (n === on ? 1 : on < 0 ? 0.55 : 0.3);
+          if (strong < 0.02) return;
+          const begins = names[n].offsetLeft + names[n].offsetWidth + 10;
+          ctx.strokeStyle = `rgba(44,124,113,${(0.75 * strong).toFixed(3)})`;
+          ctx.fillStyle = `rgba(44,124,113,${strong.toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(begins, y);
+          ctx.lineTo(x, y);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(x, y, 2.4, 0, 7);
+          ctx.fill();
+        });
+      if (wide !== `${s.w} ${s.h}`) {
+        wide = `${s.w} ${s.h}`;
+        names.forEach((x, n) => (beside ? x.style.setProperty("top", `${tops[n][1].toFixed(1)}px`) : x.style.removeProperty("top")));
+      }
+      return moves || mayMove();
+    },
+  };
+}
+
+const kinds = { door, walk, rounds, within } as const;
 document.querySelectorAll<HTMLCanvasElement>("canvas[data-hall]").forEach((el) => {
   const ctx = el.getContext("2d");
   const kind = kinds[el.dataset.hall as keyof typeof kinds];

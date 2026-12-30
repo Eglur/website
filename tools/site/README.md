@@ -14,8 +14,8 @@ Where things are:
 
 - `words/home.py`, `product.py`, `trust.py`, `company.py` and `legal.py` hold the words. `product.py` also sets out the example beside each level. `words/answers.py` holds the nineteen answers on the Trust page. `words/form.html` and `contact.js` are the contact form.
 - `parts.py` has the top and foot of every page, a round stop, and the frame of a screen. `look/site.css` is the look. `look/site.js` is the menu, the fine lines that run from one thing to what it touches, the round stops, and the row of forms.
-- `building/` draws the building on the front page. `floors.py` draws the building of seven floors on the Product page.
-- The list on level 3 (`HELD` in `words/product.py`) is what Eglur really holds, with its day. Bring it up to date when that changes.
+- `building/` draws the building on the front page. On the Product page it has two rounds more, one for each of the five levels; `rounds.py` holds their names.
+- The list on level 1 (`HELD` in `words/product.py`) is what Eglur really holds, with its day. Bring it up to date when that changes.
 - `og.html` is the picture that shows when somebody shares a link, `img/og-2027-2.png`: open it at 1200 by 630 and take a picture of it.
 - `make.py --preview <folder>` makes a private copy as one page, to look at before anything is published.
 

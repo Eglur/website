@@ -5,10 +5,10 @@ import json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from parts import *
 from words import home, product, trust, company, legal
-V = "20261227b"
+V = "20261230b"
 PAGES = { # file: (address, title, description, words, how it closes)
- "index.html": ("/", "Eglur | The AI platform for political offices", "Eglur reads the official record, keeps what the office has said on each issue, and drafts the next question, speech, letter or briefing. Every fact links to where it was said.", home.HOME, "sea"),
- "product.html": ("/product", "Product | Eglur", "The seven levels of Eglur: language models, research, the official record, the office’s memory, rules and forms, the workspace, and security and checks.", product.PRODUCT, product.END),
+ "index.html": ("/", "Eglur | The AI platform for political offices", "The capacity of an institution for every public servant. Eglur is the AI platform for political offices. It follows the public record, keeps the office’s memory and starts the work.", home.HOME, "sea"),
+ "product.html": ("/product", "Product | Eglur", "How Eglur works, in five levels, from the official record outwards: the record, an issue step by step, the office’s memory, the next draft, and checks and security.", product.PRODUCT, product.END),
  "trust.html": ("/trust", "Trust | Eglur", "How Eglur keeps information safe, who handles it, and what we can’t answer yet.", trust.TRUST, None),
  "about.html": ("/about", "Company | Eglur", "Eglur Technologies Ltd builds the AI platform for political offices. Who we are, how we work, and our details.", company.ABOUT, None),
  "contact.html": ("/contact", "Book a demonstration | Eglur", "Name an issue the office is working on, and the demonstration will be on that. Thirty minutes, by video.", company.CONTACT, None),
@@ -17,7 +17,7 @@ PAGES = { # file: (address, title, description, words, how it closes)
  "404.html": (None, "Page not found | Eglur", "This page isn’t here.", legal.LOST, None),
  "daily/index.html": (None, "Eglur Daily has closed | Eglur", "Eglur Daily has closed.", legal.CLOSED, None)}
 LD = [{"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#site", "name": "Eglur", "alternateName": ["Eglur Technologies", "eglurtech.com"], "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-GB"},
-      {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": "Eglur", "legalName": "Eglur Technologies Ltd", "url": SITE + "/", "sameAs": ["https://www.linkedin.com/company/eglur-technologies"], "logo": SITE + "/img/logo.png", "email": "contact@eglurtech.com", "description": "Eglur is the AI platform for political offices. It reads the official record, keeps what the office has said on each issue, and drafts the next question, speech, letter or briefing. Every fact links to where it was said."}]
+      {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": "Eglur", "legalName": "Eglur Technologies Ltd", "url": SITE + "/", "sameAs": ["https://www.linkedin.com/company/eglur-technologies"], "logo": SITE + "/img/logo.png", "email": "contact@eglurtech.com", "description": "Eglur is the AI platform for political offices. It follows the public record, keeps the office’s memory and starts the work."}]
 def read(p): return open(os.path.join(HERE, p), encoding="utf-8").read()
 def bundle(entry):
     tool = os.environ.get("ESBUILD", "esbuild")
