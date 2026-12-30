@@ -1,10 +1,10 @@
-"""The Product page: the five levels of Eglur, from the official record up, and the building that shows them held beside the words (Toby,
+"""The Product page: the five levels of Eglur, from the official record outwards, and the building that shows them, a round for each, held beside the words (Toby,
 27 December 2026: "do something more like Legora's seven levels"; 30 December, of the new structure: "update the product and home page of the
 website based on this, but sharper, more precise"). Each level says the thing itself and shows it once. One made-up matter, rural buses, runs through the examples: a fact, a date or a sentence that one gives, the others give too.
 The list on level 1 is not an example: it is what Eglur holds, and has to be kept true."""
 import re
 from parts import *
-from floors import HIGH, N, NAMES, SMALL, TOWER, middle, stack
+from rounds import N, NAMES, plan
 
 # What was published, and what it said. All made up.
 STATEMENT, ANSWER, PLENARY, REPORT, TABLES = READ = ["Statement, 16 December", "Written answer, 9 December", "Plenary, 25 November", "Committee report, 4 November", "Budget tables, 21 October"]
@@ -69,11 +69,11 @@ LEVELS = [
  ("What the Member has said and asked, what they were told, and what the office has already written. The public record is the same for every office. An office’s own work is kept apart, and no other office can see it.", FILE),
  ("Each step calls for something to be written. Eglur starts the question, speech, letter, press statement or newsletter item from the same facts. Staff change it, and decide what is used.", MADE),
  ("Claude, made by Anthropic, writes. A second model checks each sentence against its source, and what has no source is left out or marked. The database is in London and encrypted. Every request to a model is logged.", CHECKED + LOGGED)]
-def name(k): return f'<li {s(f"--up:{HIGH - middle(k)}")}><a href="#level-{k + 1}"><b>{k + 1}</b>{NAMES[k]}</a></li>'
-def level(k, words, shown): return f'<section class="level" id="level-{k + 1}" data-level>{stack(k)}<h2 class="h2"><span class="nr">{k + 1}</span><span>{NAMES[k]}{STOP}</span></h2><p class="lead">{words}</p>{shown}</section>\n'
+def name(k): return f'<li data-name><a href="#level-{k + 1}"><b>{k + 1}</b>{NAMES[k]}</a></li>'
+def level(k, words, shown): return f'<section class="level" id="level-{k + 1}" data-level>{plan(k)}<h2 class="h2"><span class="nr">{k + 1}</span><span>{NAMES[k]}{STOP}</span></h2><p class="lead">{words}</p>{shown}</section>\n'
 NOW = [("Eglur is being tested, with public information only.", ""), ("Next come an office’s own documents, email and diary, once the security test is passed.", "off"), ("After that, councils, Scotland and Northern Ireland.", "off")]
-PRODUCT = f'''<div class="levels" data-levels><div class="w"><header class="told"><h1 class="h1">How Eglur works{STOP}</h1><p class="lead">At the bottom is the official record. Each level above it adds what a political office needs: where an issue has got to, what the office has done on it, what to write next, and a check on every sentence.</p><p class="sm">The examples are made up. The list on level&nbsp;1 is what Eglur holds.</p></header>
-<nav class="tower" aria-label="The five levels">{TOWER}<ol class="names">{"".join(name(k) for k in range(N))}</ol></nav>{SMALL}
+PRODUCT = f'''<div class="levels" data-levels><div class="w"><header class="told"><h1 class="h1">How Eglur works{STOP}</h1><p class="lead">At the centre is the official record. Each round built about it adds what a political office needs: where an issue has got to, what the office has done on it, what to write next, and a check on every sentence.</p><p class="sm">The examples are made up. The list on level&nbsp;1 is what Eglur holds.</p></header>
+<nav class="rounds" aria-label="The five levels"><canvas data-hall="rounds" aria-hidden="true"></canvas><ol class="names">{"".join(name(k) for k in range(N))}</ol></nav>
 <div class="each">''' + keep("".join(level(k, *x) for k, x in enumerate(LEVELS))) + '</div></div></div>\n' \
  + sec(f'<div class="stage-now" id="stage"><h2 class="h2">Where it is now{STOP}</h2><ul class="when">' + "".join(f'<li>{dot(k)}<p class="lead">{t}</p></li>' for t, k in NOW) + '</ul></div>')
 END = ("See it on an issue the office is working on", "Thirty minutes, by video.")

@@ -143,20 +143,21 @@ canvas,img,svg{display:block}
 .hdr[data-sea] nav a:hover{background:rgba(255,255,255,.4)}
 
 /* The front page: one building, and a sentence at a time. Without its script it is the same words, one under another. */
-.big{font:400 clamp(38px,4.75vw,76px)/1.06 var(--display);letter-spacing:-.012em;text-wrap:balance}
+.big{font:400 clamp(40px,5.5vw,92px)/1.04 var(--display);letter-spacing:-.012em;text-wrap:balance}
 .walk{position:relative;margin-top:-92px}
 .stage{position:sticky;z-index:0;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;background:linear-gradient(98deg,#fff 34%,var(--wash) 100%);overflow:hidden}
 .stage canvas{width:100%;height:100%}
 .stage::after{position:absolute;inset:0;background:linear-gradient(90deg,#fff 24%,rgba(255,255,255,.82) 38%,rgba(255,255,255,0) 58%);content:"";pointer-events:none;opacity:var(--haze,1)}
 .beat{position:relative;z-index:1;display:flex;align-items:center;min-height:118vh;min-height:118svh;pointer-events:none}
 .beat a,.beat button,.beat .page{pointer-events:auto}
-.beat .say,.beat>.w>.big,.beat .hold{width:min(100%,610px)}
+.beat .say,.beat>.w>.big,.beat .hold,.beat .for{width:min(100%,740px)}
 .beat .lead{margin-top:22px;max-width:450px}
 .two-say span{display:block;text-wrap:balance}
 .two-say span+span{margin-top:.32em}
 .two-say .stop{display:inline}
 .beat.first{min-height:100vh;min-height:100svh;padding-top:72px}
-.beat.first .h1{max-width:7.05em;font-size:clamp(50px,5.55vw,86px);line-height:1}
+.beat.first .h1{max-width:7.6em;font-size:clamp(52px,5.8vw,98px);line-height:1}
+.beat .for .lead{max-width:500px}
 .three{max-width:22.5em;margin-top:clamp(22px,2.2vw,32px);color:var(--slate);font-size:clamp(17px,1.4vw,20px);line-height:1.55;text-wrap:pretty}
 .walk[data-walks] .beat.long{align-items:flex-start;min-height:240vh;min-height:240svh}
 .walk[data-walks] .beat.long .w{position:sticky;top:0;display:flex;align-items:center;height:100vh;height:100svh}
@@ -173,7 +174,7 @@ canvas,img,svg{display:block}
 .lines li[data-on] p,.walk:not([data-walks]) .lines p{color:var(--slate)}
 .lines li[data-on]::before,.walk:not([data-walks]) .lines li::before{border:1px solid var(--dot-line);background:var(--mint)}
 .lines li:has(+li[data-on])::after,.walk:not([data-walks]) .lines li::after{background:var(--teal)}
-@media (min-width:900px){.beat .hold,.beat>.w>.big{width:min(100%,610px,46vw)}}
+@media (min-width:900px){.beat .hold{width:min(100%,610px,46vw)}.beat>.w>.big,.beat .for{width:min(100%,740px,50vw)}.beat.long .big{font-size:clamp(40px,4.75vw,76px)}}
 @media (min-width:900px) and (max-width:1199px){.lines,.three{max-width:35vw}}
 @media (min-width:900px) and (max-height:740px){.beat.long .big{font-size:min(4.75vw,7.4vh)}.lines{margin-top:18px}.lines li{padding-bottom:10px}.lines p{margin-top:0;font-size:16px;line-height:1.45}}
 .hold>.p{margin-top:clamp(18px,1.9vw,28px);padding-left:38px}
@@ -213,8 +214,8 @@ canvas,img,svg{display:block}
   .beat{align-items:flex-start;padding-top:19vh;padding-top:19svh}
   .beat.first{padding-top:104px}
   .beat.first .h1{font-size:clamp(39px,12.3vw,84px)}
-  .beat .say,.beat>.w>.big,.beat .hold{width:min(100%,600px)}
-  .beat.tale,.beat.end{align-items:center;padding-top:0}
+  .beat .say,.beat>.w>.big,.beat .hold,.beat .for{width:min(100%,600px)}
+  .beat.end{align-items:center;padding-top:0}
   .walk[data-walks] .beat.long{padding-top:0}
   .walk[data-walks] .beat.long .w{align-items:flex-start;padding-top:98px}
   .still{bottom:88px}
@@ -233,37 +234,20 @@ canvas,img,svg{display:block}
 @media (max-width:359px){.beat .two-say{font-size:31px}}
 @media (max-width:560px) and (max-height:700px){.beat.first{padding-top:92px}.beat.first .three{margin-top:14px;font-size:16px;line-height:23px}.beat.first .acts{margin-top:18px}.beat.long .big{font-size:30px}.lines p{font-size:15px;line-height:21px}.lines li{padding-bottom:9px}}
 
-/* The Product page: seven levels, and one building of seven floors held beside them. --u is one of the drawing's own units (floors.py).
-   The floor being read about is in full colour, with the dot on it, and those above it lift a little (site.js). */
-.levels{--u:1px;margin-top:-92px;padding-top:92px;background:linear-gradient(180deg,#fff,var(--mist) 420px,#fff 1000px)}
+/* The Product page: five levels, and the building held beside them, a round for each (building/site.ts, rounds). Each name stands level with
+   the top of its own round, and a fine line runs from one to the other. */
+.levels{margin-top:-92px;padding-top:92px;background:linear-gradient(180deg,#fff,var(--mist) 420px,#fff 1000px)}
 .told .h1{font-size:clamp(46px,5.6vw,84px)}
 .told .lead{margin-top:24px;max-width:540px}
 .told .sm{margin-top:20px}
-.tower{position:relative;width:calc(600*var(--u));height:calc(636*var(--u))}
-.drawn{width:100%;height:100%;overflow:visible}
-.floor,.you{transition:transform .55s cubic-bezier(.3,.8,.3,1)}
-.floor[data-up]{transform:translateY(-14px)}
-.slab{fill:var(--tint);stroke:var(--teal);stroke-opacity:.7;stroke-width:.8}
-.plate{fill:#fbfdfd;stroke:var(--teal);stroke-opacity:.55;stroke-width:.8}
-.lines{fill:none;stroke-width:.85}
-.near .lines{stroke-width:.95}
-.rim{fill:none;stroke:#166056;stroke-opacity:.7;stroke-width:1.15}
-.near .rim{stroke-opacity:.9;stroke-width:1.4}
-.to{stroke:var(--rule-2);stroke-width:1}
-.glass,.lines,.rim,.slab,.plate{transition:opacity .35s,fill .35s,stroke-opacity .35s}
-.tower[data-reads] .floor:not([data-on]) :is(.glass,.lines){opacity:.3}
-.tower[data-reads] .floor:not([data-on]) .rim{opacity:.42}
-.tower[data-reads] .floor:not([data-on]) .slab{fill:var(--soft);stroke-opacity:.32}
-.tower[data-reads] .floor:not([data-on]) .plate{fill:#fff;stroke-opacity:.26}
-.names li{position:absolute;bottom:calc(var(--up)*var(--u));left:calc(424*var(--u));transform:translateY(50%);transition:transform .55s cubic-bezier(.3,.8,.3,1);white-space:nowrap}
-.names li[data-up]{transform:translateY(calc(50% - 14*var(--u)))}
-.names a{position:relative;display:flex;gap:10px;align-items:baseline;padding:8px 10px 8px 0;font-size:16px;line-height:24px;color:var(--slate);text-decoration:none}
-.names a::before{position:absolute;top:0;right:100%;bottom:0;width:calc(420*var(--u));content:""}
-.names b{width:14px;color:var(--teal);font:400 20px/24px var(--display)}
+.rounds{position:relative}
+/* What the light throws on the floor fades before the edge. */
+.rounds canvas{width:calc(100% + 36px);height:100%;margin-right:-36px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.names a{position:relative;display:flex;gap:9px;align-items:baseline;padding:8px 0;font-size:16px;line-height:24px;color:var(--slate);text-decoration:none;transition:color .35s}
+.names b{width:13px;color:var(--teal);font:400 20px/24px var(--display)}
 .names a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px}
+.names [data-to-come] a{color:var(--small)}
 .names [aria-current]{color:var(--ink);font-weight:600}
-/* Somebody who has asked for less movement sees it stand still: the right floor lit, the dot on it, and nothing on its way. */
-@media (prefers-reduced-motion:reduce){.floor,.you,.names li,.glass,.lines,.rim,.slab,.plate{transition:none}.floor[data-up]{transform:none}.names li[data-up]{transform:translateY(50%)}}
 .level{scroll-margin-top:-30px;padding-block:clamp(44px,5.4vw,78px)}
 .level .h2{display:flex;gap:.42em;align-items:baseline;font-size:clamp(32px,3.2vw,46px)}
 .nr{color:var(--teal)}
@@ -285,35 +269,29 @@ canvas,img,svg{display:block}
 .then .tt{margin-top:4px}
 .then .sm{margin-top:8px}
 @media (max-width:560px){.five li{grid-template-columns:minmax(0,1fr)}.five :is(.sm,.ui){grid-column:1;grid-row:auto}.five .ui{margin-top:4px}}
-.stack,.once{display:none}
+.plan{display:none}
 @media (min-width:1100px){
-  .levels{--u:min(1px,calc((100svh - 124px)/636),calc((43vw - 178px)/424))}
-  .levels .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,48%);column-gap:clamp(24px,3vw,48px)}
+  .levels .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);column-gap:clamp(24px,3vw,48px)}
   .told{grid-area:1/2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:calc(100svh - 92px);padding-bottom:40px}
-  .tower{position:sticky;top:calc((100svh + 74px - 636*var(--u))/2);grid-area:1/1/3/2;align-self:start;margin-block:calc((100svh - 92px - 636*var(--u))/2)}
+  .rounds{--high:min(100svh - 130px,660px);position:sticky;top:calc((100svh + 74px - var(--high))/2);grid-area:1/1/3/2;align-self:start;height:var(--high);margin-block:calc((100svh - 92px - var(--high))/2)}
+  .names li{position:absolute;left:0;transform:translateY(-50%);white-space:nowrap}
   .each{grid-area:2/2}
 }
 @media (max-width:1099px){
-  .levels{--u:.8px}
   .told{padding-top:clamp(40px,7vw,72px)}
-  .tower{margin-top:28px}
+  .rounds{margin-top:20px}
+  .rounds canvas{width:100%;margin-right:0;height:auto;aspect-ratio:922/760;max-height:560px}
+  .names{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 20px;margin-top:14px}
   .each{margin-top:clamp(20px,4vw,40px)}
   .level .app{max-width:none}
-  .once{display:block;position:absolute;width:0;height:0}
-  .stack{display:block;width:62px;height:auto;margin-bottom:16px;overflow:visible}
-  .stack use{fill:#fff;stroke:var(--field);stroke-width:5;stroke-linejoin:round}
-  .stack .on{fill:var(--mint);stroke:var(--dot-line)}
+  .plan{display:block;width:60px;height:auto;margin:0 0 14px -4px;overflow:visible}
+  .plan circle{fill:none;stroke:var(--teal);stroke-opacity:.45;stroke-width:1.5}
+  .plan .on{fill:var(--tint);stroke-opacity:1;stroke-width:2.6}
+  .plan .you{fill:var(--mint);stroke:var(--dot-line);stroke-opacity:1;stroke-width:1.5}
 }
 @media (max-width:620px){
-  .levels{--u:max(.36px,calc((100vw - 204px)/392));margin-top:-76px;padding-top:76px}
-  .tower{width:100%}
-  .drawn{width:calc(600*var(--u))}
-  .to{display:none}
-  .names li{left:calc(392*var(--u) + 9px)}
-  .names a{gap:5px;padding:7px 0;font-size:15px;letter-spacing:-.01em}
-  .names b{width:12px;font-size:17px}
+  .levels{margin-top:-76px;padding-top:76px}
   .level{padding-block:36px}
-  @media (max-width:359px){.names a{font-size:14px}}
 }
 
 /* A screen: the app as it looks, with real words in it */

@@ -203,9 +203,11 @@
     ctx.lineCap = "butt";
     for (const r of all.sort((x, y) => y.depth - x.depth)) r.draw(ctx);
   }
+  var THREE = { radii: RADII, heights: HEIGHTS, threads: THREADS };
   var BESIDE2 = 14;
   function drawWalls(ctx, s) {
     const { rise, look, view } = s;
+    const { radii, heights, threads } = s.rounds ?? THREE;
     const q = s.above ?? 0;
     const place = eye(view);
     const here = (p) => view.close <= 0 || 1 / view.close + p[3] > BESIDE2;
@@ -217,9 +219,9 @@
     ctx.lineCap = "butt";
     const stand = (k, th) => {
       const back = (1 - Math.cos(th)) / 2;
-      const [X, Z] = [RADII[k] * Math.sin(th), RADII[k] - RADII[k] * Math.cos(th)];
+      const [X, Z] = [radii[k] * Math.sin(th), radii[k] - radii[k] * Math.cos(th)];
       const up = risen(rise, k, th);
-      const high = HEIGHTS[k] * low * back ** 1.06 * up * (s.tall?.[k] ?? 1);
+      const high = heights[k] * low * back ** 1.06 * up * (s.tall?.[k] ?? 1);
       return { th, up, high, X, Z, foot: place(X, 0, Z), head: place(X, high, Z) };
     };
     const litAt = (th) => Math.max(0, -0.78 * Math.sin(th) - 0.62 * Math.cos(th));
@@ -231,11 +233,11 @@
       ctx.lineWidth = width;
       ctx.stroke();
     };
-    const halls = [2, 1, 0].map((k) => ({ k, n: THREADS[k], spots: Array.from({ length: THREADS[k] + 1 }, (_, j) => stand(k, TAU * j / THREADS[k])) }));
+    const halls = radii.map((_, i) => radii.length - 1 - i).map((k) => ({ k, n: threads[k], spots: Array.from({ length: threads[k] + 1 }, (_, j) => stand(k, TAU * j / threads[k])) }));
     for (const { k, n, spots } of halls) {
       const drawn = settle(rise * 2.3 - k * 0.42 + 0.15);
       if (drawn <= 0) continue;
-      const a = [0.78, 0.56, 0.36][k];
+      const a = [0.78, 0.56, 0.36][k] ?? 0.3;
       ctx.beginPath();
       let pen = false;
       for (let j = 0; j <= n * drawn; j++) {
@@ -244,7 +246,7 @@
         pen = here(foot);
       }
       if (drawn > 0.999 && flat > 0.5) ctx.closePath();
-      ctx.strokeStyle = ink(look.ring, MINT, flat, mix2(0.45, look.under ? [1, 0.8, 0.62][k] : a, flat) * (s.halls?.[k] ?? 1));
+      ctx.strokeStyle = ink(look.ring, MINT, flat, mix2(0.45, look.under ? [1, 0.8, 0.62][k] ?? 0.55 : a, flat) * (s.halls?.[k] ?? 1));
       ctx.lineWidth = mix2(1, Math.max(1.4, (1.2 + 2 * a) * view.scale), flat);
       ctx.stroke();
     }
@@ -553,7 +555,7 @@
   });
   var FRONT_DOOR = {
     /** Its box on the page: beside the words, or under them. */
-    wide: (w, h) => ({ x: w * 0.385, y: h * 0.04, width: w * 0.61, height: h * 0.85 }),
+    wide: (w, h) => ({ x: w * 0.445, y: h * 0.04, width: w * 0.55, height: h * 0.85 }),
     slim: (w, h, under) => {
       const y = Math.max(h * 0.6 + 10, under + 12);
       return { x: 14, y, width: w - 28, height: Math.max(150, h - 12 - y) };
@@ -602,7 +604,7 @@
         const { cx, cy, scale } = standIn(slim ? FRONT_DOOR.slim(w, h, (first?.getBoundingClientRect().bottom ?? 0) - beats[0].getBoundingClientRect().top) : FRONT_DOOR.wide(w, h));
         return { view: fromTheDoor({ t, cx, cy, scale, top: 0, turn }), tall: [1, 1, 1], rims: 1, shows: 1, dot: 1 };
       }
-      if (i === 1) return { view: slim ? from(-0.3, 0.05, 21e-4, 0.5, 0.86) : from(-0.56, 0.06, 222e-5, 0.618, 0.85, 1e3), tall: [1, 1, 1], rims: 1, shows: 1, dot: 1 };
+      if (i === 1) return { view: slim ? from(-0.3, 0.05, 21e-4, 0.5, 0.86) : from(-0.56, 0.06, 222e-5, 0.7, 0.85, 1e3), tall: [1, 1, 1], rims: 1, shows: 1, dot: 1 };
       if (i === 2) return { view: slim ? from(-0.12, 0.1, 21e-4, 0.5, 0.74) : from(-0.16, 0.1, 236e-5, 0.675, 0.7), tall: [0, 0, 0], rims: 0.12, shows: 0.5, dot: 1 };
       if (i === 3) {
         const up = (n) => settle((q * 3.5 - n) / 1.15);
@@ -610,7 +612,7 @@
         const size2 = Math.min(138e-5 * tall, Math.max(0.3, (h - 44 - top2) / UNDER_WORDS));
         return { view: slim ? from(0.3, 0.13, size2 / tall, 0.5, Math.min(h - 22, Math.max(h * 0.885, top2 + size2 * UNDER_WORDS)) / h) : from(0.13, 0.12, 182e-5, 0.765, 0.83), tall: [up(2), up(1), up(0)], rims: mix2(0.12, 1, up(0)), shows: mix2(0.5, 1, clamp(q * 3)), dot: 1 };
       }
-      return { view: fromWithin({ x: w * (slim ? 0.84 : 0.7), y: Math.max(h, 520) * 0.62, scale: 1.46 * (Math.max(h, 520) / 1e3), turn: turn / 2 }), tall: [1, 1, 1], rims: 0.62, shows: 0.62, dot: 1 };
+      return { view: fromWithin({ x: w * (slim ? 0.84 : 0.755), y: Math.max(h, 520) * 0.62, scale: 1.46 * (Math.max(h, 520) / 1e3), turn: turn / 2 }), tall: [1, 1, 1], rims: 0.62, shows: 0.62, dot: 1 };
     };
     const grow = (h, w) => {
       if (!bloom || !stop) return 1;
@@ -718,7 +720,74 @@
       }
     };
   }
-  var kinds = { door, walk, within };
+  var ROUNDS = { radii: [...RADII, 375, 450], heights: [...HEIGHTS, 565, 680], threads: [...THREADS, 144, 168] };
+  var ROUND_FROM = { aim: [0, 220, 380], yaw: -0.62, pitch: 0.16, close: 1 / 1700 };
+  var ROUND_BOX = { left: 410, right: 566, up: 446, down: 366, names: 690 };
+  function rounds(el, ctx) {
+    const many = ROUNDS.radii.length;
+    const names = [...el.parentElement?.querySelectorAll("[data-name]") ?? []];
+    const tall = Array.from({ length: many }, () => 0);
+    const shows2 = Array.from({ length: many }, () => 1);
+    let [began, drawn, wide] = [0, 0, ""];
+    el.addEventListener("reads", wake);
+    return {
+      el,
+      ctx,
+      inSight: true,
+      draw(ms) {
+        const s = size(el);
+        if (!s) return false;
+        began || (began = ms);
+        const on = Number(el.dataset.on ?? -1);
+        const beside = getComputedStyle(names[0]).position === "absolute";
+        const { left, right, up, down } = ROUND_BOX;
+        const from = beside ? ROUND_BOX.names : left;
+        const scale = Math.min(s.w / (from + right), s.h / (up + down));
+        const view = { ...ROUND_FROM, scale, x: s.w - right * scale - (beside ? 0 : (s.w - (left + right) * scale) / 2), y: (s.h - (up + down) * scale) / 2 + up * scale };
+        const still = less.matches;
+        const k = still ? 1 : 1 - Math.exp(-Math.min(0.05, last ? (ms - last) / 1e3 : 0.016) * 4.2);
+        let moves = false;
+        for (let n = 0; n < many; n++) {
+          const stands = on < 0 ? still || ms - began > n * 190 ? 1 : 0 : n <= on ? 1 : 0;
+          const lit = on < 0 ? 0.92 : n === on ? 1.12 : n < on ? 0.42 : 0.5;
+          tall[n] += (stands - tall[n]) * k;
+          shows2[n] += (lit - shows2[n]) * k;
+          if (Math.abs(stands - tall[n]) > 2e-3 || Math.abs(lit - shows2[n]) > 4e-3 || on < 0 && !stands) moves = true;
+        }
+        if (!moves && drawn && ms - drawn < 40 && mayMove() && wide === `${s.w} ${s.h}`) return true;
+        drawn = ms;
+        ctx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
+        ctx.clearRect(0, 0, s.w, s.h);
+        const place = eye(view);
+        const tops = ROUNDS.radii.map((r, n) => place(0, ROUNDS.heights[n], 2 * r));
+        drawWalls(ctx, { view, look: DAY, rise: 9, gap: hasChip() ? 7 : 11, tall, halls: shows2, rounds: ROUNDS, moving: { t: clock.now(), many: SOME } });
+        const you = place(0, 0, 0);
+        drawDot(ctx, DAY, you[0], you[1], Math.max(5, 15 * you[2] * scale), 0, 0);
+        if (beside)
+          tops.forEach(([x, y], n) => {
+            const strong = tall[n] ** 3 * (n === on ? 1 : on < 0 ? 0.55 : 0.3);
+            if (strong < 0.02) return;
+            const begins = names[n].offsetLeft + names[n].offsetWidth + 10;
+            ctx.strokeStyle = `rgba(44,124,113,${(0.75 * strong).toFixed(3)})`;
+            ctx.fillStyle = `rgba(44,124,113,${strong.toFixed(3)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(begins, y);
+            ctx.lineTo(x, y);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(x, y, 2.4, 0, 7);
+            ctx.fill();
+          });
+        if (wide !== `${s.w} ${s.h}`) {
+          wide = `${s.w} ${s.h}`;
+          names.forEach((x, n) => beside ? x.style.setProperty("top", `${tops[n][1].toFixed(1)}px`) : x.style.removeProperty("top"));
+        }
+        return moves || mayMove();
+      }
+    };
+  }
+  var kinds = { door, walk, rounds, within };
   document.querySelectorAll("canvas[data-hall]").forEach((el) => {
     const ctx = el.getContext("2d");
     const kind = kinds[el.dataset.hall];

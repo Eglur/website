@@ -174,12 +174,22 @@ export interface Walls {
   /** How strong the line along the top of the walls is, where words are read over it. */
   rims?: number;
   /** On the website: how much of each hall shows, the innermost first, so that one can be lit by itself (site.ts). */
-  halls?: readonly [number, number, number];
+  halls?: readonly number[];
   /** On the website: how much of its height each hall has, the innermost first (site.ts, gap). */
-  tall?: readonly [number, number, number];
+  tall?: readonly number[];
+  /** On the website's Product page: further rounds, built about the three (site.ts, ROUNDS). */
+  rounds?: Rounds;
   /** The lights that ride its rings (orbits.ts): the time, and how many. Drawn among the walls, so what stands in front of one is in front of it. */
   moving?: { t: number; many: number };
 }
+
+/** How wide and how high each round is, and the threads it always has, the innermost first. */
+export interface Rounds {
+  radii: readonly number[];
+  heights: readonly number[];
+  threads: readonly number[];
+}
+const THREE: Rounds = { radii: RADII, heights: HEIGHTS, threads: THREADS };
 
 /** Closer than this, a wall is beside us, not in front. */
 const BESIDE = 14;
@@ -191,6 +201,7 @@ const BESIDE = 14;
  */
 export function drawWalls(ctx: CanvasRenderingContext2D, s: Walls): void {
   const { rise, look, view } = s;
+  const { radii, heights, threads } = s.rounds ?? THREE;
   const q = s.above ?? 0;
   const place = eye(view);
   const here = (p: Point) => view.close <= 0 || 1 / view.close + p[3] > BESIDE;
@@ -212,9 +223,9 @@ export function drawWalls(ctx: CanvasRenderingContext2D, s: Walls): void {
   }
   const stand = (k: number, th: number): Spot => {
     const back = (1 - Math.cos(th)) / 2;
-    const [X, Z] = [RADII[k] * Math.sin(th), RADII[k] - RADII[k] * Math.cos(th)];
+    const [X, Z] = [radii[k] * Math.sin(th), radii[k] - radii[k] * Math.cos(th)];
     const up = risen(rise, k, th);
-    const high = HEIGHTS[k] * low * back ** 1.06 * up * (s.tall?.[k] ?? 1);
+    const high = heights[k] * low * back ** 1.06 * up * (s.tall?.[k] ?? 1);
     return { th, up, high, X, Z, foot: place(X, 0, Z), head: place(X, high, Z) };
   };
   const litAt = (th: number) => Math.max(0, -0.78 * Math.sin(th) - 0.62 * Math.cos(th));
@@ -227,11 +238,11 @@ export function drawWalls(ctx: CanvasRenderingContext2D, s: Walls): void {
     ctx.stroke();
   };
 
-  const halls = [2, 1, 0].map((k) => ({ k, n: THREADS[k], spots: Array.from({ length: THREADS[k] + 1 }, (_, j) => stand(k, (TAU * j) / THREADS[k])) }));
+  const halls = radii.map((_, i) => radii.length - 1 - i).map((k) => ({ k, n: threads[k], spots: Array.from({ length: threads[k] + 1 }, (_, j) => stand(k, (TAU * j) / threads[k])) }));
   for (const { k, n, spots } of halls) {
     const drawn = settle(rise * 2.3 - k * 0.42 + 0.15);
     if (drawn <= 0) continue;
-    const a = [0.78, 0.56, 0.36][k];
+    const a = [0.78, 0.56, 0.36][k] ?? 0.3;
     ctx.beginPath();
     let pen = false;
     for (let j = 0; j <= n * drawn; j++) {
@@ -240,7 +251,7 @@ export function drawWalls(ctx: CanvasRenderingContext2D, s: Walls): void {
       pen = here(foot);
     }
     if (drawn > 0.999 && flat > 0.5) ctx.closePath();
-    ctx.strokeStyle = ink(look.ring, MINT, flat, mix(0.45, look.under ? [1, 0.8, 0.62][k] : a, flat) * (s.halls?.[k] ?? 1));
+    ctx.strokeStyle = ink(look.ring, MINT, flat, mix(0.45, look.under ? ([1, 0.8, 0.62][k] ?? 0.55) : a, flat) * (s.halls?.[k] ?? 1));
     ctx.lineWidth = mix(1, Math.max(1.4, (1.2 + 2 * a) * view.scale), flat);
     ctx.stroke();
   }
