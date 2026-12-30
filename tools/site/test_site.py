@@ -36,12 +36,12 @@ with sync_playwright() as p:
         if stop.get_attribute("aria-expanded") == "false": stop.press("Enter")
         check(stop.evaluate("(e) => e.getAttribute('aria-expanded') === 'true' && (e.closest('[data-reads]')?.querySelector('[data-on]')?.dataset.is || e.closest('[data-paper]').querySelector('[role=status]').textContent).startsWith(e.dataset.from)"), "a round stop doesn't say where its sentence comes from")
     pg.close()
-    # The seven levels: each floor is pressed, by the keyboard or on the drawing itself, and goes to its own, which is lit. For somebody who asked for less movement nothing is moved but the dot.
+    # The five levels: each floor is pressed, by the keyboard or on the drawing itself, and goes to its own, which is lit. For somebody who asked for less movement nothing is moved but the dot.
     lit = "() => [...document.querySelectorAll('.floor')].flatMap((e, n) => e.hasAttribute('data-on') ? [n + 1] : []).join()"
     for calm in (False, True):
         c = b.new_context(viewport={"width": 1280, "height": 800}, reduced_motion="reduce" if calm else "no-preference"); pg = c.new_page(); pg.goto(BASE + "/product"); pg.wait_for_timeout(500)
-        check(pg.evaluate(lit) == "" and pg.locator(".names a").count() == 7 and pg.locator("[data-level] h2").count() == 7, "there aren't seven levels, or one is lit before it is read")
-        for n in (1, 4, 7, 2, 5, 6, 3):
+        check(pg.evaluate(lit) == "" and pg.locator(".names a").count() == 5 and pg.locator("[data-level] h2").count() == 5, "there aren't five levels, or one is lit before it is read")
+        for n in (1, 4, 2, 5, 3):
             name = pg.locator(f".names a[href='#level-{n}']")
             if n % 2: name.press("Enter")
             else: at = name.bounding_box(); pg.mouse.click(at["x"] - 150, at["y"] + at["height"] / 2)

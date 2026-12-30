@@ -1,13 +1,14 @@
-"""The seven levels, drawn as one building of seven floors, in the hand of the front page's (building/hall.ts). Six are round halls with level
-walls, a small gap between one and the next; the seventh has the building's own sloping roof line. Each is a pale floor with a wall of fine
+"""The five levels, drawn as one building of five floors, in the hand of the front page's (building/hall.ts). Four are round halls with level
+walls, a small gap between one and the next; the fifth has the building's own sloping roof line. Each is a pale floor with a wall of fine
 upright lines round it: the far side seen through the near one, and a little lighter. Worked out here once, and drawn as SVG."""
 import math
 
-NAMES = ["Language models", "Research", "The official record", "The office’s memory", "Rules and forms", "The workspace", "Security and checks"]
+NAMES = ["The official record", "Step by step", "The office’s memory", "The next draft", "Checks and security"]
+N = len(NAMES)
 WIDE, HIGH = 600, 636        # the drawing's own measure
 X, Y = 196, 590              # the middle of the lowest floor
-ACROSS = [146, 145, 144, 184, 142, 141, 140]  # half as wide as each floor's wall is; the fourth, the office's memory, is the widest
-STOREY, WALL, SLAB, LEDGE, ROOF = 72, 62, 5, 7, (24, 98)  # what is left between WALL and STOREY is the gap; ROOF is how high the top floor's wall stands at the front, and at the back
+ACROSS = [146, 145, 184, 142, 140]  # half as wide as each floor's wall is; the third, the office's memory, is the widest
+STOREY, WALL, SLAB, LEDGE, ROOF = 101, 90, 5, 7, (36, 130)  # what is left between WALL and STOREY is the gap; ROOF is how high the top floor's wall stands at the front, and at the back
 DOWN = math.sin(.19)         # how far one looks down on it
 FACES = .3                   # where the dot stands on each floor: a little to the left of the front
 NAMES_AT = 424               # where the names begin
@@ -15,7 +16,7 @@ NAMES_AT = 424               # where the names begin
 def at(k, a, up=0):
     """A place on a floor's wall: how far round from where the dot stands, and how high."""
     return X + ACROSS[k] * math.sin(a - FACES), Y - k * STOREY + ACROSS[k] * math.cos(a - FACES) * DOWN - up
-def high(k, a): return WALL if k < 6 else ROOF[0] + (ROOF[1] - ROOF[0]) * ((1 - math.cos(a)) / 2) ** 1.06
+def high(k, a): return WALL if k < N - 1 else ROOF[0] + (ROOF[1] - ROOF[0]) * ((1 - math.cos(a)) / 2) ** 1.06
 def n(v): t = f"{v:.1f}".removesuffix(".0"); return "0" if t in ("-0", "0") else t
 def move(p): return f"M{n(p[0])} {n(p[1])}"
 def bend(points):
@@ -44,23 +45,23 @@ def ground(k, thick=SLAB):
     r = ACROSS[k] + LEDGE; y, low = Y - k * STOREY, r * DOWN
     return f'<path class="slab" d="M{X - r} {n(y)}v{thick}a{r} {n(low)} 0 0 0 {2 * r} 0v-{thick}z"/><ellipse class="plate" cx="{X}" cy="{n(y)}" rx="{r}" ry="{n(low)}"/>'
 def wall(k, name, part, sweep, step=3.75):
-    r = ACROSS[k]; a, b = at(k, part[0]), at(k, part[1]); level = k < 6
+    r = ACROSS[k]; a, b = at(k, part[0]), at(k, part[1]); level = k < N - 1
     ends = (at(k, part[0], high(k, part[0])), at(k, part[1], high(k, part[1])))
     arc = lambda p, way: f"A{r} {n(r * DOWN)} 0 0 {way} {n(p[0])} {n(p[1])}"
     head = roof(k, part, 9)
     rim = move(ends[0]) + (arc(ends[1], sweep) if level else bend(head)); back_ = arc(ends[0], 1 - sweep) if level else bend(head[::-1])
     lines = "".join(f"{move(at(k, t))}v{n(-high(k, t))}" for t in span(*part, round(180 / step))[1:-1] if high(k, t) > 1.5)
     return f'<path class="glass" fill="url(#{name})" d="{move(a)}{arc(b, sweep)}L{move(ends[1])[1:]}{back_}z"/><path class="lines" stroke="url(#{name}-line)" d="{lines}"/><path class="rim" d="{rim}"/>'
-def middle(k): return Y - k * STOREY - 24  # where a floor's name stands
+def middle(k): return Y - k * STOREY - 38  # where a floor's name stands
 def stands(k): x, y = at(k, 0); return x - LEDGE * .5 * math.sin(FACES), y + LEDGE * .5 * DOWN - 7  # where the dot does
-FLOORS = "".join(f'<g class="floor">{ground(k)}<g class="far">{wall(k, "far", FAR, 1)}</g><g class="near">{wall(k, "near", NEAR, 0)}</g><path class="to" d="M{X + ACROSS[k] + LEDGE + 9} {middle(k)}H{NAMES_AT - 12}"/></g>' for k in range(7))
-PLACES = " ".join(f"{n(stands(k)[0] - stands(0)[0])},{n(stands(k)[1] - stands(0)[1])}" for k in range(7))  # how far the dot goes, to each floor
+FLOORS = "".join(f'<g class="floor">{ground(k)}<g class="far">{wall(k, "far", FAR, 1)}</g><g class="near">{wall(k, "near", NEAR, 0)}</g><path class="to" d="M{X + ACROSS[k] + LEDGE + 9} {middle(k)}H{NAMES_AT - 12}"/></g>' for k in range(N))
+PLACES = " ".join(f"{n(stands(k)[0] - stands(0)[0])},{n(stands(k)[1] - stands(0)[1])}" for k in range(N))  # how far the dot goes, to each floor
 TOWER = f'<svg class="drawn" viewBox="0 0 {WIDE} {HIGH}" aria-hidden="true">{DEFS}{FLOORS}<g class="you" data-stands="{PLACES}"><ellipse cx="{n(stands(0)[0] + 7)}" cy="{n(stands(0)[1] + 11)}" rx="21" ry="5" fill="url(#under)"/><circle cx="{n(stands(0)[0])}" cy="{n(stands(0)[1])}" r="12" fill="url(#ball)"/></g></svg>'
 
-# The same seven floors, very small, for beside a level's name on a phone. Each is drawn once, and used by all seven.
+# The same five floors, very small, for beside a level's name on a phone. Each is drawn once, and used by all five.
 def small(k):
     a, b = at(k, NEAR[0], high(k, NEAR[0])), at(k, NEAR[1], high(k, NEAR[1])); r = ACROSS[k]; low = n(r * DOWN); head = roof(k, FAR, 6)
-    top = f"A{r} {low} 0 0 1 {n(b[0])} {n(b[1])}" if k < 6 else bend(head)
+    top = f"A{r} {low} 0 0 1 {n(b[0])} {n(b[1])}" if k < N - 1 else bend(head)
     return f'<path id="s{k + 1}" d="{move(at(k, NEAR[0]))}L{move(a)[1:]}{top}L{move(at(k, NEAR[1]))[1:]}A{r} {low} 0 0 1 {n(at(k, NEAR[0])[0])} {n(at(k, NEAR[0])[1])}z"/>'
-SMALL = '<svg class="once" aria-hidden="true"><defs>' + "".join(small(k) for k in range(7)) + '</defs></svg>'
-def stack(on): return f'<svg class="stack" viewBox="6 20 380 606" aria-hidden="true">' + "".join(f'<use href="#s{k + 1}"{" class=" + chr(34) + "on" + chr(34) if k == on else ""}/>' for k in range(7)) + '</svg>'
+SMALL = '<svg class="once" aria-hidden="true"><defs>' + "".join(small(k) for k in range(N)) + '</defs></svg>'
+def stack(on): return f'<svg class="stack" viewBox="6 20 380 606" aria-hidden="true">' + "".join(f'<use href="#s{k + 1}"{" class=" + chr(34) + "on" + chr(34) if k == on else ""}/>' for k in range(N)) + '</svg>'

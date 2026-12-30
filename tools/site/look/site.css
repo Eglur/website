@@ -269,6 +269,22 @@ canvas,img,svg{display:block}
 .nr{color:var(--teal)}
 .level .lead{margin-top:16px;max-width:600px;text-wrap:balance}
 .level .app{max-width:760px;margin-top:clamp(26px,2.8vw,38px)}
+/* One issue, and the step it has reached */
+.followed{padding:clamp(22px,2.4vw,34px)}
+.five{margin-top:22px}
+.five li{position:relative;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:0 18px;padding:0 0 20px 34px}
+.five li::before{position:absolute;top:6px;left:0;width:13px;height:13px;border:1px solid var(--dot-line);border-radius:50%;background:var(--mint);content:""}
+.five li:not(:last-child)::after{position:absolute;top:21px;bottom:-5px;left:6px;width:1.5px;background:var(--mint);content:""}
+.five li:nth-last-child(2)::after{background:none;border-left:1.5px dashed var(--field)}
+.five .to-come::before{border:1.5px dashed var(--field);background:#fff}
+.five .nm{margin:0;font-weight:600}
+.five .sm{grid-column:1;grid-row:2}
+.five .ui{grid-column:2;grid-row:1/3}
+.five li:last-child{padding-bottom:4px}
+.then{margin:22px calc(-1*clamp(22px,2.4vw,34px)) calc(-1*clamp(22px,2.4vw,34px));padding:22px clamp(22px,2.4vw,34px) 26px;background:var(--wash)}
+.then .tt{margin-top:4px}
+.then .sm{margin-top:8px}
+@media (max-width:560px){.five li{grid-template-columns:minmax(0,1fr)}.five :is(.sm,.ui){grid-column:1;grid-row:auto}.five .ui{margin-top:4px}}
 .stack,.once{display:none}
 @media (min-width:1100px){
   .levels{--u:min(1px,calc((100svh - 124px)/636),calc((43vw - 178px)/424))}

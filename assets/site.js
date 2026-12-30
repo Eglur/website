@@ -13,7 +13,7 @@
 
   const root = document.documentElement, calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || 'stopped' in root.dataset;
 
-  // The seven levels: the floor being read about is lit, the dot is on it, and the floors above it lift a little
+  // The five levels: the floor being read about is lit, the dot is on it, and the floors above it lift a little
   $$('[data-levels]').forEach((page) => {
     const tower = $('.tower', page), floors = $$('.floor', tower), names = $$('.names li', tower), levels = $$('[data-level]', page), you = $('.you', tower), stands = you.dataset.stands.split(' ').map((p) => p.split(',')); let was = -1, due = 0;
     const read = () => {
