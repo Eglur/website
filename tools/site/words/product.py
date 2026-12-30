@@ -22,7 +22,7 @@ CHECKED = screen(None, "Two drafted sentences, and what the second model found f
 STEPS = [("Raised", "25 November", "The Member asked whether any route would close.", ""), ("Reply", "25 November", f"The Minister said: {SCHOOL}", PLENARY), ("Published", "16 December", f"The grant falls {WAS} in April.", STATEMENT), ("Promised", "16 December", NAMED, STATEMENT), ("Result", "Awaited", "Which routes run after April.", None)]
 FOLLOWED = screen("Memory", "One issue, and the step it has reached", f'''<div class="followed"><h3 class="tt">Rural buses{STOP}</h3>
 <ol class="five">{"".join(f'<li{"" if src is not None else " class=" + chr(34) + "to-come" + chr(34)}><h4 class="nm">{n}</h4><p class="sm">{d}</p><p class="ui">{x}</p></li>' for n, d, x, src in STEPS)}</ol>
-<div class="then"><p class="lab">Next step</p><p class="tt">Ask which evening services will run after April{STOP}</p><p class="sm">The statement of 16 December does not mention them.</p></div></div>''')
+<div class="then"><p class="lab">Still open</p><p class="tt">Which evening services will run after April{STOP}</p><p class="sm">The statement of 16 December does not mention them.</p></div></div>''')
 
 # 1. What is held. True on 27 December 2026.
 HELD = [("Senedd", [("Debates and committees", "May 2021"), ("Written questions and answers", "May 2021")]), ("House of Commons", [("Debates", "July 2024"), ("Written questions and answers", "November 2026")]), ("House of Lords", [("Business about Wales", "October 2026")]),
@@ -65,14 +65,14 @@ LOGGED = screen(None, "The log of one request", f'''<div class="log"><h3 class="
 
 LEVELS = [
  ("Senedd debates and committees since May 2021. House of Commons debates since July 2024. Written questions, Ministers’ statements and decisions. New items are added through the day, and the total is checked against each publisher’s own list.", RECORD),
- ("Something is published. The Member raises it. A Minister replies. Something is promised. Something changes. Eglur keeps each issue at the step it has reached, with the day and the words behind it, and says what could come next.", FOLLOWED),
+ ("Something is published. The Member raises it. A Minister replies. Something is promised. Something changes. Eglur keeps the whole story of an issue in order, with the day and the words behind each step, and shows what is still open.", FOLLOWED),
  ("What the Member has said and asked, what they were told, and what the office has already written. The public record is the same for every office. An office’s own work is kept apart, and no other office can see it.", FILE),
- ("Each step calls for something to be written. Eglur starts the question, speech, letter, press statement or newsletter item from the same facts. Staff change it, and decide what is used.", MADE),
+ ("When something has to be written, Eglur starts the question, speech, letter, press statement or newsletter item from the same facts. Staff change it, and decide what is used.", MADE),
  ("Claude, made by Anthropic, writes. A second model checks each sentence against its source, and what has no source is left out or marked. The database is in London and encrypted. Every request to a model is logged.", CHECKED + LOGGED)]
 def name(k): return f'<li data-name><a href="#level-{k + 1}"><b>{k + 1}</b>{NAMES[k]}</a></li>'
 def level(k, words, shown): return f'<section class="level" id="level-{k + 1}" data-level>{plan(k)}<h2 class="h2"><span class="nr">{k + 1}</span><span>{NAMES[k]}{STOP}</span></h2><p class="lead">{words}</p>{shown}</section>\n'
 NOW = [("Eglur is being tested, with public information only.", ""), ("Next come an office’s own documents, email and diary, once the security test is passed.", "off"), ("After that, councils, Scotland and Northern Ireland.", "off")]
-PRODUCT = f'''<div class="levels" data-levels><div class="w"><header class="told"><h1 class="h1">How Eglur works{STOP}</h1><p class="lead">At the centre is the official record. Each round built about it adds what a political office needs: where an issue has got to, what the office has done on it, what to write next, and a check on every sentence.</p><p class="sm">The examples are made up. The list on level&nbsp;1 is what Eglur holds.</p></header>
+PRODUCT = f'''<div class="levels" data-levels><div class="w"><header class="told"><h1 class="h1">How Eglur works{STOP}</h1><p class="lead">At the centre is the official record. Each round built about it adds what a political office needs: where an issue has got to, what the office has done on it, a first draft of the work, and a check on every sentence.</p><p class="sm">The examples are made up. The list on level&nbsp;1 is what Eglur holds.</p></header>
 <nav class="rounds" aria-label="The five levels"><canvas data-hall="rounds" aria-hidden="true"></canvas><ol class="names">{"".join(name(k) for k in range(N))}</ol></nav>
 <div class="each">''' + keep("".join(level(k, *x) for k, x in enumerate(LEVELS))) + '</div></div></div>\n' \
  + sec(f'<div class="stage-now" id="stage"><h2 class="h2">Where it is now{STOP}</h2><ul class="when">' + "".join(f'<li>{dot(k)}<p class="lead">{t}</p></li>' for t, k in NOW) + '</ul></div>')
