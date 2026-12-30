@@ -1,12 +1,12 @@
 """Trust: straight answers. The nineteen questions and their answers are the ones published on 22 December 2026 (answers.py)."""
 from parts import *
 from words.answers import QA, NOW
-FLOW = [("Someone asks", "In plain words, inside Eglur.", ""), ("Eglur searches", "The official record, held in London.", ""), ("Models draft and check", "One writes. A second compares each sentence with its source. Both are Anthropic’s Claude.", "us"), ("Eglur marks the gaps", "Anything without a source is marked.", ""), ("A person decides", "Nothing is final until somebody in the office says so.", "")]
-WHO = [("Supabase", "Holds the database, and messages sent from this website", "London"), ("Vercel", "Runs the Eglur app", "London"), ("Anthropic", "Runs the language models, on public information only", "United States"),
+FLOW = [("Someone asks", "In plain words, inside Eglur.", ""), ("Eglur searches", "The official record, held in London.", ""), ("LLMs draft and check", "One writes. A second compares each sentence with its source.", "us"), ("Eglur marks the gaps", "Anything without a source is marked.", ""), ("A person decides", "Nothing is final until somebody in the office says so.", "")]
+WHO = [("Supabase", "Holds the database, and messages sent from this website", "London"), ("Vercel", "Runs the Eglur app", "London"), ("The LLM company", "Runs the LLMs, on public information only. We tell any office which company it is", "United States"),
        ("Resend", "Sends the emails that people sign in with", "United States"),
        ("GitHub", "Hosts this website, and runs the daily updates of the public record", "United States"), ("Google", "Keeps a private sheet of messages sent from this website", "United States"), ("Microsoft", "Runs our email", "United Kingdom")]
 PLUS = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>'
-FACTS = [("Kept in London", "Encrypted, and backed up every day."), ("Never used to train AI", "Not by us, and not by the company that runs the language model."),
+FACTS = [("Kept in London", "Encrypted, and backed up every day."), ("Never used to train AI", "Not by us, and not by the company that runs the LLM."),
          ("The same for every party", "No party data, no paid content, and no views of its own."), ("It can’t send anything", "Eglur has no way to send, publish or post. A person does that.")]
 def fold(q, a, w="", kind="", sid=""): return f'<details{f" id={chr(34)}{sid}{chr(34)}" if sid else ""}><summary>{dot(kind)}<span>{q}</span><span class="st">{w}</span>{PLUS}</summary>{a}</details>'
 def group(g, name, qs, more=""):

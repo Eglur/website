@@ -36,18 +36,18 @@ with sync_playwright() as p:
         if stop.get_attribute("aria-expanded") == "false": stop.press("Enter")
         check(stop.evaluate("(e) => e.getAttribute('aria-expanded') === 'true' && (e.closest('[data-reads]')?.querySelector('[data-on]')?.dataset.is || e.closest('[data-paper]').querySelector('[role=status]').textContent).startsWith(e.dataset.from)"), "a round stop doesn't say where its sentence comes from")
     pg.close()
-    # The five levels: each name is pressed, by the keyboard or the mouse, and goes to its own, which the building is told of. Each name stands level with its own round.
+    # The six layers: each name is pressed, by the keyboard or the mouse, and goes to its own, which the building is told of. Each name stands level with its own round.
     lit = "() => Number(document.querySelector('[data-hall=rounds]').dataset.on) + 1"
     for calm in (False, True):
         c = b.new_context(viewport={"width": 1280, "height": 800}, reduced_motion="reduce" if calm else "no-preference"); pg = c.new_page(); pg.goto(BASE + "/product"); pg.wait_for_timeout(900)
-        check(pg.evaluate(lit) == 0 and pg.locator(".names a").count() == 5 and pg.locator("[data-level] h2").count() == 5, "there aren't five levels, or one is lit before it is read")
-        tops = [pg.locator(f".names a[href='#level-{n}']").bounding_box()["y"] for n in range(1, 6)]; check(all(a - b > 30 for a, b in zip(tops, tops[1:])), f"the names don't stand one above another: {tops}")
-        for n in (1, 4, 2, 5, 3):
-            name = pg.locator(f".names a[href='#level-{n}']")
+        check(pg.evaluate(lit) == 0 and pg.locator(".names a").count() == 6 and pg.locator("[data-level] h2").count() == 6, "there aren't six layers, or one is lit before it is read")
+        tops = [pg.locator(f".names a[href='#layer-{n}']").bounding_box()["y"] for n in range(1, 7)]; check(all(a - b > 30 for a, b in zip(tops, tops[1:])), f"the names don't stand one above another: {tops}")
+        for n in (1, 4, 2, 6, 5, 3):
+            name = pg.locator(f".names a[href='#layer-{n}']")
             if n % 2: name.press("Enter")
             else: name.click()
             pg.wait_for_timeout(300 if calm else 1500)
-            check(pg.evaluate(lit) == n and name.get_attribute("aria-current") == "true" and 0 <= pg.locator(f"#level-{n}").bounding_box()["y"] < 160, f"level {n} pressed{' with less movement' if calm else ''}: {pg.evaluate(lit) or 'nothing'} is lit")
+            check(pg.evaluate(lit) == n and name.get_attribute("aria-current") == "true" and 0 <= pg.locator(f"#layer-{n}").bounding_box()["y"] < 160, f"layer {n} pressed{' with less movement' if calm else ''}: {pg.evaluate(lit) or 'nothing'} is lit")
         c.close()
     for path in ("/", "/product"):
         c = b.new_context(reduced_motion="reduce"); pg = c.new_page(); pg.goto(BASE + path); pg.wait_for_timeout(400)

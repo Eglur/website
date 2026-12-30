@@ -11,9 +11,16 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && 'open' in hdr.dataset) { show(false); menu.focus(); } });
   $$('nav a', hdr).forEach((a) => a.addEventListener('click', () => show(false)));
 
-  const root = document.documentElement, calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || 'stopped' in root.dataset;
+  // The next page is fetched as soon as somebody points at the way to it, so that it is there when they press
+  const asked = new Set([location.pathname]);
+  const ready = (e) => {
+    const a = e.target.closest?.('a[href]');
+    if (!a || a.origin !== location.origin || asked.has(a.pathname) || navigator.connection?.saveData) return;
+    asked.add(a.pathname); document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href: a.pathname }));
+  };
+  ['pointerover', 'touchstart', 'focusin'].forEach((x) => document.addEventListener(x, ready, { passive: true }));
 
-  // The five levels: the round being read about is told to the building (building/site.ts), and its name is marked
+  // The six layers: the round being read about is told to the building (building/site.ts), and its name is marked
   $$('[data-levels]').forEach((page) => {
     const tower = $('.rounds', page), hall = $('canvas', tower), names = $$('.names li', tower), levels = $$('[data-level]', page); let was = null, due = 0;
     const read = () => {
@@ -25,48 +32,6 @@
     };
     const soon = () => { due ||= requestAnimationFrame(read); };
     window.addEventListener('scroll', soon, { passive: true }); window.addEventListener('resize', soon); read();
-  });
-
-  // Fine lines from one thing to those it bears on, drawn to wherever the words have put them. Each comes in its turn as it comes into
-  // view: its round stop runs down the line as the line is drawn, and what it leads to is there when it arrives.
-  $$('[data-join]').forEach((at) => {
-    const web = $('.web', at), held = $('.held', at), from = $('[data-root]', at), ends = [...held.children], lines = $$('path', web);
-    const middle = (e, o) => { const b = e.getBoundingClientRect(); return [b.left + b.width / 2 - o.left, b.top + b.height / 2 - o.top, b.width / 2]; };
-    const draw = () => {
-      const level = $('.marked .dot', at), sides = level ? [from.closest('.sheet'), held] : [];
-      sides.forEach((e) => e.style.removeProperty('transform'));
-      if (!web.getClientRects().length) return;
-      const o = web.getBoundingClientRect();
-      // The line to what needs to change is level, from the new words to the words they change: each side moves half way.
-      if (level) { const by = (middle(from, o)[1] - middle(level, o)[1]) / 2; sides.forEach((e, n) => { e.style.transform = `translateY(${n ? by : -by}px)`; }); }
-      const [x, y, w] = middle(from, o);
-      ends.forEach((li, n) => {
-        const [a, ty, r] = middle($('.dot', li), o), tx = a - r, half = (x + w + tx) / 2;
-        lines[n].setAttribute('d', `M${x + w} ${y}C${half} ${y} ${half} ${ty} ${tx} ${ty}`);
-      });
-    };
-    new ResizeObserver(draw).observe(at); draw(); document.fonts?.ready.then(draw);
-    if (calm()) return;
-    const arrive = (n) => {
-      const li = ends[n], line = lines[n], wide = web.getClientRects().length, began = performance.now();
-      li.removeAttribute('data-waits');
-      if (!wide || calm()) return line.removeAttribute('data-waits');
-      const ball = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); ball.setAttribute('r', '5'); web.append(ball); li.dataset.goes = '';
-      const step = (now) => {
-        const k = calm() ? 1 : Math.max(0, Math.min(1, (now - began) / 950)), long = line.getTotalLength(), gone = (k < 0.5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2) * (long + 5.5), p = line.getPointAtLength(Math.min(gone, long));
-        line.style.strokeDashoffset = Math.max(0, 1 - gone / long); ball.setAttribute('cx', p.x + Math.max(0, gone - long)); ball.setAttribute('cy', p.y);
-        if (k < 1) return requestAnimationFrame(step);
-        ball.remove(); delete li.dataset.goes; line.removeAttribute('data-waits'); line.style.removeProperty('stroke-dashoffset');
-      };
-      step(began);
-    };
-    let next = 0;
-    const seen = new IntersectionObserver((all) => all.forEach(({ isIntersecting, target }) => {
-      if (!isIntersecting) return;
-      seen.unobserve(target);
-      const now = performance.now(); next = Math.max(now, next + 180); setTimeout(arrive, next - now, ends.indexOf(target));
-    }), { rootMargin: '0px 0px -14% 0px' });
-    ends.forEach((li, n) => { li.dataset.waits = lines[n].dataset.waits = ''; seen.observe(li); });
   });
 
   // Where a sentence comes from: press its round stop. Beside it, or in the list it is read with

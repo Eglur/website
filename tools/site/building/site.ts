@@ -2,7 +2,7 @@
 // three halls of columns that stand behind it. Four ways of seeing it, by data-hall on a canvas:
 //   door    whole, from in front, its walls rising once as the page opens, with small lights going along its lines to the dot;
 //   walk    the front page: one building, and the reader walks up to it, sees it go, sees it rise again behind them, and goes in;
-//   rounds  the Product page: the same three halls, and two more built about them. One for each level, rising as it is read about;
+//   rounds  the Product page: the same three halls, and three more built about them. One for each layer, rising as it is read about;
 //   within  from the floor inside, very large, behind the title of a page.
 // By hand: no library, nothing loaded from anywhere else. It holds still for anyone who has asked their computer for less motion
 // or pressed the button, when it is out of sight, and on a computer with no graphics chip.
@@ -58,6 +58,8 @@ function size(el: HTMLCanvasElement, most = 5_000_000, sharpest = 2): { w: numbe
   if (el.width !== pw || el.height !== ph) [el.width, el.height] = [pw, ph];
   return { w, h, dpr };
 }
+/** Whether somebody has come here from another page of the site: they have seen the building rise, so it is standing when they come. (`next`: the private preview, which is one page.) */
+const fromNextDoor = document.referrer.startsWith(location.origin + "/") || "next" in document.documentElement.dataset;
 const mayMove = () => !stopped && !less.matches && hasChip();
 
 /** Where the building stands in its canvas: the box the page leaves for it. */
@@ -155,7 +157,7 @@ function walk(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
   const stage = el.parentElement!;
   let [drawn, turn, goal, seen] = [0, 0, 0, -1];
   /** Seconds since it began, while it may move. */
-  let t = 0;
+  let t = fromNextDoor ? FRONT_DOOR.rises.after + FRONT_DOOR.rises.over * RISEN : 0;
   /** An old office laptop gets fewer threads, never a stutter: how far apart its first frames came. */
   let [took, frames, slow] = [0, 0, false];
   pace = FRONT_DOOR.pace;
@@ -167,9 +169,13 @@ function walk(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
     }, { passive: true });
   window.addEventListener("scroll", wake, { passive: true });
 
+  /** Where the building thinks the page has got to. It follows the page as something with weight would, so the turn of a wheel, which comes in
+      jumps, is one movement (Toby, 30 Dec 2026: "moving through the web is smoother and more beautiful"). The words go with the page itself. */
+  let follows = -1;
   /** Which beat, how far through it while it holds still, and how far on the way to the next. */
   const got = (h: number): { i: number; through: number; on: number } => {
-    const tops = beats.map((b) => b.getBoundingClientRect());
+    const behind = window.scrollY - follows;
+    const tops = beats.map((b) => { const r = b.getBoundingClientRect(); return { top: r.top + behind, height: r.height }; });
     let i = tops.length - 1;
     while (i > 0 && tops[i].top > 0) i--;
     const holds = tops[i].height - h;
@@ -201,9 +207,9 @@ function walk(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
   /** The last full stop of the story, which grows until it is the page. */
   const grow = (h: number, w: number): number => {
     if (!bloom || !stop) return 1;
-    const end = beats[beats.length - 1].getBoundingClientRect();
-    const k = clamp((h * 0.92 - end.top) / (h * 0.72));
-    top?.toggleAttribute("data-sea", less.matches ? end.top < 60 : k > 0.93);
+    const end = beats[beats.length - 1].getBoundingClientRect().top + window.scrollY - follows;
+    const k = clamp((h * 0.92 - end) / (h * 0.72));
+    top?.toggleAttribute("data-sea", less.matches ? end < 60 : k > 0.93);
     if (less.matches) return 1;
     const box = stop.getBoundingClientRect();
     // The round of the full stop sits at the foot of its letter.
@@ -216,9 +222,20 @@ function walk(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
   };
   /** Words are read on the white, never over the building: on a narrow screen they come out of it as they rise, and on the last page once the dot is there. */
   const show = (h: number, w: number, bloomed: number): void => {
+    const tale = words.length - 2;
     words.forEach((x, n) => {
-      if (n === 0 || n === words.length - 2) return;
-      const seen = n === words.length - 1 ? (less.matches ? 1 : smooth((bloomed - 0.5) / 0.32)) : w >= 900 ? 1 : smooth((h * 0.52 - (x.firstElementChild ?? x).getBoundingClientRect().top) / (h * 0.2));
+      if (n > tale) {
+        const seen = less.matches ? 1 : smooth((bloomed - 0.5) / 0.32);
+        x.style.opacity = seen > 0.995 ? "" : seen.toFixed(3);
+        return;
+      }
+      // One thought goes as the next comes: each is faint at the foot of the screen, whole through the middle, and faint again at the top.
+      // The last of the story stays, because its full stop is what grows.
+      const box = x.getBoundingClientRect();
+      const middle = (box.top + box.height / 2) / h;
+      const comes = n === 0 ? 1 : w >= 900 ? smooth((1.06 - middle) / 0.34) : n === tale ? 1 : smooth((h * 0.52 - (x.firstElementChild ?? x).getBoundingClientRect().top) / (h * 0.2));
+      const goes = n === tale ? 1 : smooth(w >= 900 ? (middle - 0.02) / 0.28 : (box.bottom / h - 0.08) / 0.26);
+      const seen = less.matches ? 1 : comes * goes;
       x.style.opacity = seen > 0.995 ? "" : seen.toFixed(3);
     });
   };
@@ -228,6 +245,8 @@ function walk(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
       const s = size(el, 5_000_000, slow ? 1 : 2);
       if (!s) return false;
       const h = window.innerHeight;
+      const by = window.scrollY - follows;
+      follows = follows < 0 || !mayMove() || Math.abs(by) < 0.4 ? window.scrollY : follows + by * (1 - Math.exp(-Math.min(0.05, (ms - last) / 1000) * 8.5));
       const { i, through: q, on } = got(h);
       show(h, s.w, grow(h, s.w));
       const at = i + (on > 0 ? on : q * 0.0001) + q;
@@ -312,17 +331,20 @@ function within(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
   };
 }
 
-/** The building with two rounds more: the first three are its own. (Toby, 30 Dec 2026: "Use the Eglur building with additional rounds.") */
-const ROUNDS: Rounds = { radii: [...RADII, 375, 450], heights: [...HEIGHTS, 565, 680], threads: [...THREADS, 144, 168] };
+/** The building with three rounds more: the first three are its own. (Toby, 30 Dec 2026: "Use the Eglur building with additional rounds.") */
+const ROUNDS: Rounds = { radii: [...RADII, 375, 450, 525], heights: [...HEIGHTS, 565, 680, 800], threads: [...THREADS, 144, 168, 192] };
 /** Where it is seen from, and how far it reaches from there, for each pixel to a unit. `names`: how far to the left its names begin. */
-const ROUND_FROM = { aim: [0, 220, 380], yaw: -0.62, pitch: 0.16, close: 1 / 1700 } as const;
-const ROUND_BOX = { left: 410, right: 566, up: 446, down: 366, names: 690 } as const;
-/** The Product page: a round for each level. The one being read about is lit, those before it stand about the dot, and the rest are still only lines on the floor. */
+const ROUND_FROM = { aim: [0, 256, 443], yaw: -0.62, pitch: 0.16, close: 1 / 1980 } as const;
+const ROUND_BOX = { left: 478, right: 660, up: 524, down: 427, names: 800 } as const;
+/** The Product page: a round for each layer. The one being read about is lit, those before it stand about the dot, and the rest are still only lines on the floor. */
 function rounds(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
   const many = ROUNDS.radii.length;
   const names = [...(el.parentElement?.querySelectorAll<HTMLElement>("[data-name]") ?? [])];
-  const tall = Array.from({ length: many }, () => 0);
+  // Its own three stand already for somebody who has come from the front page, and the others are built about them.
+  const tall = Array.from({ length: many }, (_, n) => (fromNextDoor && n < RADII.length ? 1 : 0));
   const shows = Array.from({ length: many }, () => 1);
+  /** How fast each is rising, and coming to light: they start and stop gently, as something with weight does. */
+  const [goes, lights] = [tall, shows].map((x) => x.map(() => 0));
   let [began, drawn, wide] = [0, 0, ""];
   el.addEventListener("reads", wake);
   return {
@@ -338,15 +360,22 @@ function rounds(el: HTMLCanvasElement, ctx: CanvasRenderingContext2D): Seat {
       const scale = Math.min(s.w / (from + right), s.h / (up + down));
       const view: View = { ...ROUND_FROM, scale, x: s.w - right * scale - (beside ? 0 : (s.w - (left + right) * scale) / 2), y: (s.h - (up + down) * scale) / 2 + up * scale };
       const still = less.matches;
-      const k = still ? 1 : 1 - Math.exp(-Math.min(0.05, last ? (ms - last) / 1000 : 0.016) * 4.2);
+      const dt = Math.min(0.034, last ? (ms - last) / 1000 : 0.016);
+      const drawnTo = (at: number[], fast: number[], n: number, to: number, pull: number): void => {
+        if (still) [at[n], fast[n]] = [to, 0];
+        else {
+          fast[n] += ((to - at[n]) * pull * pull - 2 * pull * fast[n]) * dt;
+          at[n] = Math.max(0, at[n] + fast[n] * dt);
+        }
+      };
       let moves = false;
       for (let n = 0; n < many; n++) {
         // As the page opens they go up one after another, from the dot outwards.
-        const stands = on < 0 ? (still || ms - began > n * 190 ? 1 : 0) : n <= on ? 1 : 0;
+        const stands = on < 0 ? (still || tall[n] > 0.99 || ms - began > n * 190 ? 1 : 0) : n <= on ? 1 : 0;
         const lit = on < 0 ? 0.92 : n === on ? 1.12 : n < on ? 0.42 : 0.5;
-        tall[n] += (stands - tall[n]) * k;
-        shows[n] += (lit - shows[n]) * k;
-        if (Math.abs(stands - tall[n]) > 0.002 || Math.abs(lit - shows[n]) > 0.004 || (on < 0 && !stands)) moves = true;
+        drawnTo(tall, goes, n, stands, 6);
+        drawnTo(shows, lights, n, lit, 7);
+        if (Math.abs(stands - tall[n]) > 0.002 || Math.abs(goes[n]) > 0.004 || Math.abs(lit - shows[n]) > 0.004 || (on < 0 && !stands)) moves = true;
       }
       if (!moves && drawn && ms - drawn < 40 && mayMove() && wide === `${s.w} ${s.h}`) return true;
       drawn = ms;

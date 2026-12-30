@@ -10,6 +10,7 @@
   --rule:#dfe8e6;--rule-2:#ccd9d6;--field:#7d8b88;--teal:#2c7c71;--dot-line:#448479;
   --wait:#5e43a8;--wait-wash:#f0ecfa;
   --display:"Eglur Display",Georgia,serif;--serif:"Eglur Serif",Georgia,serif;--sans:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,.8,.24,1);
   --gut:clamp(20px,5.6vw,80px);--gap:clamp(76px,9.4vw,148px);
   --paper:0 0 0 1px rgba(16,26,26,.1),0 1px 2px rgba(16,26,26,.05),0 22px 40px -26px rgba(16,60,54,.36);
   --screen:0 0 0 1px rgba(16,26,26,.09),0 2px 4px rgba(16,26,26,.03),0 40px 72px -44px rgba(16,60,54,.42);
@@ -44,7 +45,7 @@ canvas,img,svg{display:block}
 .p a:not(.btn),.sm a,.lead a:not(.btn),.link{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px}
 .p a:not(.btn):hover,.sm a:hover,.link:hover{text-decoration-thickness:2px}
 .sm a{font-weight:400}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border:0;border-radius:999px;background:var(--mint);color:var(--ink);font-size:16px;font-weight:500;line-height:24px;text-align:center;text-decoration:none;transition:background .16s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border:0;border-radius:999px;background:var(--mint);color:var(--ink);font-size:16px;font-weight:500;line-height:24px;text-align:center;text-decoration:none;transition:background .3s var(--ease)}
 .btn:hover{background:#7ac4b8}
 .btn.line{background:none;box-shadow:inset 0 0 0 1px var(--field)}
 .btn.line:hover{background:var(--soft)}
@@ -64,14 +65,14 @@ canvas,img,svg{display:block}
 .nb{white-space:nowrap}
 
 /* The top of every page */
-.hdr{position:sticky;z-index:10;top:0;background:rgba(255,255,255,0);transition:background .2s,box-shadow .2s}
+.hdr{position:sticky;z-index:10;top:0;background:rgba(255,255,255,0);transition:background .45s var(--ease),box-shadow .45s var(--ease)}
 .hdr[data-on]{background:#fff;box-shadow:0 1px 0 var(--rule)}
-.hdr .w{display:flex;align-items:center;gap:36px;height:92px;transition:height .2s}
+.hdr .w{display:flex;align-items:center;gap:36px;height:92px;transition:height .45s var(--ease)}
 .hdr[data-on] .w{height:74px}
 .logo{margin-right:auto;padding:7px 0;font:400 34px/1 var(--display);letter-spacing:-.01em;text-decoration:none}
 .logo i{color:var(--mint);font-style:normal}
 .hdr nav{display:flex;gap:4px}
-.hdr nav a{padding:10px 14px;border-radius:999px;font-size:16px;font-weight:500;line-height:24px;text-decoration:none}
+.hdr nav a{transition:background .3s var(--ease);padding:10px 14px;border-radius:999px;font-size:16px;font-weight:500;line-height:24px;text-decoration:none}
 .hdr nav a:hover{background:rgba(143,209,198,.22)}
 .hdr nav a[aria-current]{background:var(--tint)}
 .hdr .btn{min-height:46px;padding:10px 22px}
@@ -186,19 +187,6 @@ canvas,img,svg{display:block}
 .page .lead{margin-top:16px;max-width:none}
 .page .p{margin-top:18px}
 @media (min-width:760px){.page{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.held b{font-weight:500}
-/* Fine lines from one thing to those it bears on (site.js draws them) */
-.web{position:absolute;z-index:2;display:none;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.web path{fill:none;stroke:var(--dot-line);stroke-width:1;stroke-dasharray:1}
-.web path[data-waits]{stroke-dashoffset:1}
-.web circle{fill:var(--mint);stroke:var(--dot-line);stroke-width:1}
-.held li{transition:opacity .45s .5s}
-.held li[data-waits]{opacity:0}
-.held li:is([data-waits],[data-goes]) .dot{visibility:hidden}
-.marked .nb{transition:opacity .5s 1.15s}
-.held li[data-waits] .marked .nb{opacity:0}
-:root[data-stopped] :is(.held li,.marked .nb){transition:none}
-@media (prefers-reduced-motion:reduce){.held li,.marked .nb{transition:none}}
 .beat.end{z-index:3;min-height:100vh;min-height:100svh;background:var(--mint)}
 .walk[data-walks] .beat.end{background:none}
 @media (prefers-reduced-motion:reduce){.walk[data-walks] .beat.end{background:var(--mint)}}
@@ -234,7 +222,7 @@ canvas,img,svg{display:block}
 @media (max-width:359px){.beat .two-say{font-size:31px}}
 @media (max-width:560px) and (max-height:700px){.beat.first{padding-top:92px}.beat.first .three{margin-top:14px;font-size:16px;line-height:23px}.beat.first .acts{margin-top:18px}.beat.long .big{font-size:30px}.lines p{font-size:15px;line-height:21px}.lines li{padding-bottom:9px}}
 
-/* The Product page: five levels, and the building held beside them, a round for each (building/site.ts, rounds). Each name stands level with
+/* The Product page: six layers, and the building held beside them, a round for each (building/site.ts, rounds). Each name stands level with
    the top of its own round, and a fine line runs from one to the other. */
 .levels{margin-top:-92px;padding-top:92px;background:linear-gradient(180deg,#fff,var(--mist) 420px,#fff 1000px)}
 .told .h1{font-size:clamp(46px,5.6vw,84px)}
@@ -267,7 +255,7 @@ canvas,img,svg{display:block}
 .five li:last-child{padding-bottom:4px}
 .then{margin:22px calc(-1*clamp(22px,2.4vw,34px)) calc(-1*clamp(22px,2.4vw,34px));padding:22px clamp(22px,2.4vw,34px) 26px;background:var(--wash)}
 .then .tt{margin-top:4px}
-.then .sm{margin-top:8px}
+.then.own{padding-bottom:12px}
 @media (max-width:560px){.five li{grid-template-columns:minmax(0,1fr)}.five :is(.sm,.ui){grid-column:1;grid-row:auto}.five .ui{margin-top:4px}}
 .plan{display:none}
 @media (min-width:1100px){
@@ -281,7 +269,7 @@ canvas,img,svg{display:block}
   .told{padding-top:clamp(40px,7vw,72px)}
   .rounds{margin-top:20px}
   .rounds canvas{width:100%;margin-right:0;height:auto;aspect-ratio:922/760;max-height:560px}
-  .names{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 20px;margin-top:14px}
+  .names{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,40%),1fr));gap:0 20px;margin-top:14px}
   .each{margin-top:clamp(20px,4vw,40px)}
   .level .app{max-width:none}
   .plan{display:block;width:60px;height:auto;margin:0 0 14px -4px;overflow:visible}
@@ -352,93 +340,34 @@ canvas,img,svg{display:block}
 .holds tbody tr:first-child>*{padding-top:13px}
 .holds tbody tr:last-child>*,.holds tbody th{padding-bottom:13px}
 .holds tr>:last-child{padding-right:0;white-space:nowrap}
+.what td{white-space:normal!important}
+.what tbody tr>*{padding-block:9px!important}
+.what tbody tr:first-child>*{padding-top:14px!important}
+.what tbody tr:last-child>*{padding-bottom:14px!important}
+@container app (max-width:479px){.holds.what tr{display:block;padding-block:7px}.holds.what tbody tr>*{display:block;padding-block:0!important}.holds.what tbody{padding-block:7px}}
+.holds .next td{color:var(--slate);white-space:normal}
+.item table{margin-top:20px;border-top:1px solid var(--rule)}
+.item tbody{border-top:0}
+.item tbody tr:first-child>*{padding-top:12px}
+.item tbody tr>*{padding-block:6px!important}
+.item tbody tr:first-child>*{padding-top:14px!important}
+.item tbody th{color:var(--small);font-weight:400}
+.item tbody td{white-space:normal!important}
+@container app (max-width:479px){.holds.item tr{grid-template-columns:7em minmax(0,1fr)}.holds.item tbody th{grid-column:auto}}
+.item>.sf{margin-top:8px;font-size:21px;line-height:33px}
+.item .kept{margin-top:14px;margin-bottom:10px}
 @container app (max-width:479px){.holds thead th:first-child{display:none}.holds :is(table,thead,tbody,tr){display:block}.holds tbody{padding-block:12px}.holds tr{display:grid;grid-template-columns:minmax(0,1fr) auto}.holds tbody tr>*{padding-block:3px!important}.holds tbody th{grid-column:1/-1;width:auto}}
-/* A file */
-.file{padding:var(--pad) var(--pad) calc(var(--pad) - 6px)}
-.file .tt{font-size:clamp(28px,2.6vw,36px)}
-.two-up{display:grid;gap:22px 44px;margin-top:20px}
-.two-up .sf,.two-up .ui{margin-top:5px}
-.two-up .sm{margin-top:5px}
-.time{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);margin-top:28px;padding-block:44px 0}
-.time::before{position:absolute;top:0;right:0;left:0;height:1px;background:var(--rule);content:""}
-.kinds{display:grid;grid-template-rows:repeat(3,30px);align-items:center;color:var(--slate);font-size:14px;line-height:20px}
-.time ol{position:relative;display:flex;height:122px}
-.time ol::before{position:absolute;z-index:1;top:44.5px;right:0;left:0;height:1px;background:var(--dot-line);content:""}
-.time li{position:relative;flex:0 0 11%;border-left:1px solid var(--rule)}
-.time li:last-child{flex:1;border-right:1px solid var(--rule)}
-.time li b{position:absolute;bottom:0;left:8px;color:var(--slate);font-size:14px;font-weight:400;line-height:20px}
-.time li:last-child b{color:var(--ink);font-weight:500}
-.time li i{position:absolute;z-index:2;top:39.5px;width:11px;height:11px;margin-left:-5.5px;border:1px solid var(--dot-line);border-radius:50%;background:var(--mint)}
-.time .m{top:9.5px}
-.time .a{top:69.5px}
-.time .m::after,.time .a::after{position:absolute;top:10px;left:4px;width:1px;height:24px;background:var(--dot-line);content:""}
-.time .a::after{top:auto;bottom:10px}
-.time .p{top:37.5px;width:11px;height:15px;border-radius:2px;background:#fff}
-.time .named::before{position:absolute;bottom:calc(100% + 1px);left:4px;width:1px;height:14px;background:var(--dot-line);content:""}
-.time .p.named::before{height:42px}
-.time p.from-then,.time p.till-now{position:absolute;top:13px;font-size:14px;font-weight:500;line-height:20px;white-space:nowrap}
-.time p.from-then{left:calc(92px + (100% - 92px)*.0506 - 5px)}
-.time p.till-now{right:0}
-@container app (max-width:559px){
-  .time{grid-template-columns:minmax(0,1fr)}
-  .time ol{height:162px}
-  .time li{flex-basis:13.4%}
-  .time li b{left:4px}
-  .time p.from-then{left:0}
-  .time p.till-now{top:158px}
-  .time .p.named::before{top:calc(100% + 1px);bottom:auto;height:60px}
-  .kinds{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:space-between;order:1;margin-top:14px}
-  .kinds span{position:relative;padding-left:18px}
-  .kinds span::before{position:absolute;top:5px;left:0;width:9px;height:9px;border:1px solid var(--dot-line);border-radius:50%;background:var(--mint);content:""}
-  .kinds span::after{position:absolute;top:14px;left:4px;width:1px;height:6px;background:var(--dot-line);content:""}
-  .kinds span:nth-child(3)::before{top:9px}
-  .kinds span:nth-child(3)::after{top:3px}
-  .kinds span:nth-child(2)::before{top:4px;height:12px;border-radius:2px;background:#fff}
-  .kinds span:nth-child(2)::after{display:none}
-}
-@container app (max-width:300px){.time li{flex-basis:14.6%}.time li b{left:1px}}
-.own{margin-top:26px}
 .own ul{margin-top:8px}
 .own li{display:flex;flex-wrap:wrap;gap:0 20px;justify-content:space-between;padding:11px 0;border-top:1px solid var(--rule);font-size:16px;line-height:24px}
 .waits{display:inline-flex;align-items:center;gap:8px;color:var(--wait);font-weight:500}
-/* A new statement, and what it bears on */
-.touch{position:relative;display:grid;gap:26px;padding:var(--pad);background:linear-gradient(180deg,#fff,var(--mist))}
-.new{padding:26px 28px 30px}
-.new .tt{margin-top:6px;font-size:clamp(26px,2.4vw,34px)}
-.new .sm{margin-top:8px}
-.new .sf{margin-top:14px}
-.new .sm+.sf{margin-top:18px;padding-top:18px;border-top:1px solid var(--rule)}
-.new .source{position:relative}
-.new .source .dot{position:absolute;z-index:1;top:50%;right:-33.5px;margin-top:-5.5px}
-@container app (min-width:700px){.touch{grid-template-columns:minmax(0,8fr) minmax(0,11fr);gap:84px;align-items:center;padding:36px}.touch .web{display:block}}
-.touch .held{display:grid;gap:14px;margin:0;font-size:16px;line-height:24px}
-.touch .held li{display:flex;gap:0 20px;align-items:center;justify-content:space-between;min-height:62px;padding:14px 26px}
-.touch .held .dot{position:absolute;z-index:1;top:50%;left:-5.5px;margin-top:-5.5px}
-.touch .marked .dot{left:-19.5px}
-.touch .open{flex-direction:column;align-items:flex-start!important;padding:24px 26px 32px}
-.touch .open .sf{margin-top:14px}
-.touch .open .nm{width:100%;padding-bottom:16px;border-bottom:1px solid var(--rule)}
-.touch .open .nm+.sf{margin-top:18px}
-.touch .marked{position:relative;align-self:stretch;margin-inline:-12px;padding:5px 12px 6px;border-radius:6px;background:var(--wait-wash)}
-@container app (max-width:699px){
-  .new{padding:24px 22px 26px}
-  .new .source .dot{display:none}
-  .touch .held{padding-left:26px}
-  .touch .held li::before{position:absolute;top:-15px;bottom:0;left:-21px;width:1px;background:var(--dot-line);content:""}
-  .touch .held li:first-child::before{top:-26px}
-  .touch .held li:last-child::before{bottom:50%}
-  .touch .held li{gap:0 14px;padding-inline:16px}
-  .touch .held .dot{left:-26px}
-  .touch .marked .dot{left:-30px}
-}
 .nm{font-weight:500}
 .st{color:var(--slate);white-space:nowrap}
-@container app (min-width:560px){.two-up{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* The same facts, in five forms */
 .forms{padding:var(--pad) var(--pad) calc(var(--pad) + 6px);background:linear-gradient(180deg,#fff,var(--wash) 200px)}
 .tabs{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px}
 .tabs button{min-height:44px;padding:9px 16px;border:0;border-radius:12px 12px 0 0;background:var(--tint);font-size:15px;font-weight:500;line-height:22px}
 .tabs button:hover{background:var(--mark)}
+@container app (min-width:560px) and (max-width:680px){.tabs{gap:4px}.tabs button{padding-inline:12px}}
 .tabs button:focus-visible{outline-offset:-4px}
 .tabs [aria-selected=true],.tabs [aria-selected=true]:hover{background:#fff;box-shadow:0 0 0 1px rgba(16,26,26,.1);clip-path:inset(-2px -2px 0)}
 @container app (max-width:559px){
@@ -470,16 +399,12 @@ canvas,img,svg{display:block}
 .news dd+dt{margin-top:14px}
 @container app (min-width:560px){.news .cols{grid-template-columns:minmax(0,1fr) 196px}}
 .measure{margin-top:auto;padding-top:24px;color:var(--small);font-size:14px;line-height:20px}
-/* One request, as it is logged */
-.log{padding:var(--pad)}
-.log table{width:100%;margin-top:18px;border-collapse:collapse;font-size:16px;line-height:24px}
-.log tr>*{padding:11px 0;border-top:1px solid var(--rule);font-weight:400;text-align:left;vertical-align:baseline}
-.log th{width:72px;color:var(--small);font-variant-numeric:tabular-nums}
-.log td .dot{margin-right:10px}
 .kept{display:flex;gap:10px;align-items:center;margin-top:4px;padding-top:15px;border-top:1px solid var(--ink);font-size:16px;font-weight:500;line-height:24px}
 .now{max-width:820px}
 .now .lead{margin-top:20px}
 .now .acts{margin-top:28px}
+.stage-now .four{margin-top:4px}
+.stage-now>.p{margin-top:2px}
 .stage-now{display:grid;gap:34px clamp(28px,4.4vw,64px)}
 .when{display:grid;gap:30px clamp(28px,4.4vw,56px)}
 .when li{padding-top:20px;border-top:1px solid var(--ink)}
@@ -589,7 +514,38 @@ textarea.inp{resize:vertical}
 .prose li{position:relative;margin-top:10px;padding-left:26px;color:var(--slate)}
 .prose li::before{position:absolute;top:8px;left:0;width:11px;height:11px;border:1px solid var(--dot-line);border-radius:50%;background:var(--mint);content:""}
 @media (max-width:900px){.prose{grid-template-columns:minmax(0,1fr)}.prose nav{position:static}}
-@media print{.hdr,.foot,canvas,.still{display:none}.held li[data-waits]{opacity:1}.web path[data-waits]{stroke-dashoffset:0}}
+/* Going from page to page (Toby, 30 December 2026: "moving through the web is smoother and more beautiful"). The top stays where it is, the building goes from where it
+   stood to where it stands next, and the words of one page give way to the words of the other. A browser that can't do this goes from page to page as it always has. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .hdr{view-transition-name:top}
+  canvas[data-hall]{view-transition-name:hall}
+  ::view-transition-group(*){animation-duration:.85s;animation-timing-function:cubic-bezier(.5,0,.12,1)}
+  ::view-transition-group(top){z-index:2}
+  ::view-transition-old(root){animation:goes .26s ease-in both}
+  ::view-transition-new(root){animation:comes .75s .16s cubic-bezier(.16,.84,.24,1) both}
+  ::view-transition-old(hall),::view-transition-new(hall){height:100%;object-fit:contain}
+  ::view-transition-old(hall){animation:goes .3s ease-out both}
+  ::view-transition-new(hall){animation:shows .6s .08s ease-out both}
+  ::view-transition-old(top),::view-transition-new(top){animation-duration:.4s}
+  /* What a page shows comes up to meet the reader, as far as they have come to it and no further. */
+  @supports (animation-timeline:view()){
+    :root:not([data-stopped]) :is(.level .app,.two .leaf,.story img){animation:meets linear both;animation-timeline:view();animation-range:entry 0% entry 260px}
+    :root:not([data-stopped]) :is(.level>.h2,.level>.lead,.sec .four>div,.when li,.qas>div,.never li,.sec>.w>.head){animation:meets-near linear both;animation-timeline:view();animation-range:entry 0% cover 10%}
+  }
+  /* An answer opens, and closes, at the pace of the rest. */
+  @supports (interpolate-size:allow-keywords){
+    .qa{interpolate-size:allow-keywords}
+    .qa details::details-content{height:0;overflow:clip;opacity:0;transition:height .5s var(--ease),opacity .4s var(--ease),content-visibility .5s allow-discrete}
+    .qa details[open]::details-content{height:auto;opacity:1}
+  }
+}
+@keyframes goes{to{opacity:0}}
+@keyframes shows{from{opacity:0}}
+@keyframes comes{from{opacity:0;transform:translateY(22px)}}
+@keyframes meets{from{opacity:0;transform:translateY(56px) scale(.985)}}
+@keyframes meets-near{from{opacity:0;transform:translateY(26px)}}
+@media print{.hdr,.foot,canvas,.still{display:none}}
 /* Somebody who has chosen their own colours still sees which stops are solid and which are not. */
-@media (forced-colors:active){.dot,.proof,.cite::before,.time i,.ready li::before,.kinds span::before,.lines li::before{forced-color-adjust:none}}
-[data-s="0"][data-s]{left:46%}[data-s="1"][data-s]{left:34%}[data-s="2"][data-s]{left:58%}[data-s="3"][data-s]{left:28%}[data-s="4"][data-s]{left:70%}[data-s="5"][data-s]{left:37%}[data-s="6"][data-s]{left:52%}[data-s="7"][data-s]{left:90%}[data-s="8"][data-s]{left:96%}[data-s="9"][data-s]{color:var(--ink);font-weight:600}[data-s="10"][data-s]{padding-bottom:clamp(40px,6vw,96px)}[data-s="11"][data-s]{margin-top:26px}
+@media (forced-colors:active){.dot,.proof,.cite::before,.lines li::before{forced-color-adjust:none}}
+[data-s="0"][data-s]{color:var(--ink);font-weight:600}[data-s="1"][data-s]{padding-bottom:clamp(40px,6vw,96px)}[data-s="2"][data-s]{margin-top:26px}

@@ -14,7 +14,8 @@ ROUTER = """/* Shows one page at a time, by the name after the # in the address.
     }
     if (at) { const el = document.getElementById(at); if (el) el.scrollIntoView({ behavior: 'instant' }); }
   };
-  window.addEventListener('hashchange', go); go();
+  const gently = () => (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches && app.dataset.page !== 't-' + (location.hash.slice(1) || 'home').split('-')[0] ? document.startViewTransition(go) : go());
+  window.addEventListener('hashchange', gently); go(); setTimeout(() => { document.documentElement.dataset.next = ''; }, 500);
 })();
 """
 def build(out, m):
