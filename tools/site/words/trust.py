@@ -2,7 +2,7 @@
 from parts import *
 from words.answers import QA, NOW
 FLOW = [("Someone asks", "In plain words, inside Eglur.", ""), ("Eglur searches", "The official record, held in London.", ""), ("LLMs draft and check", "One writes. A second compares each sentence with its source.", "us"), ("Eglur marks the gaps", "Anything without a source is marked.", ""), ("A person decides", "Nothing is final until somebody in the office says so.", "")]
-WHO = [("Supabase", "Holds the database, and messages sent from this website", "London"), ("Vercel", "Runs the Eglur app", "London"), ("The LLM company", "Runs the LLMs, on public information only. We tell any office which company it is", "United States"),
+WHO = [("Supabase", "Holds the database, and messages sent from this website", "London"), ("Vercel", "Runs the Eglur app", "London"), ("The LLM company", "Runs the LLMs, and searches a fixed list of public websites for them. We tell any office which company it is", "United States"),
        ("Resend", "Sends the emails that people sign in with", "United States"),
        ("GitHub", "Hosts this website, and runs the daily updates of the public record", "United States"), ("Google", "Keeps a private sheet of messages sent from this website", "United States"), ("Microsoft", "Runs our email", "United Kingdom")]
 PLUS = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>'
@@ -14,8 +14,8 @@ def group(g, name, qs, more=""):
     return f'<div id="q{g}"><h2 class="h2">{name}{STOP}</h2><div class="qa">' + "".join(fold(q, f'<p class="p">{a.replace("on our Trust page", "on this page")}</p>', w, "" if w == NOW else "off") for _, q, a, w in qs) + more + '</div></div>'
 BADGE = "https://registry.blockmarktech.com/certificates/030915ef-db2f-4b48-be8f-9b79902d9b1a/"
 STEPS = '<ol class="flow">' + "".join(f'<li{" class=us" if c else ""}><h3 class="h3">{t}</h3><p class="p">{d}</p><p class="sm">{"In the United States" if c else "In the United Kingdom"}</p></li>' for t, d, c in FLOW) + '</ol>'
-MORE = {2: fold("Where does a request go?", '<div class="in"><p class="p">One step leaves the UK, and only public information goes with it.</p>' + STEPS + '</div>', NOW, "", "request")
-           + fold("Which companies handle information?", '<div class="in"><p class="p">Seven. We’ll update this list before one is added.</p>' + ledger("", ["Company", "What it does for us", "Where"], WHO) + '</div>', NOW, "", "suppliers")}
+MORE = {2: fold("Where does a request go?", '<div class="in"><p class="p">One step leaves the UK. The request goes with it, and the public text needed to answer it.</p>' + STEPS + '</div>', NOW, "", "request")
+           + fold("Which companies handle information?", '<div class="in"><p class="p">Seven. We’ll update this list before one is added. Supabase and Vercel run in London for us. Their terms also let their staff and suppliers in other countries handle information, for support for example.</p>' + ledger("", ["Company", "What it does for us", "Where"], WHO) + '</div>', NOW, "", "suppliers")}
 TRUST = room("How information is kept safe", "What an office should ask about any AI tool, and our answers. Where we can’t answer yet, it says when we will.") \
  + sec('<div class="four">' + "".join(f'<div><h2 class="h3">{t}</h2><p class="p">{d}</p></div>' for t, d in FACTS) + '</div>', cls="near") \
  + sec('<div class="qas">' + "".join(group(g, n, q, MORE.get(g, "")) for g, (n, q) in enumerate(QA, 1)) + '</div>', cls="flush") \

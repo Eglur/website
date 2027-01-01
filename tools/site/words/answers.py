@@ -6,8 +6,8 @@ QA = [
   (3, "Will you tell us if the model changes?", "Our rule isn’t written down yet. It will say when offices are told about a new model, what was tested first and how to object.", JAN)]),
  ("What happens to information", [
   (4, "Is our work used to train models?", "No. Nothing Eglur sends is used to train an LLM, by us or by the company that runs it.", NOW),
-  (5, "Where is information kept?", "In London, encrypted. The LLMs run in the United States, so only public information goes to them.", NOW),
-  (6, "Does anything leave the UK?", "Public information does, to reach the LLMs. Before any office material goes in, a lawyer will check the terms. We are also looking at running them in London.", OFF),
+  (5, "Where is information kept?", "In London, encrypted. The LLMs run in the United States. What somebody types goes to them, with the public text needed to answer it, so nothing confidential should go into Eglur yet.", NOW),
+  (6, "Does anything leave the UK?", "Yes. Requests, saved drafts and public text go to the LLMs, and work email addresses to the company that sends sign-in emails, both in the United States. Before any office material goes in, a lawyer will check the terms. We are also looking at running the LLMs in London.", OFF),
   (7, "How long do you keep things?", "The time limits are drafted and waiting for a lawyer. The company that runs the model normally deletes what we send within 30 days.", OFF)]),
  ("Keeping it safe", [
   (8, "How is it protected?", "We hold Cyber Essentials, awarded on 22 December 2026, and every request to a model is logged before it is sent. An independent security test comes next.", OFF),
