@@ -3,7 +3,7 @@ QA = [
  ("What it is", [
   (1, "What is Eglur?", "The AI platform for political offices. Today it searches the official record, remembers what a Member has asked and been told, drafts from both, and checks each sentence against its source. It uses LLMs to read and write. It can’t send, publish or change anything outside itself.", NOW),
   (2, "Who is responsible?", "We are, for the whole service. Every company that handles information for us is named on our Trust page, with what it does and where.", NOW),
-  (3, "Will you tell us if the model changes?", "Our rule isn’t written down yet. It will say when offices are told about a new model, what was tested first and how to object.", JAN)]),
+  (3, "Will you tell us if the model changes?", "Yes. Our rule is drafted but not final. It will say when offices are told about a new model, what was tested first and how to object.", JAN)]),
  ("What happens to information", [
   (4, "Is our work used to train models?", "No. Nothing Eglur sends is used to train an LLM, by us or by the company that runs it.", NOW),
   (5, "Where is information kept?", "In London, encrypted. The LLMs run in the United States. What somebody types goes to them, with the public text needed to answer it, so nothing confidential should go into Eglur yet.", NOW),
